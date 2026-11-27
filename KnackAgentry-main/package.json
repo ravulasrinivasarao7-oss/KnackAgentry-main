@@ -1,0 +1,28 @@
+{
+  "name": "knackagentry",
+  "private": true,
+  "description": "KnackAgentry: intake, gap analysis, proposals, onboarding and support for small public agencies and nonprofits",
+  "workspaces": [
+    "packages/*",
+    "apps/*",
+    "infra"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:api": "npm run dev -w @kh/api",
+    "dev:web": "npm run dev -w @kh/web",
+    "db:migrate": "npm run migrate -w @kh/api",
+    "db:seed": "npm run seed -w @kh/api",
+    "db:reset": "npm run reset -w @kh/api",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
+  }
+}

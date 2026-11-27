@@ -1,0 +1,802 @@
+KnackHook LLC · Developer hand-off
+KnackHook Assist: build specification
+One application for intake, gap analysis, proposals, onboarding, support, security, operations, backup, public records and incidents for small public agencies and nonprofits. Stack: React, Node.js, Claude API, AWS.
+Item
+Detail
+Version
+3.1, November 25, 2026. Replaces v1.0, v1.1, v2.0 and v3.0 in full: 16 screens in process order, one secure-link service, scale guardrails
+Owner
+Madhu (product and reviewer); Madhan Kumar (technical lead)
+Designs
+Design canvas (16 screens, process order); KnackHook_Assist_Screen_Source_v3.1.zip
+Model case
+Northeast Public Development Authority (NEPDA), Spokane, WA
+Status
+Ready for estimate and sprint 0. Items marked [confirm] need a decision or check before build.
+1. What we are building
+KnackHook Assist is one web application that does the whole IT job for small public agencies and nonprofits with no IT staff. It takes an organization from first contact to everyday support on one record: intake, gap analysis against government standards, a costed proposal, a 90-day plan, then day-to-day support, security, operations, backup, public records and incidents.
+Version 3.1 replaces v1.0, v1.1, v2.0 and v3.0. Earlier versions repeated features across screens. This version has 16 screens in process order, each feature on exactly one screen, each shared service described once, and every client touchpoint delivered through one secure-link service. Build only from this document and the v3 design canvas (all controls on the canvas work in Play).
+Typical starting point
+NEPDA&apos;s situation is the model case: staff on individual Microsoft 365 subscriptions; Microsoft 365 bought through GoDaddy; no MFA; no backup outside Microsoft; no retention rules; no public records process; no written IT rules for staff. The application must detect each, explain it plainly, propose fixes with costs, carry them out with client approval, and keep them fixed.
+Rules that apply everywhere
+Rules decide, AI explains, people approve. The rules engine sets status, severity, scope and price. Claude writes explanations, suggestions and drafts. A reviewer signs every proposal; a technician approves every support answer; the client approves every change to its systems.
+Every claim cites evidence; every price is dated. Unknown evidence IDs are rejected by code. No legal advice. Banned words in client text: &quot;guarantee&quot;, &quot;never lose data&quot;, &quot;fully compliant&quot;.
+Scans are passive and consented: public DNS, registration data (RDAP), Microsoft sign-in realm and website certificate only, for domains the client confirms it owns.
+Nothing is hard-deleted. Records for public agencies may be public records; everything exports per client.
+2. Users and roles
+Role
+Example
+Can do
+Admin
+Madhu
+Everything, including Library (standards, price table, task library) and users
+Reviewer
+Madhu
+Sign proposals, pass hand-off gate, edit gaps and options, place holds
+Technician
+Moon Sanchez
+Intake, gap analysis, plan tasks, service desk, operations, backup, records, incidents
+Sales
+Vikram
+Invite organizations, see Home pipeline
+Contracts
+David Betz
+Quotes and contracts after approval
+Client contact
+Office manager
+Fill intake through a secure link; send requests
+Client approver
+Director or general manager
+Approve proposal and plan changes (secure link + email code)
+Client records officer
+Clerk
+Decide responsive, redact and produce in Records requests (client login)
+Client staff
+Any employee
+Send requests from the request form; sign IT rules
+3. Lifecycle and gates
+Client lifecycle · 6 stages, 5 gates, quarterly loop
+Stage (status)
+Main screen
+Gate to move on (checked by code)
+Who moves it
+Invited (invited)
+2 Invite and links
+Client opens the secure link and submits the form (15 sections, Not sure allowed, scan consent)
+Client contact
+Intake review (intake)
+3 Client form, 4 Intake review
+Staff confirm document-proposed answers and sector triggers
+Technician
+Gap analysis (analysis)
+5 Gap analysis
+Every AI item accepted, edited or rejected; rules run on the latest answers
+Technician
+Proposal (proposal)
+6 Proposal
+All automatic checks pass and the reviewer signs; then the client link is sent
+Reviewer
+Approved (approved)
+7 Client portal
+Authorized approver picks an option (or board approval recorded)
+Client approver
+Plan (plan)
+8 Plan
+Six hand-off checks pass: MFA for all, accounts owned by client, backup + one restore test, records steps adopted, IT rules signed, contacts verified
+Reviewer
+Supported (supported)
+9 to 15
+Quarterly re-check re-runs Gap analysis; coverage trend kept
+System + technician
+Exits: declined and closed_no_response (30 days idle) keep the record. Allowed backward moves: Proposal → Gap analysis (reviewer re-check) and Approved → Proposal (client asks for a change before work starts). The stage bar on every client screen shows these stages and the next gate.
+Process improvements built into v3
+One secure-link service for every client touchpoint: intake form, proposal approval, plan-step OKs and the permanent request form. Staff create, send, track, resend and revoke links on one screen (2).
+One intake, two views. The client fills the step-by-step form; staff review the same answers with sources and rule links. No re-keying.
+One gap list for all standards. A gap such as &quot;no MFA&quot; is listed once and shows every requirement it affects across standards, instead of repeating per standard.
+Proposal = options + packages + checks + send. One object, one screen, one approval link.
+Plan = onboarding = path to compliance. Each step closes a named gap and needs proof; the hand-off gate is the same screen.
+Continuous compliance. Supported clients get a quarterly re-check on the same Gap analysis screen, feeding the quarterly report.
+Work comes to the technician. Home lists everything that needs a person, across clients, oldest deadline first.
+4. Screen map and navigation
+All 16 screens are on the design canvas in process order (one row per step). Press Play to click through them. Source HTML for each is in KnackHook_Assist_Screen_Source_v3.1.zip.
+#
+Step
+Screen
+Users
+Purpose
+1
+0 Workspace
+Home
+Staff
+Needs-you list; clients by stage
+2
+1 Intake
+Invite and links
+Staff
+Create organization; create, send, track, revoke secure links
+3
+1 Intake
+Client intake form
+Client (link)
+Welcome, 15 sections, review, submit
+4
+1 Intake
+Intake review
+Technician
+Answers with sources, triggers, documents, client view
+5
+2 Analysis
+Gap analysis
+Technician
+Rules + Claude in one list; by priority, standard or area
+6
+3 Proposal
+Proposal and packages
+Technician, reviewer
+Options, size tier, package, checks, sign, send
+7
+4 Approval
+Client portal
+Client approver (link)
+Pick option; approve or send to board
+8
+5 Plan
+Plan and hand-off
+Technician, reviewer
+30/60/90 steps, client OKs, proof, hand-off gate
+9
+6 Supported
+Client overview
+Staff
+Scorecards, posture, live checks, contacts
+10
+6 Supported
+Service desk
+Technician
+Queue and request side by side; AI draft and guardrails
+11
+6 Supported
+Client request form
+Client staff (link)
+Ask for help from a phone
+12
+6 Supported
+Operations
+Technician
+People, devices, licenses, routines, sign-offs
+13
+6 Supported
+Backup and recovery
+Technician
+Coverage, restore tests, guided restore
+14
+6 Supported
+Public records requests
+Technician, records officer
+Clock, hold, search, review, produce
+15
+6 Supported
+Incidents
+Technician, client lead
+Playbook, log, breach check, contacts
+16
+Admin
+Library
+Admin
+Standards, price table, task library, AI quality
+Navigation model
+Side menu, two groups. Workspace (Home, Invite and links, Service desk, Library) is across all clients. Client group (Overview, Intake, Gap analysis, Proposal, Plan, Operations, Backup, Records requests, Incidents) acts on the client chosen in the client switcher card.
+Client switcher shows name, type, staff count and stage; opening a client lands on the screen for its current stage.
+Stage bar at the top of every client screen: six stages, done/current/to-do, each a link, plus the next gate in plain words.
+Client-facing routes have no side menu and need no account: /p/intake/:token (3), /p/approve/:token (7), /p/ok/:token (plan-step OK), /p/request/:token (11).
+Routes: /home, /desk, /library, /clients/:id/{overview|intake|gaps|proposal|plan|ops|backup|records|incidents}.
+5. Design system
+Put tokens in packages/ui/tokens.ts and CSS variables; components use tokens only. Build to match the screen images; for exact values use the source files.
+Token
+Value
+Use
+color.ground / surface / ink
+#F5F4EF / #FFFFFF / #111827
+Page, cards, main text
+color.muted / line
+#5B6270 / #E4E2DA, #EEECE5
+Secondary text; borders, dividers
+color.nav / nav.active
+#0E1A2B / #1C2B44
+Side menu, dark panels; selected item
+color.accent (+ soft)
+#2952E3 (#E8EDFD, text #1C3BB0)
+Primary action, current stage, info chips, rule chips
+color.danger / warn / ok
+#B42318 / #C2410C, #9A3412 / #15803D, #166534
+Critical and fail; partial and due; done and pass (soft fills #FDECEA, #FDF1E4, #E7F4EC)
+font.body / display / mono
+Inter / Space Grotesk / JetBrains Mono
+Body 12 to 15 px; titles 30 px, card titles 15 to 21 px; IDs and rules 10 to 12 px
+radius
+7 to 10 chips, 12 to 16 inputs and tiles, 20 cards, 999 pills
+control height
+44 px (36 to 38 in dense rows)
+Touch target rule
+Component
+Spec
+Stage bar
+White card; six steps with 22 px circles (green tick done, blue number current, grey to-do), connectors green when passed; next gate text right
+Client switcher
+Navy-2 card in side menu; name, type, staff, stage pill (blue in progress, green supported); opens a searchable client list
+Segmented control
+Grey track #EDECE6; selected segment white with shadow; aria-pressed; used for views (By priority / By standard / By area), Rules + AI / Rules only, Staff / Client view, filters
+Status chip
+22 px pill, 11 px semibold, colour pair + text (never colour alone)
+Rule chip
+Mono 11 px, #F3F6FE fill, #C7D3FB border; links to the requirement in Library
+Evidence item
+Colour square for source (green scan, blue document, orange client said so) + mono evidence ID + label
+KPI tile
+White card radius 16; label 12 px muted; value 24 to 28 px Space Grotesk; note 11 px; whole tile is a link
+Dark panel
+Navy, radius 20; for checks, gates, AI guardrails, recurring jobs
+Data table
+Header #FAFAF7, 12 px uppercase muted; rows 10 to 13 px padding; scroll box below 980 px
+Empty state
+Dashed #D6D3C8 border and a sentence on when data will appear; never fake numbers
+6. Screen specifications, in process order
+Read this section in order: it is the process. Each screen appears once with its image, layout and behaviour, data and API, and done-when checks. All controls shown work on the canvas (press Play). Images show sample data only (organizations marked &quot;(sample)&quot; are fictional).
+Step 0 · Workspace
+1 · Home
+Show every piece of work that needs a person today, and where every client is in the lifecycle. Open on canvas · Home.dc.html
+1 · Home · 1440 px design
+Layout and behaviour
+KPI row: clients, needs-you count, open requests, records clocks running, restore tests overdue.
+Needs you today (dark panel): each card links to the exact item. Sources: escalations, AI drafts to approve, records deadlines, proposals to sign, AI items to review, client OKs received, overdue recurring checks. Sorted by due time.
+Clients by stage: six columns with the gate under each title; every client card links to the screen for its stage. Invite organization opens screen 2.
+Data and API
+GET /v1/home returns kpis, todo[], pipeline[stage][]
+Done when
+Todo list equals the union of open items from the sources; nothing missing after reload
+A client appears in exactly one column
+Step 1 · Invite the client and collect the intake
+2 · Invite and links
+Create the organization and send it a secure link; track every link shared with any client. Open on canvas · Invite.dc.html
+2 · Invite and links · 1440 px design
+Layout and behaviour
+Form: organization name, type, approximate staff, domain, state, contact name and email.
+Link settings: purpose (Intake form, Proposal approval, Request form), expiry (14, 30, 60 days), reminders day 3 and 7, email code on open, scan consent inside the form, copy account manager.
+Create secure link shows the URL once with Copy, Email it to the contact, Open as the client. Resend creates a new link and revokes the old one.
+Shared links table: organization and contact, purpose, status (Sent, Opened, In progress, Submitted, Awaiting decision, Active, Expired, Revoked), progress bar with last activity, expiry, actions (Review or Preview, Revoke or Resend).
+Data and API
+POST /v1/organizations, POST /v1/organizations/:id/links, GET /v1/links?status=, POST /v1/links/:id/revoke, POST /v1/links/:id/resend; link rules in 8.4
+Done when
+Creating a link sends the email through the mail job and logs it
+Revoked or expired links show the client a friendly page with a contact
+Status and progress update from link events without reload
+3 · Client intake form (secure link)
+The client answers 15 short sections from the link; on submit the answers land in Assist. Open on canvas · IntakeForm.dc.html
+3 · Welcome
+3 · Section step (sample answers)
+Layout and behaviour
+Welcome: what to expect (about 30 minutes, Not sure always allowed, answers save as they go) and what happens after submitting.
+Section step: left list of 15 sections with ticks (jump to any); progress bar and answered count; each question as a fieldset with large single or multi choice buttons and Not sure; Why we ask; Back and Save and continue. Section 4 holds scan consent.
+Review: every section with answered count and a short summary, Edit links, a confirmation tick, and Submit enabled only when all questions are answered (Not sure counts) and the tick is set.
+Submitted: reference number, copy by email, link becomes read-only, next steps.
+3 · Review and submit
+Data and API
+GET /v1/portal/intake/:token (after email code), PATCH /v1/portal/intake/:token/answers (autosave with version), POST /v1/portal/intake/:token/submit
+Questions come from the versioned question bank (47 questions, 15 sections) in Library
+Done when
+Works on phone and desktop; keyboard only; screen reader announces progress
+Two tabs editing at once do not lose answers (version check)
+Submit moves the organization to Intake review and puts it on Home
+4 · Intake review (staff)
+Staff review what the client submitted, with the source of every answer and the standards it affects. Open on canvas · ClientIntake.dc.html
+4 · Intake review (staff) · 1440 px design
+Layout and behaviour
+Sector triggers (8): click to switch on or off; the standards in scope and the gap analysis follow.
+Sections list with gap or partial count; click to open. Questions show the client&apos;s answer chips (staff can correct), status (Gap, Partial, In place, Noted), source (scan, document, client said so) and rule IDs. Previous and Next section.
+Staff view / Client view toggle shows exactly what the client saw. Right column: intake status (answered, flagged answers), documents read by AI with proposed and confirmed counts, scan consent.
+Data and API
+GET/PATCH /v1/clients/:id/intake, POST /v1/clients/:id/evidence (upload, AI proposes answers)
+Done when
+Changing an answer updates counts at once and logs the edit
+Document-proposed answers stay proposed until a person confirms
+Run gap analysis is available once submitted and consent is given
+Step 2 to 5 · Analyse, propose, approve, plan
+5 · Gap analysis (rules + AI)
+One list of gaps with rule results and Claude&apos;s explanations together; choose how to see it. Open on canvas · GapAnalysis.dc.html
+5 · Gap analysis (rules + AI) · 1440 px design
+Layout and behaviour
+Views: By priority, By standard (a gap is listed under every standard it affects), By area; Rules + AI or Rules only. Clicking a standard on the left filters; clear removes the filter.
+Selected gap card: requirement chips across standards; Rule result (count, severity rule, evidence with source colour); Claude panel (explanation, suggested fix with effort and owner, computed confidence, Edit, Reject, Accept).
+Gap table grouped by the chosen view; scan evidence list; what is already in place.
+Data and API
+POST /v1/clients/:id/analysis, GET /v1/clients/:id/gaps?group=&amp;standard=, PATCH /v1/gap-items/:id
+Done when
+Severity and counts match the rules engine; Rules only hides only AI content
+AI items citing unknown evidence never appear
+Gate passes only when every AI item has a decision
+6 · Proposal and packages
+Turn gaps into three costed options sized to the client, check, sign and send. Open on canvas · Proposal.dc.html
+6 · Proposal and packages · 1440 px design
+Layout and behaviour
+Size tier from headcount and triggers (1 to 9, 10 to 49, 50 to 300, 300+, Government cloud).
+Three option cards (click to select): gaps closed, coverage after, Microsoft per month, KnackHook setup and monthly, timeline.
+Package table for the selected option with cost chips and license math; Option C adds managed care.
+Checks before sending, reviewer signature, edit log; Send disabled until all pass. Preview what the client sees opens screen 7.
+Data and API
+POST /v1/clients/:id/proposal, PATCH /v1/proposals/:id, GET /v1/proposals/:id/checks, POST /v1/proposals/:id/sign, POST /v1/proposals/:id/send (creates an approval link, 8.4)
+Done when
+Prices only from the price table with dates
+Selecting an option recalculates package and subtotal
+Report Word and PDF equal the proposal object
+7 · Client portal: approve (secure link)
+The client approver reads, picks an option and approves or sends to the board. Open on canvas · ClientPortal.dc.html
+7 · Client portal: approve (secure link) · 1440 px design
+Layout and behaviour
+Hero: options and full report links, book a call (email). Option picker (radio cards). What happens after you approve.
+Approval form: name, title, authority tick. Approve is blocked with a message until the tick is set. Send for board approval produces a quote PDF.
+Confirmation replaces the form: approval reference (APR) or quote reference.
+Data and API
+GET /v1/portal/approve/:token, POST .../approve, POST .../board
+Done when
+Stores option, proposal version, name, title, time, IP, user agent
+Approval moves the client to Approved and creates the plan
+8 · Plan and hand-off
+Run the approved option as a 90-day plan and hand the client to support. Open on canvas · Plan.dc.html
+8 · Plan and hand-off · 1440 px design
+Layout and behaviour
+Coverage chart (approval, now, day 90). Hand-off checks (six) with Move to supported.
+Lanes days 1 to 30, 31 to 60, 61 to 90; step cards with gap, rule, approval chip (APR, OK requested, none needed), owner, proof.
+Data and API
+POST /v1/approvals/:id/plan, PATCH /v1/plan-steps/:id, POST /v1/plan-steps/:id/approval-request (approval link), POST /v1/plan-steps/:id/evidence, POST /v1/clients/:id/handoff
+Done when
+Steps needing client OK cannot start without an APR
+Proof completes a step and updates coverage
+Hand-off sets stage Supported and activates the request form link
+Step 6 · Supported: run IT every day
+9 · Client overview
+Everything about a supported client on one page. Open on canvas · Overview.dc.html
+9 · Client overview · 1440 px design
+Layout and behaviour
+Scorecards (links): compliance coverage, security posture, backup proven, records requests, support hours, incidents.
+Security posture radar (NIST CSF 2.0 functions, KnackHook rating); live checks with source and action; environment; contacts and approval rule; next quarterly re-check.
+Data and API
+GET /v1/clients/:id/overview (from posture_checks, 7.5)
+Done when
+Radar drawn from data; every check names its source
+Run re-check now starts a new analysis run
+10 · Service desk
+Work requests from all clients side by side with the open request. Open on canvas · ServiceDesk.dc.html
+10 · Service desk · 1440 px design
+Layout and behaviour
+Filters with counts (All, Escalated, Needs review, Records, Waiting). Escalated rows open the incident; records rows open the records request.
+Request detail: redaction note, draft reply, technician steps with rule chips, guardrail checks, quality score, time, Reject / Edit / Approve and send.
+Data and API
+GET /v1/desk?filter=, GET /v1/requests/:id, POST /v1/requests/:id/decision
+Done when
+Nothing is sent before approval; escalations never get an AI draft
+Time counts against the client&apos;s monthly hours
+11 · Client request form (phone link)
+Any client staff member asks for help from a permanent per-client link. Open on canvas · RequestForm.dc.html
+11 · Client request form (phone link) · 390 px design
+Layout and behaviour
+Hacked warning with phone number first; name, email, description with the no-passwords note; urgency; optional screenshot; Send; confirmation with reference and expected reply time.
+Data and API
+POST /v1/portal/request/:clientLinkToken (rate-limited, no login)
+Done when
+Works at 320 px; 48 px controls; urgent security words create an incident
+12 · Operations
+Day-to-day IT for a supported client. Open on canvas · Operations.dc.html
+12 · Operations · 1440 px design
+Layout and behaviour
+Tiles; joiners and leavers checklists (leaver starts with records holds); devices with exceptions first; recurring checks; licenses with savings; policy sign-offs.
+Data and API
+GET /v1/clients/:id/ops, POST /v1/clients/:id/lifecycle, PATCH /v1/lifecycle/:id/items/:n
+Done when
+A leaver cannot complete while a hold covers that person
+Overdue recurring checks appear on Home
+13 · Backup and recovery
+Prove that data can come back. Open on canvas · Backup.dc.html
+13 · Backup and recovery · 1440 px design
+Layout and behaviour
+Coverage table with status; 3-2-1 check and recovery targets; guided restore that checks holds and logs the restore as a test.
+Data and API
+GET /v1/clients/:id/backup, POST /v1/clients/:id/restores
+Done when
+A system never restored shows untested
+Restores never overwrite held data
+14 · Public records requests
+Run a public records request from logging to closing. Open on canvas · Records.dc.html
+14 · Public records requests · 1440 px design
+Layout and behaviour
+Request switcher; six-step bar; business-day clock (weekends and Washington holidays excluded; due day outlined); search with sources, dates, people and approved search text; funnel; review queue with AI tag, exemption and state.
+Data and API
+POST /v1/clients/:id/records-requests, POST /v1/records-requests/:id/searches, PATCH /v1/review-items/:id, POST /v1/records-requests/:id/productions
+Done when
+Hold placed when logged (RCW 42.56.100)
+Every redaction has an exemption log entry (RCW 42.56.210)
+15 · Incidents
+Handle a security incident with a full, time-stamped record. Open on canvas · Incidents.dc.html
+15 · Incidents · 1440 px design
+Layout and behaviour
+Playbook timeline; breach notice check (RCW 42.56.590: residents within 30 days; Attorney General if more than 500 Washington residents; counsel decides); who to tell with status.
+Data and API
+POST /v1/clients/:id/incidents, POST /v1/incidents/:id/events
+Done when
+Every step writes an event with actor and time
+Outside contacts need the client lead&apos;s approval
+Admin
+16 · Library (admin)
+Reference data behind rules, AI and proposals. Open on canvas · Library.dc.html
+16 · Library (admin) · 1440 px design
+Layout and behaviour
+Tabs (working): Standards and rules with requirement crosswalk; Price table (SKU, price, unit, checked date); Task library (effort, owner, proof); AI quality per prompt version.
+Data and API
+GET /v1/library/*; changes by pull request to versioned seed files
+Done when
+Results store the library version used; old proposals re-render identically
+7. Shared services (described once, used by many screens)
+7.1 Scans
+Scan
+Method
+Feeds
+Mail host, SPF, DMARC, DKIM
+DNS lookups (MX, TXT, _dmarc, common DKIM selectors)
+Gap analysis evidence; Overview checks
+Microsoft sign-in realm
+getuserrealm.srf: Managed vs Federated, brand, auth URL (GoDaddy → sso.secureserver.net); undocumented endpoint [week-1 spike]
+Reseller detection
+Registrar and expiry
+RDAP registration and expiration events
+Ownership gap; renewal check
+Website certificate
+TLS handshake; issuer and expiry
+Overview and Operations
+Rules: consented domains only, passive lookups, per-domain rate limit, timeouts, worker with outbound DNS and HTTPS only, raw results to S3.
+7.2 Standards engine
+Deterministic code. Tables: standards, requirements (linked to intake questions and live checks), applicability_rules, remediation_tasks. Output: one result per requirement (covered, partial, missed, not applicable) with evidence IDs, grouped into gaps by shared remediation task. Coverage = (covered + half of partial) ÷ requirements in scope. State-law requirement counts are KnackHook checklist items, not official counts.
+Trigger (intake)
+Standard switched on
+Note
+Washington public agency
+Public Records Act (RCW 42.56); retention (RCW 40.14, CORE v5.0); State Auditor references
+Records officer: RCW 42.56.580
+Holds WA residents&apos; personal data
+Breach notice: RCW 42.56.590 (agencies), RCW 19.255.010 (others)
+30 days; AG if more than 500 residents
+Card payments
+PCI DSS v4.0.1
+Scope depends on payment method; confirm with provider
+Federal grants
+2 CFR 200.303
+Check grant terms
+Criminal justice information
+FBI CJIS Security Policy
+MFA required; confirm with state CJIS contact
+Health information (covered entity or business associate)
+HIPAA Security Rule
+Business associate agreements
+Federal tax information
+IRS Publication 1075
+Specialist review
+Always
+CIS Controls v8.1 IG1 (56 safeguards); CISA CPG 2.0; NIST CSF 2.0
+IG1 is the working checklist; CSF for board reporting
+7.3 AI service (Claude API)
+The Claude API is the primary route; Amazon Bedrock is a fallback behind the same wrapper if a client requires data to stay in AWS. Claude explains, suggests and drafts; facts (status, severity, prices, deadlines) come from code.
+Task (screen)
+Model ID
+Output
+Request sort, records review tags (7, 10)
+claude-haiku-5-5
+Category, urgency, responsive tag with reason
+Gap explanations and fixes; document reading; desk drafts (2, 3, 7)
+claude-sonnet-5-5
+Explanation, fix, effort, cited IDs; proposed answers with page refs; reply and steps
+Proposal narratives and package fit (4)
+claude-opus-5-5
+Option summaries; package rationale referencing SKU codes
+Accuracy controls
+Rules run first; Claude receives results and cannot change status, severity, price or dates.
+Every input item has an ID (ev_*, requirement IDs, SKU codes). Output schema requires cited IDs per claim; the validator rejects unknown IDs.
+Structured outputs: JSON schema via output_config.format (zod, additionalProperties: false); one retry, then the item is blocked and shown to staff.
+Prices and product names are filled by code from price_table; a model-written number is rejected.
+Confidence is computed from evidence sources (scan and document count more than client-said), not self-rated.
+Human decision on every item; edit and reject rates tracked per prompt version (Library, AI quality).
+Evaluation set in CI: golden organizations (6-person nonprofit, 14-person agency, 50-person district, 350-person organization). Release blocks if citation validity &lt; 100% or expected-package match drops.
+Call sketch (illustrative; check against current SDK docs)
+import Anthropic from &quot;@anthropic-ai/sdk&quot;;
+import { zodOutputFormat } from &quot;@anthropic-ai/sdk/helpers/zod&quot;;
+const claude = new Anthropic();   // key from AWS Secrets Manager
+export async function explainGaps(input: GapInput) {
+  const res = await claude.messages.parse({
+    model: &quot;claude-sonnet-5-5&quot;,
+    max_tokens: 8000,
+    system: [{ type: &quot;text&quot;, text: RULES_AND_LIBRARY, cache_control: { type: &quot;ephemeral&quot; } }],
+    messages: [{ role: &quot;user&quot;, content: JSON.stringify(redact(input)) }],
+    output_config: { format: zodOutputFormat(GapExplanationSchema) },
+  });
+  validateCitations(res.parsed_output, input.ids);   // throws on unknown IDs
+  await saveRun({ model: res.model, usage: res.usage, promptVersion: PROMPT_V });
+  return res.parsed_output;
+}
+Prices per million input/output tokens as checked: Haiku 5.5 from $0.10/$0.50, Sonnet 5.5 $2/$10, Opus 5.5 $4/$20; confirm on the models overview. Redact secrets and unneeded personal data first; zero data retention arranged with Anthropic and confirmed in writing [confirm].
+7.4 Package engine and price table
+Picks the base license from headcount and triggers, then adds tools only where a gap needs them. Microsoft list prices per user per month (annual) after July 1, 2026, stored with checked dates; confirm with the reseller before sending.
+Tier
+Base
+List price
+Notes
+1 to 9
+Business Premium
+$22
+Budget fallback Business Standard $14 + security defaults, flagged as missing device management and endpoint protection
+10 to 49
+Business Premium; F3 for frontline
+$22; $10
++ Microsoft 365 Backup $0.15/GB; password manager, training, firewall by quote
+50 to 300
+Business Premium
+$22
+300-user cap; add protection add-ons only where gaps need them
+300 and up
+Microsoft 365 E3 or E5 (up to 300 Premium can be mixed in)
+$39; $60
+E5 when advanced eDiscovery or detection is needed
+Government cloud
+GCC G3 / G5
+[SOURCE NEEDED]
+Only when a contract or data type requires it; quote from reseller
+Frontline
+Microsoft 365 F1 / F3
+$3 / $10
+No desk or shared devices
+Microsoft describes Business plans as for up to 300 users and may enforce a 300-license limit across the Business family (plan options; Business Premium FAQ); the engine uses the stricter reading [confirm with reseller]. Business Premium includes Entra ID P1, Intune, Defender for Business, eDiscovery Standard and mailbox litigation hold. Nonprofit pricing is checked separately.
+7.5 Microsoft Graph integration
+Client grants admin consent (or KnackHook uses partner delegated access) during Plan phase 0.
+Every 6 hours a worker reads: sign-in and MFA registration, role assignments, Intune devices and compliance, licenses, Secure Score, sharing links, mailbox forwarding rules → posture_checks, assets, licenses.
+Records holds and searches use Purview eDiscovery through Graph [confirm API coverage in week-1 spike].
+Every check row stores source system, time and the requirement IDs it tests.
+7.6 Notifications and reports
+Client links: see 8.4.
+Email via SES: intake invite and reminder (7 days), proposal link, client OK requests, records clock reminders (day 3 and day 5), incident updates.
+Reports: Word with docx and PDF with headless Chromium from one JSON model (proposal, quarterly report).
+8. Building it to scale: implementation guardrails
+These rules remove the usual surprises in a multi-client build. Treat them as requirements. Numbers marked as targets are design targets to confirm in load tests, not measured results.
+8.1 One record per client, isolated
+Every client-data table has organization_id NOT NULL. PostgreSQL row-level security on every such table; the API sets app.org_id and app.user_id per request; staff see clients through staff_assignments.
+Automated test: for every endpoint, a user of client A gets 404 for client B&apos;s IDs. Runs in CI.
+IDs are UUIDv7 (sortable); human references (INT-, APR-, SD-, PR-, INC-) come from per-client sequences.
+8.2 Stage machine in one place
+From → to
+Trigger
+Guard (checked in one lifecycle module)
+invited → intake
+client submits form
+all questions answered or Not sure; consent recorded
+intake → analysis
+technician runs analysis
+intake confirmed; triggers set
+analysis → proposal
+technician builds proposal
+every AI item decided
+proposal → analysis
+reviewer sends back
+reason required
+proposal → approved
+client approves
+checks passed, reviewer signed, approver authorized
+approved → proposal
+client asks for change
+no plan step started
+approved → plan
+system
+plan generated from task library
+plan → supported
+reviewer
+six hand-off checks pass
+supported → analysis (re-check)
+quarterly schedule or technician
+keeps supported status; new analysis run
+any → declined / closed_no_response
+staff or 30 days idle
+record kept
+No other code changes organizations.stage. Every transition writes an audit row and an outbox event.
+8.3 Events, jobs and retries
+Transactional outbox: business writes and an outbox_events row commit together; a relay publishes to SQS. No lost or double events.
+Queues per job type (scan, ai, graph_sync, report_render, mail, reminder) with a dead-letter queue each; exponential backoff; max 5 tries; alarms on DLQ depth.
+Every job and every POST accepts an Idempotency-Key; handlers are safe to run twice.
+Scheduled work (reminders, records clocks, recurring checks, quarterly re-check, Graph sync) runs from EventBridge schedules with per-client jitter so load spreads out.
+8.4 Secure links (one service for every client touchpoint)
+Item
+Rule
+Token
+32 random bytes, base64url, in the URL path; only SHA-256 hash stored; shown once at creation
+Record (client_links)
+organization_id, contact_id, purpose (intake, approve, step_ok, request), status, expires_at, max_uses, created_by, opened_at, last_activity_at, progress, submitted_at, revoked_at
+States
+sent → opened → in_progress → submitted; plus expired, revoked; request links are active until revoked
+Email code
+6 digits, valid 10 minutes, 5 tries, then a 15-minute lock; required for intake and approval links; session cookie (HttpOnly, Secure, SameSite=Strict) for 12 hours after
+Limits
+rate limit per token and per IP; WAF on CloudFront; links never contain personal data
+Resend and revoke
+Resend issues a new token and revokes the old; revoked or expired links show a friendly page with the KnackHook contact
+Autosave
+PATCH with version; server rejects stale writes (409) and the form reloads the latest answers
+Audit
+every open, save, submit, approve and failed code attempt logged with time, IP and user agent
+8.5 API standards
+Versioned paths (/v1), OpenAPI generated from zod, typed client generated for the web app.
+Cursor pagination on lists; errors as application/problem+json with a stable code; validation errors list fields.
+Role checks per route from one permission table (section 2); deny by default.
+8.6 Targets, monitoring and recovery
+Area
+Target or rule
+Size (design target)
+500 client organizations, 20,000 client staff, 50 KnackHook staff without redesign
+Speed (target)
+p95 read API under 300 ms; autosave under 200 ms; screens interactive under 2 s on broadband
+Availability (target)
+99.9% monthly for staff app and client links
+Data protection
+RDS Multi-AZ, point-in-time recovery, app-database restore test each quarter; app RPO 15 minutes, RTO 4 hours (targets)
+Big tables
+audit_log, outbox_events, posture_checks partitioned by month
+Monitoring
+structured logs with request ID and organization ID (no personal data); OpenTelemetry traces; alarms: DLQ depth, Graph sync failures, records clock under 1 day, AI validator block rate, link code lockouts
+8.7 Every screen is done when
+It matches the design image and source file at 1440 px and stacks cleanly at 390 px.
+Loading, empty, error and no-permission states exist (empty states never show fake numbers).
+WCAG 2.1 AA: keyboard, labels, contrast, focus; controls at least 44 px.
+Every write is permission-checked, audited and covered by an API test; the screen&apos;s done-when checks in section 6 pass in an end-to-end test.
+Analytics events for key actions (link created, intake submitted, proposal sent, approval, hand-off).
+9. Architecture and stack
+Architecture · one AWS account, us-west-2
+Layer
+Choice
+Notes
+Web
+React + TypeScript (Vite), React Router, TanStack Query
+Staff app and portal in one build; separate routes and auth
+API
+Node.js LTS + TypeScript, Fastify, zod
+OpenAPI generated from zod
+Workers
+Node.js on ECS Fargate reading SQS
+Jobs: scan, ai, graph_sync, report_render, mail
+AI
+Claude API (Anthropic TypeScript SDK); Bedrock fallback
+See 7.3
+Data
+PostgreSQL on RDS; S3 for files
+No hard deletes; per-client export
+Auth
+Cognito with MFA for staff; magic links + email code for client links
+Client links scoped to one organization and purpose
+Infra and CI
+AWS CDK; GitHub Actions with OIDC
+dev, staging, prod accounts
+10. Data model
+Every client row carries organization_id. One table per concept; no module-specific copies.
+Table
+Key fields
+organizations, contacts
+type, state, staff_count, stage, triggers (json); contacts with role, can_approve, verified
+client_links, link_events
+see 8.4; events: opened, saved, submitted, approved, code_failed, revoked
+intake_submissions
+organization_id, question_bank_version, submitted_at, reference INT-nn, answers snapshot
+outbox_events, staff_assignments
+event type, payload, published_at; staff-to-client access
+intake_answers, evidence, scan_consents, scan_results
+question_id, value, source (scan, document, said), evidence_id; evidence kind, file ref, page; consent per domain; normalized scan + raw S3 key
+standards, requirements, applicability_rules, remediation_tasks, price_table
+Library, versioned; tasks with effort, owner role, proof; prices with checked_on and source
+analysis_runs, requirement_results, gaps, gap_items
+run with library version; result per requirement; gap with severity and affected requirement IDs; AI item with text, cited IDs, confidence, decision, reviewer
+proposals, options, option_lines, proposal_checks
+version, size tier, signed_by; option figures; package lines with SKU, qty, gaps closed; check results
+approvals
+kind (proposal, step), ref APR-nn, name, title, ip, user_agent, at
+plans, plan_steps
+lane, gap IDs, owner, state, approval_ref, evidence
+requests, drafts, request_decisions, time_entries
+service desk (categories per Support guide)
+posture_checks, assets, licenses, lifecycle_events, recurring_jobs, policy_acks
+operations and posture
+backup_targets, restore_tests
+system, method, last copy; test item, result
+records_requests, holds, searches, review_items, exemption_log, productions
+clock dates, hold scope, query, AI tag and decision, exemption reason, installments
+incidents, incident_events
+playbook, severity, contacts; time-stamped events
+ai_runs, audit_log
+model, prompt version, usage, cost; every change with before, after, actor
+11. API endpoints
+Endpoints are listed with each screen in section 6; standards for all endpoints are in 8.5. Every write is audited and isolated by organization (8.1).
+12. Security, records and compliance
+Least privilege roles; staff MFA; KMS encryption; audit log on every write; backups of the app database with quarterly restore tests.
+Only redacted text reaches Claude; API key in Secrets Manager; ai_runs logs every call.
+NEPDA&apos;s contract leaves liability uncapped for confidentiality and information-security breaches, so these controls are build requirements.
+Records: nothing hard-deleted; per-client export of intake, analyses, proposals, approvals, plans, tickets and records requests; retention set with counsel [confirm].
+Accessibility: WCAG 2.1 AA for staff app, portal and generated reports.
+13. Testing
+Standards engine: one test per requirement rule and trigger; golden organizations with expected gaps, coverage and tier.
+Scans: recorded DNS, realm and RDAP fixtures; no live calls in CI.
+AI: eval set in CI (7.3); validator tests with planted unknown IDs and model-written prices.
+Gates: each stage gate has passing and failing fixtures.
+End to end: invite → intake → gap analysis → proposal → approval → plan → supported → quarterly re-check; plus desk request, records request and incident flows.
+14. Delivery plan
+Two full-stack developers and a part-time cloud engineer; re-plan when the team is named. Built screen by screen in lifecycle order so each release is usable.
+Weeks
+Milestone
+Done when
+1 to 2
+Foundations + spikes
+AWS, CI, auth, shell (side menu, switcher, stage bar); spikes: realm endpoint, Graph consent, Purview holds, M365 Backup API
+3 to 5
+Invite and links (2) + client form (3) + intake review (4) + scans
+Link service (8.4), 15 sections with autosave and submit, triggers, documents with AI proposals, consent, scans
+6 to 8
+Library (16) + Gap analysis (5)
+Seed standards and tasks; engine; Claude explanations with validator and eval set
+9 to 11
+Proposal (6) + Client portal (7)
+Tiers, package engine, checks, sign, send, approve, board quote
+12 to 13
+Plan (8)
+Steps from task library, client OKs, proof, hand-off gate
+14 to 16
+Service desk (10) + Request form (11)
+Sort, draft, guardrails, approval, time
+17 to 19
+Overview (9) + Operations (12)
+Graph sync, posture checks, devices, licenses, lifecycle, recurring jobs
+20 to 22
+Backup (13) + Records (14)
+Coverage, restore flow; clock, holds, search, review, productions
+23
+Incidents (15)
+Playbooks, breach check, contacts
+24 to 25
+Home (1) + quarterly re-check + load test against 8.6
+Needs-you aggregation, pipeline, quarterly report
+26
+Pilot
+One real client end to end; fix list; sign-off
+15. Open decisions and assumptions
+Item
+Recommendation
+Owner
+Claude route
+Decided: Claude API primary, Bedrock fallback; confirm zero data retention in writing
+Madhu
+Government cloud prices (G3/G5)
+Get reseller quote before the first agency proposal
+Madhu
+300-user cap reading
+Use the stricter reading until the reseller confirms
+Madhu
+Password manager, training, firewall, third-party backup vendors
+Pick vendors; add to price table
+Madhu
+Graph access model
+Admin consent app vs partner delegated access; decide in week 1
+Madhan Kumar
+Retention of KnackHook&apos;s own records
+Ask counsel which CORE series apply
+Madhu
+Sample data
+All organizations marked (sample) are fictional; replace with real data at build
+Developers
+Sources
+Design canvas v3
+Support module hand-off guide (background for service desk categories)
+KnackHook IT Health Check and AI Support Assistant plan guide, Nov 25, 2026 (OneDrive: North East PDA Engagements/08_Reference)
+Claude models overview; Claude structured outputs; Claude in Amazon Bedrock
+Microsoft 365 and Office 365 plan options; Business Premium FAQ
+Secureframe: GCC High Business Premium vs G3 vs G5
+PowerShell Gallery: Get-TenantLocation; Microsoft Q&amp;A: Defederate from GoDaddy
+RCW 42.56.520, RCW 42.56.100, RCW 42.56.590
+Washington State Archives: CORE v5.0; State Auditor IT policy guide
+CIS Controls IG1, CISA Cross-Sector Performance Goals, CISA Cyber Hygiene Services

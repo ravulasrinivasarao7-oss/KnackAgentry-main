@@ -1,0 +1,18 @@
+{
+  "name": "@kh/infra",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "synth": "cdk synth",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/security-headers.test.ts"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "^2.278.0",
+    "constructs": "^10.8.1"
+  },
+  "devDependencies": {
+    "aws-cdk": "^2.1149.0",
+    "tsx": "^4.23.15"
+  }
+}

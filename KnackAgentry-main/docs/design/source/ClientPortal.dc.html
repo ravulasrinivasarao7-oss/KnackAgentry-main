@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Approve your IT plan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F4EF}
+a{color:#2952E3}a:hover{color:#1C3BB0}
+</style>
+</helmet>
+<div style="min-height:100vh;font-family:Inter,system-ui,sans-serif;color:#111827;background:#F5F4EF">
+  <header style="background:#0E1A2B;color:#FFFFFF">
+    <div style="max-width:1180px;margin:0 auto;padding:22px 40px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+      <span style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px">KnackHook</span>
+      <span style="font-size:14px;color:#C9D2E0">Pine Hollow PDA (sample) · secure link for Dana R., Executive Director (sample)</span>
+    </div>
+    <div style="max-width:1180px;margin:0 auto;padding:20px 40px 48px">
+      <h1 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:40px;letter-spacing:-0.6px;line-height:1.1">Your IT Health Check is ready</h1>
+      <p style="margin:12px 0 0;font-size:17px;color:#C9D2E0;max-width:720px;line-height:1.55">We found 9 gaps across 8 areas. Pick the option that fits your budget. Nothing starts until you approve, and every change to your systems needs your written OK.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+        <a href="#options" style="height:48px;padding:0 20px;border-radius:12px;background:#FFFFFF;color:#0E1A2B;font-weight:600;display:inline-flex;align-items:center;text-decoration:none">See your options ↓</a><a href="#report" style="height:48px;padding:0 20px;border-radius:12px;border:1px solid #2C3E5C;color:#FFFFFF;font-weight:600;display:inline-flex;align-items:center;text-decoration:none">Full report (PDF)</a>
+        <a href="mailto:madhu@knackhook.com?subject=Pine%20Hollow%20Health%20Check%20call" style="height:48px;padding:0 20px;border-radius:12px;border:1px solid #2C3E5C;color:#FFFFFF;font-weight:600;display:inline-flex;align-items:center;text-decoration:none">Book a 30-minute review call</a>
+      </div>
+    </div>
+  </header>
+
+  <main style="max-width:1180px;margin:0 auto;padding:36px 40px 56px;display:flex;flex-direction:column;gap:28px">
+    <section id="options" aria-label="Choose an option">
+      <h2 style="margin:0 0 14px;font-family:'Space Grotesk',sans-serif;font-size:24px">Choose an option</h2>
+      <div role="radiogroup" aria-label="Options" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">
+        <sc-for list="{{opts}}" as="o" hint-placeholder-count="3">
+          <button role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" style="{{o.card}}">
+            <span style="display:flex;justify-content:space-between;align-items:center;width:100%"><span style="font-size:13px;font-weight:700;letter-spacing:0.6px;color:#5B6270">OPTION {{o.key}}</span><span style="{{o.radio}}"></span></span>
+            <span style="font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:600;margin-top:8px">{{o.name}}</span>
+            <span style="font-size:14px;color:#5B6270;margin-top:6px;line-height:1.5">{{o.what}}</span>
+            <span style="display:flex;gap:18px;margin-top:16px;font-size:13px"><span><span style="color:#5B6270">One-time</span><br><strong style="font-size:15px">{{o.setup}}</strong></span><span><span style="color:#5B6270">Monthly</span><br><strong style="font-size:15px">{{o.monthly}}</strong></span></span>
+            <span style="font-size:13px;font-weight:600;color:#166534;margin-top:12px">Closes {{o.closed}} of 9 gaps</span>
+          </button>
+        </sc-for>
+      </div>
+      <p id="report" style="margin:12px 0 0;font-size:13px;color:#5B6270">The full report (Word and PDF) downloads from this page in the build; it is the same document the reviewer signed. Microsoft licenses are billed at cost on top. Ranges become exact numbers in the signed quote.</p>
+    </section>
+
+    <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start">
+      <section aria-label="What happens next" style="flex:1 1 420px;background:#FFFFFF;border:1px solid #E4E2DA;border-radius:20px;padding:24px">
+        <h2 style="margin:0 0 14px;font-family:'Space Grotesk',sans-serif;font-size:20px">What happens after you approve</h2>
+        <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:14px">
+          <sc-for list="{{next}}" as="n" hint-placeholder-count="4">
+            <li style="display:flex;gap:14px"><span style="flex:none;width:30px;height:30px;border-radius:50%;background:#E8EDFD;color:#1C3BB0;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center">{{n.n}}</span><span style="font-size:15px;line-height:1.5"><strong>{{n.title}}</strong><br><span style="color:#5B6270;font-size:14px">{{n.text}}</span></span></li>
+          </sc-for>
+        </ol>
+      </section>
+
+      <sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
+      <form aria-label="Approve" style="flex:1 1 380px;max-width:460px;background:#FFFFFF;border:2px solid #2952E3;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px">
+        <h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:20px">Approve Option {{chosen}}</h2>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600">Full name<input type="text" autocomplete="name" style="height:48px;border:1px solid #D6D3C8;border-radius:12px;padding:0 14px;font:inherit;font-weight:400;font-size:16px"></label>
+        <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600">Title<input type="text" style="height:48px;border:1px solid #D6D3C8;border-radius:12px;padding:0 14px;font:inherit;font-weight:400;font-size:16px"></label>
+        <label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5"><input type="checkbox" checked="{{auth}}" onChange="{{flipAuth}}" style="width:20px;height:20px;margin:0;flex:none">I am authorized to approve this for my agency, or I will send it for board approval first.</label>
+        <div style="font-size:13px;color:#9A3412;background:#FDF1E4;border-radius:12px;padding:12px 14px;line-height:1.5">Over your purchasing limit? Choose &#8220;Send for board approval&#8221; and we&#8217;ll prepare the quote for your agenda.</div>
+        <div style="font-size:13px;color:#B42318;font-weight:600">{{warnText}}</div><button type="button" onClick="{{approve}}" style="{{approveSt}}">Approve Option {{chosen}}</button>
+        <button type="button" onClick="{{board}}" style="height:48px;border-radius:12px;border:1px solid #D6D3C8;background:#FFFFFF;font:inherit;font-weight:600;font-size:15px;cursor:pointer">Send for board approval</button>
+      </form>
+      </sc-if>
+      <sc-if value="{{closed}}" hint-placeholder-val="{{ false }}">
+      <section style="flex:1 1 380px;max-width:460px;background:#E7F4EC;border:2px solid #15803D;border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;color:#166534">{{doneTitle}}</div>
+        <div style="font-size:14px;line-height:1.55;color:#14532D">{{doneText}}</div>
+        <div class="mono" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#166534">{{doneRef}}</div>
+        <a href="Plan.dc.html" style="margin-top:6px;font-size:13px;font-weight:700;color:#1C3BB0">Design review: see the plan staff build next →</a>
+      </section>
+      </sc-if>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1260}}'>
+class Component extends DCLogic {
+  constructor(p){ super(p); this.state = { pick: 'B', auth: false, done: null, tried: false }; }
+  renderVals() {
+    const base = [
+      { key: 'A', name: 'Foundation', what: 'One agency account, two-step sign-in, domain and email in your name.', setup: '$1,500 to $3,000', monthly: 'None', closed: 4 },
+      { key: 'B', name: 'Records and Recovery', what: 'Everything in A, plus retention, records request steps, backup and staff IT rules. Recommended.', setup: '$3,000 to $6,000', monthly: 'As used', closed: 9 },
+      { key: 'C', name: 'Managed', what: 'Everything in B, plus ongoing support, monthly checks and a quarterly report.', setup: '$3,000 to $6,000', monthly: '$900 to $1,800', closed: 9 }
+    ];
+    const opts = base.map((o) => {
+      const on = this.state.pick === o.key;
+      return { ...o, on: on ? 'true' : 'false', pick: () => this.setState({ pick: o.key }),
+        card: `display:flex;flex-direction:column;align-items:flex-start;text-align:left;font:inherit;color:#111827;cursor:pointer;border-radius:20px;padding:22px;min-height:250px;${on ? 'background:#F3F6FE;border:2px solid #2952E3' : 'background:#FFFFFF;border:1px solid #E4E2DA'}`,
+        radio: `width:22px;height:22px;border-radius:50%;box-sizing:border-box;border:${on ? '7px solid #2952E3' : '2px solid #94A3B8'};background:#FFFFFF` };
+    });
+    const next = [
+      { n: 1, title: 'Signed quote and kickoff', text: 'David sends the quote; we meet your team for one hour.' },
+      { n: 2, title: 'Backup first', text: 'An independent copy of email and files before anything changes.' },
+      { n: 3, title: 'Step-by-step changes', text: 'Each change has a date, a plain explanation and your written OK.' },
+      { n: 4, title: 'Hand-off to support', text: 'Your staff send requests to one address; a person answers every one.' }
+    ];
+    const st = this.state, self = this;
+    const approveSt = 'height:52px;border-radius:14px;border:0;font:inherit;font-weight:600;font-size:16px;color:#FFFFFF;cursor:pointer;background:' + (st.auth ? '#2952E3' : '#94A3B8');
+    return { opts, next, chosen: st.pick, auth: st.auth, open: !st.done, closed: !!st.done, approveSt,
+      warnText: st.tried && !st.auth ? 'Tick the authority box first, or send it for board approval.' : '',
+      flipAuth: function () { self.setState({ auth: !st.auth }); },
+      approve: function () { if (st.auth) self.setState({ done: 'approved' }); else self.setState({ tried: true }); },
+      board: function () { self.setState({ done: 'board' }); },
+      doneTitle: st.done === 'board' ? 'Sent for board approval' : 'Option ' + st.pick + ' approved',
+      doneText: st.done === 'board' ? 'We emailed a quote PDF for your board agenda. When the board approves, open this link again to record it.' : 'Recorded with your name, title and time. David at KnackHook LLC sends the signed quote, then we book the kickoff.',
+      doneRef: st.done === 'board' ? 'Quote Q-2026-031 · link stays open 30 days' : 'Approval APR-031 · copy emailed to you' };
+  }
+}
+</script>
+</body>
+</html>

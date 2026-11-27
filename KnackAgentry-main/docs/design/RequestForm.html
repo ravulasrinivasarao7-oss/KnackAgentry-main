@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Get IT help</title>
+
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#2952E3}a:hover{color:#1C3BB0}
+</style>
+</helmet>
+<div style="width:390px;height:1080px;box-sizing:border-box;background:#F5F4EF;font-family:Inter,system-ui,sans-serif;color:#111827;display:flex;flex-direction:column">
+  <header style="background:#0E1A2B;color:#FFFFFF;padding:28px 22px 26px">
+    <div style="font-size:12px;color:#93A3BA;font-weight:600;letter-spacing:0.5px;text-transform:uppercase">Northeast PDA · IT help</div>
+    <h1 style="margin:8px 0 6px;font-family:'Space Grotesk',sans-serif;font-size:26px;line-height:1.15">Tell us what&#8217;s going on</h1>
+    <p style="margin:0;font-size:14px;color:#C9D2E0;line-height:1.5">A KnackHook technician reads every request. You&#8217;ll get a reply by email.</p>
+  </header>
+
+  <sc-if value="{{open}}" hint-placeholder-val="{{ true }}">
+  <form style="padding:20px 22px;display:flex;flex-direction:column;gap:16px">
+    <div style="display:flex;gap:10px;align-items:flex-start;background:#FDECEA;border:1px solid #F4B8B0;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.5;color:#7A1A12">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="9" cy="9" r="7.5" fill="none" stroke="#B42318" stroke-width="1.6"/><path d="M9 5v5M9 12.5v.5" stroke="#B42318" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span><strong>Think you&#8217;ve been hacked?</strong> Don&#8217;t wait for email: call [on-call number].</span>
+    </div>
+
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600">Your name
+      <input type="text" autocomplete="name" style="height:48px;border:1px solid #D6D3C8;border-radius:12px;padding:0 14px;font:inherit;font-weight:400;font-size:16px;background:#FFFFFF">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600">Work email
+      <input type="email" autocomplete="email" style="height:48px;border:1px solid #D6D3C8;border-radius:12px;padding:0 14px;font:inherit;font-weight:400;font-size:16px;background:#FFFFFF">
+    </label>
+    <label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600">What&#8217;s going on?
+      <textarea rows="5" placeholder="What were you trying to do, and what happened instead?" style="border:1px solid #D6D3C8;border-radius:12px;padding:12px 14px;font:inherit;font-weight:400;font-size:16px;background:#FFFFFF;resize:vertical"></textarea>
+      <span style="font-size:12px;font-weight:500;color:#5B6270">Never include passwords or sign-in codes. We&#8217;ll never ask for them.</span>
+    </label>
+
+    <fieldset style="border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px">
+      <legend style="font-size:14px;font-weight:600;margin-bottom:8px">How much is it slowing you down?</legend>
+      <label style="display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:12px;background:#FFFFFF;border:1px solid #D6D3C8;font-size:15px"><input type="radio" name="u" style="width:18px;height:18px">A little: I can keep working</label>
+      <label style="display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:12px;background:#E8EDFD;border:2px solid #2952E3;font-size:15px;font-weight:600"><input type="radio" name="u" checked style="width:18px;height:18px">A lot: a deadline is at risk</label>
+      <label style="display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:12px;background:#FFFFFF;border:1px solid #D6D3C8;font-size:15px"><input type="radio" name="u" style="width:18px;height:18px">I can&#8217;t work at all</label>
+    </fieldset>
+
+    <label style="display:flex;align-items:center;justify-content:center;gap:8px;height:48px;border:1px dashed #94A3B8;border-radius:12px;font-size:14px;font-weight:600;color:#334155;background:#FFFFFF">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/></svg>
+      Add a screenshot (optional)
+      <input type="file" style="position:absolute;left:-9999px">
+    </label>
+
+    <button type="button" onClick="{{send}}" style="height:52px;border-radius:14px;border:0;background:#2952E3;color:#FFFFFF;font:inherit;font-weight:600;font-size:16px;cursor:pointer">Send request</button>
+    <p style="margin:0;font-size:12px;color:#5B6270;line-height:1.5;text-align:center">Your request may be a public record of the Northeast PDA.</p>
+  </form>
+  </sc-if>
+  <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+  <section style="padding:28px 22px;display:flex;flex-direction:column;gap:14px">
+    <div style="width:56px;height:56px;border-radius:999px;background:#15803D;color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center">✓</div>
+    <h2 style="margin:0;font-family:'Space Grotesk',sans-serif;font-size:24px">Request received</h2>
+    <p style="margin:0;font-size:15px;line-height:1.55;color:#334155">Reference <b>SD-1045</b>. A technician will reply by email. Because you said a deadline is at risk, we aim to reply within 2 business hours.</p>
+    <a href="ServiceDesk.html" style="font-size:13px;font-weight:700;color:#1C3BB0">Design review: see it arrive in the service desk →</a>
+  </section>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() { const self = this; const sent = !!this.state.sent; return { open: !sent, sent: sent, send: function () { self.setState({ sent: true }); } }; }
+}
+</script>
+<script>
+(function(){
+  const xdc=document.querySelector('x-dc');
+  const helmet=xdc.querySelector('helmet');
+  if(helmet){[...helmet.children].forEach(n=>document.head.appendChild(n)); helmet.remove();}
+  xdc.style.display='block';
+  const TEMPLATE=xdc.innerHTML;
+  const src=document.querySelector('script[type="text/x-dc"]');
+  const props={}; const dp=JSON.parse(src.getAttribute('data-props')||'{}');
+  for(const k in dp) if(k[0]!=='$' && dp[k] && typeof dp[k]==='object' && 'default' in dp[k]) props[k]=dp[k].default;
+  Object.assign(props, window.__props||{});
+  let comp;
+  class DCLogic{constructor(p){this.props=p||{};this.state={};} setState(s){Object.assign(this.state,typeof s==='function'?s(this.state):s); paint();} forceUpdate(){paint();}}
+  const Component=new Function('DCLogic', src.textContent+'\nreturn Component;')(DCLogic);
+  comp=new Component(props);
+  const look=(p,scope)=>{p=p.trim(); if(p==='true')return true; if(p==='false')return false; if(p==='null')return null; if(/^-?\d+(\.\d+)?$/.test(p))return Number(p); let v=scope; for(const s of p.split('.')){ if(v==null)return undefined; v=v[s];} return v;};
+  const HAS=/\{\{[^}]+\}\}/; const ALL=/\{\{([^}]+)\}\}/g;
+  const interp=(s,scope)=>{const m=s.match(/^\s*\{\{([^}]+)\}\}\s*$/); if(m) return look(m[1],scope); return s.replace(ALL,(_,p)=>{const v=look(p,scope);return v==null?'':String(v);});};
+  function render(node,scope){
+    for(const child of [...node.childNodes]){
+      if(child.nodeType===3){ if(HAS.test(child.nodeValue)){ const v=interp(child.nodeValue,scope); child.nodeValue=(v==null||v===false)?'':String(v);} continue; }
+      if(child.nodeType!==1) continue;
+      const tag=child.tagName.toLowerCase();
+      if(tag==='sc-for'){ const list=interp(child.getAttribute('list'),scope)||[]; const as=child.getAttribute('as')||'item'; const frag=document.createDocumentFragment();
+        list.forEach((it,i)=>{ const w=document.createElement('div'); w.innerHTML=child.innerHTML; render(w,{...scope,[as]:it,$index:i}); while(w.firstChild) frag.appendChild(w.firstChild); });
+        child.replaceWith(frag); continue; }
+      if(tag==='sc-if'){ const v=interp(child.getAttribute('value'),scope); if(v){ render(child,scope); const frag=document.createDocumentFragment(); while(child.firstChild) frag.appendChild(child.firstChild); child.replaceWith(frag);} else child.remove(); continue; }
+      for(const a of [...child.attributes]){
+        if(/^on/i.test(a.name)){ const fn=a.value.includes('{{')?interp(a.value,scope):null; child.removeAttribute(a.name); if(typeof fn==='function') child.addEventListener(a.name.slice(2).toLowerCase(),fn); continue; }
+        if(a.value.includes('{{')){ const v=interp(a.value,scope); if(v==null||v===false) child.removeAttribute(a.name); else child.setAttribute(a.name,String(v)); } }
+      render(child,scope);
+    }
+  }
+  function paint(){ xdc.innerHTML=TEMPLATE; render(xdc,comp.renderVals()); window.__done=true; }
+  paint();
+})();
+
+</script>
+</body>
+</html>

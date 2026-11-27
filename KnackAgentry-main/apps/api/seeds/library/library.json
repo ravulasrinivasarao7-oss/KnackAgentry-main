@@ -1,0 +1,981 @@
+{
+  "version": "lib-2026.11.25",
+  "note": "Seed library. Changes go through pull requests to this file (spec 6 · 16). State-law counts are KnackHook checklist items, not official counts.",
+  "standards": [
+    {
+      "id": "CIS-IG1",
+      "name": "CIS Controls IG1",
+      "version": "v8.1",
+      "always_on": true,
+      "note": "Working checklist"
+    },
+    {
+      "id": "CPG",
+      "name": "CISA CPG",
+      "version": "2.0",
+      "always_on": true,
+      "note": "Reference"
+    },
+    {
+      "id": "CSF",
+      "name": "NIST CSF",
+      "version": "2.0",
+      "always_on": true,
+      "note": "Board reporting"
+    },
+    {
+      "id": "RCW-42.56",
+      "name": "Public Records Act",
+      "version": "RCW 42.56",
+      "always_on": false
+    },
+    {
+      "id": "CORE",
+      "name": "Records retention",
+      "version": "CORE v5.0",
+      "always_on": false
+    },
+    {
+      "id": "SAO",
+      "name": "SAO IT policy guide",
+      "version": "reference",
+      "always_on": false
+    },
+    {
+      "id": "BREACH",
+      "name": "Breach notice",
+      "version": "RCW 42.56.590 / 19.255",
+      "always_on": false
+    },
+    {
+      "id": "PCI",
+      "name": "PCI DSS",
+      "version": "v4.0.1",
+      "always_on": false,
+      "note": "Scope depends on payment method; confirm with provider"
+    },
+    {
+      "id": "2CFR",
+      "name": "2 CFR 200.303",
+      "version": "2024 rev.",
+      "always_on": false,
+      "note": "Check grant terms"
+    },
+    {
+      "id": "CJIS",
+      "name": "CJIS Security Policy",
+      "version": "6.0",
+      "always_on": false,
+      "note": "Confirm with state CJIS contact"
+    },
+    {
+      "id": "HIPAA",
+      "name": "HIPAA Security Rule",
+      "version": "45 CFR 164 C",
+      "always_on": false,
+      "note": "Business associate agreements"
+    },
+    {
+      "id": "IRS1075",
+      "name": "IRS Publication 1075",
+      "version": "2021",
+      "always_on": false,
+      "note": "Specialist review"
+    },
+    {
+      "id": "KH",
+      "name": "KnackHook baseline",
+      "version": "2026.11",
+      "always_on": true,
+      "note": "Account ownership and approvals"
+    }
+  ],
+  "triggers": [
+    {
+      "key": "wa",
+      "label": "Washington public agency?",
+      "standard_ids": [
+        "RCW-42.56",
+        "CORE",
+        "SAO"
+      ],
+      "note": "Records officer: RCW 42.56.580",
+      "sort": 1
+    },
+    {
+      "key": "res",
+      "label": "Personal data of WA residents?",
+      "standard_ids": [
+        "BREACH"
+      ],
+      "note": "30 days; AG if more than 500 residents",
+      "sort": 2
+    },
+    {
+      "key": "card",
+      "label": "Takes card payments?",
+      "standard_ids": [
+        "PCI"
+      ],
+      "note": "Confirm scope with provider",
+      "sort": 3
+    },
+    {
+      "key": "grant",
+      "label": "Receives federal grants?",
+      "standard_ids": [
+        "2CFR"
+      ],
+      "note": "Check grant terms",
+      "sort": 4
+    },
+    {
+      "key": "cji",
+      "label": "Criminal justice information?",
+      "standard_ids": [
+        "CJIS"
+      ],
+      "note": "MFA required",
+      "sort": 5
+    },
+    {
+      "key": "phi",
+      "label": "Health information?",
+      "standard_ids": [
+        "HIPAA"
+      ],
+      "note": "Business associate agreements",
+      "sort": 6
+    },
+    {
+      "key": "fti",
+      "label": "Federal tax information?",
+      "standard_ids": [
+        "IRS1075"
+      ],
+      "note": "Specialist review",
+      "sort": 7
+    },
+    {
+      "key": "ins",
+      "label": "Cyber insurance?",
+      "standard_ids": [],
+      "note": "Request policy terms",
+      "sort": 8
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T-MFA-01",
+      "title": "Turn on MFA, admins first",
+      "area": "Identity",
+      "effort_hours": 8,
+      "owner_role": "technician",
+      "proof": "Sign-in report 100% MFA",
+      "lane": 1,
+      "needs_client_ok": true,
+      "gap_title": "Two-step sign-in (MFA) is not on for everyone"
+    },
+    {
+      "id": "T-ACC-01",
+      "title": "Staff and account list with start and end dates; leaver process",
+      "area": "Identity",
+      "effort_hours": 6,
+      "owner_role": "technician",
+      "proof": "Account list reconciled to staff list",
+      "lane": 1,
+      "needs_client_ok": false,
+      "gap_title": "No reliable list of staff accounts"
+    },
+    {
+      "id": "T-ACC-02",
+      "title": "Move tenant off reseller; agency owns all accounts and the domain",
+      "area": "Accounts",
+      "effort_hours": 60,
+      "owner_role": "technician + client",
+      "proof": "Tenant admin list and registrar record",
+      "lane": 1,
+      "needs_client_ok": true,
+      "gap_title": "Accounts, tenant or domain not owned by the agency"
+    },
+    {
+      "id": "T-ADM-01",
+      "title": "Separate admin accounts; two named break-glass holders",
+      "area": "Identity",
+      "effort_hours": 4,
+      "owner_role": "technician",
+      "proof": "Role assignment export",
+      "lane": 1,
+      "needs_client_ok": false,
+      "gap_title": "Admin access not separated or held by one person"
+    },
+    {
+      "id": "T-PWM-01",
+      "title": "Roll out a password manager; end shared logins",
+      "area": "Identity",
+      "effort_hours": 12,
+      "owner_role": "technician",
+      "proof": "Password manager seat report",
+      "lane": 2,
+      "needs_client_ok": true,
+      "gap_title": "Shared logins and no password manager"
+    },
+    {
+      "id": "T-BKP-01",
+      "title": "Add Microsoft 365 Backup and test a restore",
+      "area": "Backup",
+      "effort_hours": 16,
+      "owner_role": "technician",
+      "proof": "Restore test record",
+      "lane": 1,
+      "needs_client_ok": true,
+      "gap_title": "No backup outside Microsoft and no restore test"
+    },
+    {
+      "id": "T-DEV-01",
+      "title": "Enroll devices in Intune: inventory, encryption, updates, antivirus",
+      "area": "Devices",
+      "effort_hours": 24,
+      "owner_role": "technician",
+      "proof": "Intune compliance report",
+      "lane": 2,
+      "needs_client_ok": true,
+      "gap_title": "Devices not managed: inventory, encryption, updates"
+    },
+    {
+      "id": "T-NET-01",
+      "title": "Business firewall; close open remote access; separate guest Wi-Fi",
+      "area": "Network",
+      "effort_hours": 12,
+      "owner_role": "technician",
+      "proof": "Firewall config export",
+      "lane": 3,
+      "needs_client_ok": true,
+      "gap_title": "Office network and remote access not protected"
+    },
+    {
+      "id": "T-SHR-01",
+      "title": "Limit anyone-with-the-link sharing",
+      "area": "Data",
+      "effort_hours": 4,
+      "owner_role": "technician",
+      "proof": "Sharing policy screenshot",
+      "lane": 2,
+      "needs_client_ok": true,
+      "gap_title": "Files shared with anyone-with-the-link"
+    },
+    {
+      "id": "T-REC-01",
+      "title": "Adopt CORE retention schedule",
+      "area": "Records",
+      "effort_hours": 24,
+      "owner_role": "client board",
+      "proof": "Signed resolution",
+      "lane": 2,
+      "needs_client_ok": false,
+      "gap_title": "No retention schedule adopted"
+    },
+    {
+      "id": "T-REC-02",
+      "title": "Move agency files to SharePoint with retention labels",
+      "area": "Records",
+      "effort_hours": 40,
+      "owner_role": "technician + client",
+      "proof": "Site inventory and label report",
+      "lane": 3,
+      "needs_client_ok": true,
+      "gap_title": "Agency records scattered across personal stores"
+    },
+    {
+      "id": "T-REC-03",
+      "title": "Name records officer; start request log",
+      "area": "Records",
+      "effort_hours": 8,
+      "owner_role": "client board",
+      "proof": "Board minutes",
+      "lane": 1,
+      "needs_client_ok": false,
+      "gap_title": "No records officer or request log"
+    },
+    {
+      "id": "T-POL-01",
+      "title": "Staff IT rules; all staff sign",
+      "area": "Governance",
+      "effort_hours": 40,
+      "owner_role": "client + technician",
+      "proof": "Signatures in KnackAgentry",
+      "lane": 2,
+      "needs_client_ok": false,
+      "gap_title": "No written IT rules signed by staff"
+    },
+    {
+      "id": "T-MON-01",
+      "title": "Security alerts to KnackHook; sign up for CISA scanning",
+      "area": "Monitoring",
+      "effort_hours": 6,
+      "owner_role": "technician",
+      "proof": "Alert routing and CISA enrollment",
+      "lane": 2,
+      "needs_client_ok": false,
+      "gap_title": "No one watches security alerts"
+    },
+    {
+      "id": "T-IR-01",
+      "title": "Incident plan with breach notice steps; tabletop",
+      "area": "Incidents",
+      "effort_hours": 12,
+      "owner_role": "technician + client",
+      "proof": "Plan and tabletop notes",
+      "lane": 3,
+      "needs_client_ok": false,
+      "gap_title": "No practiced incident and breach notice plan"
+    },
+    {
+      "id": "T-VEN-01",
+      "title": "Vendor list with security and records terms",
+      "area": "Vendors",
+      "effort_hours": 8,
+      "owner_role": "client",
+      "proof": "Vendor register",
+      "lane": 3,
+      "needs_client_ok": false,
+      "gap_title": "No vendor list with security terms"
+    },
+    {
+      "id": "T-TRN-01",
+      "title": "Annual security awareness training",
+      "area": "Training",
+      "effort_hours": 6,
+      "owner_role": "technician",
+      "proof": "Completion report",
+      "lane": 3,
+      "needs_client_ok": false,
+      "gap_title": "No annual security training"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "CIS-5.1",
+      "standard_id": "CIS-IG1",
+      "title": "Inventory of accounts",
+      "area": "Identity",
+      "question_ids": [
+        "Q2.3"
+      ],
+      "task": "T-ACC-01",
+      "severity": "medium"
+    },
+    {
+      "id": "CIS-5.2",
+      "standard_id": "CIS-IG1",
+      "title": "Unique passwords",
+      "area": "Identity",
+      "question_ids": [
+        "Q3.2",
+        "Q5.3"
+      ],
+      "task": "T-PWM-01",
+      "severity": "medium"
+    },
+    {
+      "id": "CIS-5.4",
+      "standard_id": "CIS-IG1",
+      "title": "Restrict admin privileges to dedicated admin accounts",
+      "area": "Identity",
+      "question_ids": [
+        "Q3.3",
+        "Q5.2"
+      ],
+      "task": "T-ADM-01",
+      "severity": "high"
+    },
+    {
+      "id": "CIS-6.3",
+      "standard_id": "CIS-IG1",
+      "title": "MFA for externally exposed apps",
+      "area": "Identity",
+      "question_ids": [
+        "Q5.1"
+      ],
+      "check_ids": [
+        "CHK-ENTRA-07"
+      ],
+      "task": "T-MFA-01",
+      "severity": "critical"
+    },
+    {
+      "id": "CIS-6.5",
+      "standard_id": "CIS-IG1",
+      "title": "MFA for administrative access",
+      "area": "Identity",
+      "question_ids": [
+        "Q5.1"
+      ],
+      "check_ids": [
+        "CHK-ENTRA-07"
+      ],
+      "task": "T-MFA-01",
+      "severity": "critical"
+    },
+    {
+      "id": "CPG-2.H",
+      "standard_id": "CPG",
+      "title": "Phishing-resistant MFA",
+      "area": "Identity",
+      "question_ids": [
+        "Q5.1"
+      ],
+      "task": "T-MFA-01",
+      "severity": "critical"
+    },
+    {
+      "id": "CSF-PR.AA-03",
+      "standard_id": "CSF",
+      "title": "Users are authenticated",
+      "area": "Identity",
+      "question_ids": [
+        "Q5.1"
+      ],
+      "task": "T-MFA-01",
+      "severity": "high"
+    },
+    {
+      "id": "PCI-8.4",
+      "standard_id": "PCI",
+      "title": "MFA into the cardholder data environment",
+      "area": "Identity",
+      "question_ids": [
+        "Q5.1"
+      ],
+      "task": "T-MFA-01",
+      "severity": "high"
+    },
+    {
+      "id": "CJIS-5.6",
+      "standard_id": "CJIS",
+      "title": "Advanced authentication",
+      "area": "Identity",
+      "question_ids": [
+        "Q5.1"
+      ],
+      "task": "T-MFA-01",
+      "severity": "critical"
+    },
+    {
+      "id": "KH-ACCT-001",
+      "standard_id": "KH",
+      "title": "Agency owns its accounts, tenant and domain",
+      "area": "Accounts",
+      "question_ids": [
+        "Q3.1",
+        "Q4.1",
+        "Q9.3"
+      ],
+      "task": "T-ACC-02",
+      "severity": "critical"
+    },
+    {
+      "id": "KH-ACCT-002",
+      "standard_id": "KH",
+      "title": "Licenses bought centrally by the agency",
+      "area": "Accounts",
+      "question_ids": [
+        "Q3.1"
+      ],
+      "task": "T-ACC-02",
+      "severity": "high"
+    },
+    {
+      "id": "KH-APR-001",
+      "standard_id": "KH",
+      "title": "Named approver for IT changes",
+      "area": "Governance",
+      "question_ids": [
+        "Q2.1"
+      ],
+      "task": "T-POL-01",
+      "severity": "medium"
+    },
+    {
+      "id": "CSF-GV.RR-02",
+      "standard_id": "CSF",
+      "title": "Roles and responsibilities established",
+      "area": "Governance",
+      "question_ids": [
+        "Q2.1",
+        "Q2.2"
+      ],
+      "task": "T-POL-01",
+      "severity": "medium"
+    },
+    {
+      "id": "CIS-1.1",
+      "standard_id": "CIS-IG1",
+      "title": "Enterprise asset inventory",
+      "area": "Devices",
+      "question_ids": [
+        "Q6.1"
+      ],
+      "task": "T-DEV-01",
+      "severity": "medium"
+    },
+    {
+      "id": "CIS-3.6",
+      "standard_id": "CIS-IG1",
+      "title": "Encrypt data on end-user devices",
+      "area": "Devices",
+      "question_ids": [
+        "Q6.2"
+      ],
+      "task": "T-DEV-01",
+      "severity": "high"
+    },
+    {
+      "id": "CIS-7.3",
+      "standard_id": "CIS-IG1",
+      "title": "Automated OS patch management",
+      "area": "Devices",
+      "question_ids": [
+        "Q6.3"
+      ],
+      "task": "T-DEV-01",
+      "severity": "medium"
+    },
+    {
+      "id": "CIS-10.1",
+      "standard_id": "CIS-IG1",
+      "title": "Anti-malware software",
+      "area": "Devices",
+      "question_ids": [
+        "Q11.1"
+      ],
+      "task": "T-DEV-01",
+      "severity": "medium"
+    },
+    {
+      "id": "CIS-4.4",
+      "standard_id": "CIS-IG1",
+      "title": "Firewall on servers and network",
+      "area": "Network",
+      "question_ids": [
+        "Q7.1"
+      ],
+      "task": "T-NET-01",
+      "severity": "medium"
+    },
+    {
+      "id": "CIS-12.1",
+      "standard_id": "CIS-IG1",
+      "title": "Network infrastructure up to date; guest separated",
+      "area": "Network",
+      "question_ids": [
+        "Q7.1",
+        "Q7.2"
+      ],
+      "task": "T-NET-01",
+      "severity": "medium"
+    },
+    {
+      "id": "CPG-2.W",
+      "standard_id": "CPG",
+      "title": "No exploitable services on the internet",
+      "area": "Network",
+      "question_ids": [
+        "Q7.3"
+      ],
+      "task": "T-NET-01",
+      "severity": "critical"
+    },
+    {
+      "id": "CIS-3.3",
+      "standard_id": "CIS-IG1",
+      "title": "Data access control lists",
+      "area": "Data",
+      "question_ids": [
+        "Q8.1"
+      ],
+      "task": "T-SHR-01",
+      "severity": "medium"
+    },
+    {
+      "id": "WA-RET-001",
+      "standard_id": "CORE",
+      "title": "Agency records kept in a searchable agency store",
+      "area": "Records",
+      "question_ids": [
+        "Q8.3",
+        "Q9.3"
+      ],
+      "task": "T-REC-02",
+      "severity": "high"
+    },
+    {
+      "id": "CORE-5.0",
+      "standard_id": "CORE",
+      "title": "Retention schedule adopted",
+      "area": "Records",
+      "question_ids": [
+        "Q9.2"
+      ],
+      "task": "T-REC-01",
+      "severity": "high"
+    },
+    {
+      "id": "RCW-42.56.580",
+      "standard_id": "RCW-42.56",
+      "title": "Public records officer named and published",
+      "area": "Records",
+      "question_ids": [
+        "Q9.1"
+      ],
+      "task": "T-REC-03",
+      "severity": "high"
+    },
+    {
+      "id": "RCW-42.56.520",
+      "standard_id": "RCW-42.56",
+      "title": "Five-day response with a request log",
+      "area": "Records",
+      "question_ids": [
+        "Q9.4"
+      ],
+      "task": "T-REC-03",
+      "severity": "high"
+    },
+    {
+      "id": "RCW-42.56-EMAIL",
+      "standard_id": "RCW-42.56",
+      "title": "Agency business kept in agency systems",
+      "area": "Records",
+      "question_ids": [
+        "Q4.2",
+        "Q14.3"
+      ],
+      "task": "T-POL-01",
+      "severity": "medium"
+    },
+    {
+      "id": "CIS-11.2",
+      "standard_id": "CIS-IG1",
+      "title": "Automated backups",
+      "area": "Backup",
+      "question_ids": [
+        "Q10.1"
+      ],
+      "task": "T-BKP-01",
+      "severity": "critical"
+    },
+    {
+      "id": "CIS-11.5",
+      "standard_id": "CIS-IG1",
+      "title": "Test data recovery",
+      "area": "Backup",
+      "question_ids": [
+        "Q10.2"
+      ],
+      "task": "T-BKP-01",
+      "severity": "high"
+    },
+    {
+      "id": "CPG-2.R",
+      "standard_id": "CPG",
+      "title": "System backups kept separate",
+      "area": "Backup",
+      "question_ids": [
+        "Q10.1"
+      ],
+      "task": "T-BKP-01",
+      "severity": "critical"
+    },
+    {
+      "id": "CSF-DE.CM-01",
+      "standard_id": "CSF",
+      "title": "Networks and services are monitored",
+      "area": "Monitoring",
+      "question_ids": [
+        "Q11.2"
+      ],
+      "task": "T-MON-01",
+      "severity": "medium"
+    },
+    {
+      "id": "CPG-1.E",
+      "standard_id": "CPG",
+      "title": "Vulnerability scanning",
+      "area": "Monitoring",
+      "question_ids": [
+        "Q11.3"
+      ],
+      "task": "T-MON-01",
+      "severity": "low"
+    },
+    {
+      "id": "CIS-17.1",
+      "standard_id": "CIS-IG1",
+      "title": "Incident handling personnel and plan",
+      "area": "Incidents",
+      "question_ids": [
+        "Q12.1"
+      ],
+      "task": "T-IR-01",
+      "severity": "medium"
+    },
+    {
+      "id": "RCW-42.56.590",
+      "standard_id": "BREACH",
+      "title": "Breach notice within 30 days",
+      "area": "Incidents",
+      "question_ids": [
+        "Q12.1",
+        "Q8.2"
+      ],
+      "task": "T-IR-01",
+      "severity": "high"
+    },
+    {
+      "id": "PCI-12.10",
+      "standard_id": "PCI",
+      "title": "Incident response plan for card data",
+      "area": "Incidents",
+      "question_ids": [
+        "Q12.1"
+      ],
+      "task": "T-IR-01",
+      "severity": "medium"
+    },
+    {
+      "id": "CIS-15.1",
+      "standard_id": "CIS-IG1",
+      "title": "Inventory of service providers",
+      "area": "Vendors",
+      "question_ids": [
+        "Q13.1",
+        "Q13.2"
+      ],
+      "task": "T-VEN-01",
+      "severity": "low"
+    },
+    {
+      "id": "2CFR-200.303",
+      "standard_id": "2CFR",
+      "title": "Reasonable measures to safeguard protected information",
+      "area": "Governance",
+      "question_ids": [
+        "Q14.1",
+        "Q12.1"
+      ],
+      "task": "T-POL-01",
+      "severity": "medium"
+    },
+    {
+      "id": "SAO-POL-01",
+      "standard_id": "SAO",
+      "title": "Written IT policies acknowledged by staff",
+      "area": "Governance",
+      "question_ids": [
+        "Q14.1"
+      ],
+      "task": "T-POL-01",
+      "severity": "medium"
+    },
+    {
+      "id": "CIS-14.1",
+      "standard_id": "CIS-IG1",
+      "title": "Security awareness program",
+      "area": "Training",
+      "question_ids": [
+        "Q14.2"
+      ],
+      "task": "T-TRN-01",
+      "severity": "medium"
+    },
+    {
+      "id": "HIPAA-164.308",
+      "standard_id": "HIPAA",
+      "title": "Administrative safeguards",
+      "area": "Governance",
+      "question_ids": [
+        "Q14.1",
+        "Q14.2"
+      ],
+      "task": "T-POL-01",
+      "severity": "high"
+    },
+    {
+      "id": "IRS1075-9.3",
+      "standard_id": "IRS1075",
+      "title": "Safeguards for federal tax information",
+      "area": "Governance",
+      "question_ids": [
+        "Q5.1",
+        "Q14.1"
+      ],
+      "task": "T-POL-01",
+      "severity": "high"
+    }
+  ],
+  "prices": [
+    {
+      "sku": "SKU-M365BB",
+      "name": "Microsoft 365 Business Basic",
+      "vendor": "Microsoft",
+      "price": 7,
+      "unit": "user / month",
+      "checked_on": "2026-11-25",
+      "source": "Microsoft list price after July 1, 2026"
+    },
+    {
+      "sku": "SKU-M365BS",
+      "name": "Microsoft 365 Business Standard",
+      "vendor": "Microsoft",
+      "price": 14,
+      "unit": "user / month",
+      "checked_on": "2026-11-25",
+      "source": "Microsoft list price after July 1, 2026"
+    },
+    {
+      "sku": "SKU-M365BP",
+      "name": "Microsoft 365 Business Premium",
+      "vendor": "Microsoft",
+      "price": 22,
+      "unit": "user / month",
+      "checked_on": "2026-11-25",
+      "source": "Microsoft list price after July 1, 2026"
+    },
+    {
+      "sku": "SKU-M365E3",
+      "name": "Microsoft 365 E3",
+      "vendor": "Microsoft",
+      "price": 39,
+      "unit": "user / month",
+      "checked_on": "2026-11-25",
+      "source": "Microsoft list price after July 1, 2026"
+    },
+    {
+      "sku": "SKU-M365E5",
+      "name": "Microsoft 365 E5",
+      "vendor": "Microsoft",
+      "price": 60,
+      "unit": "user / month",
+      "checked_on": "2026-11-25",
+      "source": "Microsoft list price after July 1, 2026"
+    },
+    {
+      "sku": "SKU-M365F1",
+      "name": "Microsoft 365 F1",
+      "vendor": "Microsoft",
+      "price": 3,
+      "unit": "user / month",
+      "checked_on": "2026-11-25",
+      "source": "Microsoft list price after July 1, 2026"
+    },
+    {
+      "sku": "SKU-M365F3",
+      "name": "Microsoft 365 F3",
+      "vendor": "Microsoft",
+      "price": 10,
+      "unit": "user / month",
+      "checked_on": "2026-11-25",
+      "source": "Microsoft list price after July 1, 2026"
+    },
+    {
+      "sku": "SKU-M365BKP",
+      "name": "Microsoft 365 Backup",
+      "vendor": "Microsoft",
+      "price": 0.15,
+      "unit": "GB / month",
+      "checked_on": "2026-11-25",
+      "source": "Microsoft list price"
+    },
+    {
+      "sku": "SKU-GCC-G3",
+      "name": "Office 365 / Microsoft 365 G3 (GCC)",
+      "vendor": "Microsoft",
+      "price": null,
+      "unit": "user / month",
+      "checked_on": "2026-11-25",
+      "source": "[SOURCE NEEDED] reseller quote"
+    },
+    {
+      "sku": "SKU-GCC-G5",
+      "name": "Microsoft 365 G5 (GCC)",
+      "vendor": "Microsoft",
+      "price": null,
+      "unit": "user / month",
+      "checked_on": "2026-11-25",
+      "source": "[SOURCE NEEDED] reseller quote"
+    },
+    {
+      "sku": "KH-SETUP-A",
+      "name": "KnackHook setup, Option A",
+      "vendor": "KnackHook",
+      "price": 1500,
+      "unit": "one time",
+      "checked_on": "2026-11-02",
+      "source": "KnackHook rate card"
+    },
+    {
+      "sku": "KH-SETUP-B",
+      "name": "KnackHook setup, Option B",
+      "vendor": "KnackHook",
+      "price": 4500,
+      "unit": "one time",
+      "checked_on": "2026-11-02",
+      "source": "KnackHook rate card ($3,000 to $6,000 range)"
+    },
+    {
+      "sku": "KH-SETUP-C",
+      "name": "KnackHook setup, Option C",
+      "vendor": "KnackHook",
+      "price": 6500,
+      "unit": "one time",
+      "checked_on": "2026-11-02",
+      "source": "KnackHook rate card"
+    },
+    {
+      "sku": "KH-CARE-HR",
+      "name": "KnackHook support hour",
+      "vendor": "KnackHook",
+      "price": 125,
+      "unit": "hour",
+      "checked_on": "2026-11-02",
+      "source": "KnackHook rate card"
+    },
+    {
+      "sku": "KH-MANAGED",
+      "name": "KnackHook managed care",
+      "vendor": "KnackHook",
+      "price": 45,
+      "unit": "user / month",
+      "checked_on": "2026-11-02",
+      "source": "KnackHook rate card"
+    }
+  ],
+  "prompts": [
+    {
+      "id": "gap_explain@7",
+      "task": "gap_explain",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "id": "doc_to_answers@3",
+      "task": "doc_to_answers",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "id": "desk_draft@12",
+      "task": "desk_draft",
+      "model": "claude-sonnet-5-5"
+    },
+    {
+      "id": "desk_sort@5",
+      "task": "desk_sort",
+      "model": "claude-haiku-5-5"
+    },
+    {
+      "id": "proposal_narrative@2",
+      "task": "proposal_narrative",
+      "model": "claude-opus-5-5"
+    }
+  ]
+}

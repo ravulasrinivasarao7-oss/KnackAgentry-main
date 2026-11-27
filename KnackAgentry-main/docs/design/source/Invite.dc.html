@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invite and links</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F4EF}
+a{color:#2952E3;text-decoration:none}a:hover{color:#1C3BB0}
+.nav a{color:#C9D2E0}.nav a:hover{color:#FFFFFF}
+.card{background:#FFFFFF;border:1px solid #E4E2DA;border-radius:20px}
+.h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:18px}
+span[style*="height:22px"]{justify-self:start;align-self:center}
+.mono{font-family:'JetBrains Mono',monospace}
+.muted{color:#5B6270}
+.btn{height:44px;padding:0 18px;border-radius:12px;background:#2952E3;color:#FFFFFF;font-weight:600;font-size:14px;display:inline-flex;align-items:center;border:0;cursor:pointer;font-family:inherit}
+.btn2{height:44px;padding:0 16px;border-radius:12px;background:#FFFFFF;color:#111827;font-weight:600;font-size:14px;display:inline-flex;align-items:center;border:1px solid #E4E2DA;cursor:pointer;font-family:inherit}
+.seg{display:inline-flex;background:#EDECE6;border-radius:12px;padding:4px;gap:2px}
+.seg span{height:34px;padding:0 14px;border-radius:9px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;color:#334155}
+.seg span[aria-pressed="true"]{background:#FFFFFF;color:#111827;box-shadow:0 1px 2px rgba(0,0,0,0.08)}
+.th{font-size:12px;font-weight:600;color:#5B6270;text-transform:uppercase;letter-spacing:0.5px}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;font-family:Inter,system-ui,sans-serif;color:#111827;background:#F5F4EF">
+
+<nav class="nav" aria-label="Main" style="flex:1 1 232px;max-width:256px;background:#0E1A2B;padding:24px 18px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box">
+  <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:#FFFFFF;font-size:17px;padding:0 4px">KnackHook Assist</div>
+  <div style="display:flex;flex-direction:column;gap:2px;font-size:14px;font-weight:500">
+    <div style="font-size:11px;letter-spacing:0.8px;text-transform:uppercase;color:#93A3BA;padding:0 12px 6px">Workspace</div>
+    <a href="Home.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Home</a>
+    <a href="Invite.dc.html" aria-current="page" style="padding:9px 12px;border-radius:10px;background:#1C2B44;color:#FFFFFF;display:flex;justify-content:space-between">Invite and links</a>
+    <a href="ServiceDesk.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Service desk<span style="font-size:11px;background:#2952E3;color:#fff;border-radius:999px;padding:1px 7px">6</span></a>
+    <a href="Library.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Library</a>
+  </div>
+  <button aria-label="Switch client" style="text-align:left;background:#13223A;border:1px solid #1C2B44;border-radius:14px;padding:12px;color:#FFFFFF;font:inherit;cursor:pointer">
+    <div style="font-size:11px;letter-spacing:0.8px;text-transform:uppercase;color:#93A3BA">Client</div>
+    <div style="font-size:14px;font-weight:600;margin-top:4px;display:flex;justify-content:space-between;gap:6px">Cedar Creek Water District (sample)<span style="color:#93A3BA">▾</span></div>
+    <div style="font-size:12px;color:#C9D2E0;margin-top:2px">Special district · 22 staff · WA</div>
+    <div style="margin-top:8px"><span style="font-size:11px;font-weight:600;background:#15803D;color:#fff;border-radius:999px;padding:2px 8px">Stage: Supported</span></div>
+  </button>
+  <div style="display:flex;flex-direction:column;gap:2px;font-size:14px;font-weight:500">
+    <a href="Overview.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Overview</a>
+    <a href="ClientIntake.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Intake</a>
+    <a href="GapAnalysis.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Gap analysis</a>
+    <a href="Proposal.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Proposal</a>
+    <a href="Plan.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Plan</a>
+    <a href="Operations.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Operations</a>
+    <a href="Backup.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Backup</a>
+    <a href="Records.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Records requests</a>
+    <a href="Incidents.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Incidents</a>
+  </div>
+</nav>
+
+<main style="flex:999 1 560px;min-width:0;padding:28px 36px 44px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+
+  <header style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between">
+    <div>
+      <div style="font-size:13px;color:#5B6270;font-weight:500">Workspace · secure links for clients · every link is single-purpose, expiring and logged</div>
+      <h1 style="margin:6px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:30px;letter-spacing:-0.4px">Invite an organization and share its intake link</h1>
+      <p style="margin:0;font-size:15px;color:#5B6270;max-width:780px;line-height:1.55">Create the organization, generate its secure link and send it. The client opens the step-by-step intake form from that link; on submit the answers land in the staff Intake review. The same screen tracks every link you have shared.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><a class="btn2" href="Home.dc.html">Back to Home</a></div>
+  </header>
+
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start">
+    <section class="card" style="padding:20px">
+      <h2 class="h2">1 · Organization and contact</h2>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px">
+        <sc-for list="{{fields}}" as="f"><label style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600">{{f.l}}<input type="text" value="{{f.v}}" style="height:44px;border:1px solid #D6D3C8;border-radius:10px;padding:0 12px;font:inherit;font-weight:400;font-size:14px"></label></sc-for>
+      </div>
+      <div style="margin-top:14px;font-size:13px;font-weight:600">Organization type</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><sc-for list="{{types}}" as="t"><button onClick="{{t.pick}}" style="{{t.st}}">{{t.t}}</button></sc-for></div>
+      <h2 class="h2" style="margin-top:22px">2 · Link settings</h2>
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px">
+        <div><div style="font-size:13px;font-weight:600">Purpose</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><sc-for list="{{purposes}}" as="t"><button onClick="{{t.pick}}" style="{{t.st}}">{{t.t}}</button></sc-for></div></div>
+        <div><div style="font-size:13px;font-weight:600">Expires after</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><sc-for list="{{expiry}}" as="t"><button onClick="{{t.pick}}" style="{{t.st}}">{{t.t}}</button></sc-for></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
+        <sc-for list="{{opts}}" as="o"><button onClick="{{o.flip}}" style="display:flex;gap:10px;align-items:center;background:none;border:0;padding:0;font:inherit;font-size:13px;cursor:pointer;text-align:left"><span style="width:20px;height:20px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:12px;background:{{o.bg}};border:2px solid {{o.bd}}">{{o.m}}</span>{{o.t}}</button></sc-for>
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-top:18px"><button class="btn" onClick="{{create}}">{{createLabel}}</button></div>
+    </section>
+    <section style="display:flex;flex-direction:column;gap:14px">
+      <sc-if value="{{created}}" hint-placeholder-val="{{ true }}">
+      <div style="background:#E7F4EC;border:2px solid #15803D;border-radius:20px;padding:20px">
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:19px;font-weight:700;color:#166534">Secure link ready for {{orgName}}</div>
+        <div style="display:flex;gap:8px;margin-top:12px;align-items:center"><div class="mono" style="flex:1;min-width:0;background:#FFFFFF;border:1px solid #BFE3CB;border-radius:10px;padding:12px;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">https://assist.knackhook.com/p/{{slug}}/7Hq2xV9mKp4Lr8Tz</div><button class="btn2" onClick="{{copy}}" style="height:44px">{{copyLabel}}</button></div>
+        <div style="font-size:12px;color:#166534;margin-top:8px;line-height:1.5">{{linkNote}}</div>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn" onClick="{{email}}" style="background:#15803D">{{emailLabel}}</button><a class="btn2" href="IntakeForm.dc.html">Open as the client →</a></div>
+      </div>
+      </sc-if>
+      <sc-if value="{{notCreated}}" hint-placeholder-val="{{ false }}">
+      <div style="border:2px dashed #D6D3C8;border-radius:20px;padding:26px;text-align:center;color:#5B6270;font-size:14px;line-height:1.5">Fill in the organization and press <b>Create secure link</b>. The link appears here once; it is stored only as a hash.</div>
+      </sc-if>
+      <div style="background:#0E1A2B;border-radius:20px;padding:18px;color:#FFFFFF">
+        <h2 class="h2" style="font-size:16px">What the client gets</h2>
+        <sc-for list="{{flow}}" as="f"><div style="display:flex;gap:10px;margin-top:10px;font-size:13px;line-height:1.45"><span style="width:22px;height:22px;flex:none;border-radius:999px;background:#2952E3;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700">{{f.n}}</span><span><b>{{f.t}}</b> <span style="color:#C9D2E0">{{f.d}}</span></span></div></sc-for>
+      </div>
+    </section>
+  </div>
+  <section aria-label="Shared links" class="card" style="overflow:hidden">
+    <div style="padding:14px 20px;border-bottom:1px solid #EEECE5;display:flex;justify-content:space-between;align-items:center"><h2 class="h2">Shared links</h2><span class="muted" style="font-size:12px">Opens, progress and submits update live</span></div>
+    <div class="th" style="display:grid;grid-template-columns:minmax(0,1.3fr) 150px 150px 190px 130px 150px;gap:12px;padding:9px 20px;background:#FAFAF7"><span>Organization · contact</span><span>Purpose</span><span>Status</span><span>Progress</span><span>Expires</span><span>Actions</span></div>
+    <sc-for list="{{links}}" as="l" hint-placeholder-count="7">
+      <div style="display:grid;grid-template-columns:minmax(0,1.3fr) 150px 150px 190px 130px 150px;gap:12px;padding:11px 20px;border-top:1px solid #EEECE5;align-items:center">
+        <div><div style="font-size:14px;font-weight:600">{{l.org}}</div><div class="muted" style="font-size:12px">{{l.who}}</div></div>
+        <span style="font-size:13px">{{l.purpose}}</span>
+        <span style="{{l.sb}}">{{l.status}}</span>
+        <div><div style="height:6px;border-radius:999px;background:#EEECE5;overflow:hidden"><span style="display:block;height:100%;width:{{l.pct}};background:{{l.pc}}"></span></div><div class="muted" style="font-size:11px;margin-top:3px">{{l.act}}</div></div>
+        <span style="font-size:12px">{{l.exp}}</span>
+        <div style="display:flex;gap:10px;font-size:13px;font-weight:600"><a href="{{l.href}}">{{l.open}}</a><button onClick="{{l.revoke}}" style="background:none;border:0;padding:0;font:inherit;font-weight:600;color:{{l.rc}};cursor:pointer">{{l.rl}}</button></div>
+      </div>
+    </sc-for>
+  </section>
+  <p style="margin:0;font-size:12px;color:#5B6270">Sample organizations and link values. Real links use at least 128-bit random tokens; only a hash is stored.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const b = (bg, fg) => 'height:22px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;background:' + bg + ';color:' + fg + ';white-space:nowrap';
+    const OK = b('#E7F4EC', '#166534'), WARN = b('#FDF1E4', '#9A3412'), BAD = b('#FDECEA', '#B42318'), INFO = b('#E8EDFD', '#1C3BB0'), NEU = b('#EEF1F6', '#334155'), CRIT = b('#B42318', '#FFFFFF');
+
+    const self = this, st = this.state;
+    const chip = function (on) { return 'height:34px;padding:0 12px;border-radius:999px;font-size:13px;font-family:inherit;cursor:pointer;' + (on ? 'background:#2952E3;color:#FFFFFF;border:1px solid #2952E3;font-weight:600' : 'background:#FFFFFF;color:#334155;border:1px solid #D6D3C8'); };
+    const type = st.type || 'Special district', purpose = st.purpose || 'Intake form', exp = st.exp || '30 days';
+    const set = function (k, v) { return function () { const o = {}; o[k] = v; self.setState(o); }; };
+    const fields = [{ l: 'Organization name', v: 'Lakeside Water District (sample)' }, { l: 'Approx. staff', v: '18' }, { l: 'Main website or email domain', v: 'lakeside-water.example' }, { l: 'State', v: 'Washington' }, { l: 'Contact name', v: 'Jordan P. (sample)' }, { l: 'Contact email', v: 'jordan@lakeside-water.example' }];
+    const types = ['Public agency', 'Special district', 'Nonprofit', 'Business'].map(function (t) { return { t: t, st: chip(t === type), pick: set('type', t) }; });
+    const purposes = ['Intake form', 'Proposal approval', 'Request form'].map(function (t) { return { t: t, st: chip(t === purpose), pick: set('purpose', t) }; });
+    const expiry = ['14 days', '30 days', '60 days'].map(function (t) { return { t: t, st: chip(t === exp), pick: set('exp', t) }; });
+    const o = st.o || { rem: true, code: true, consent: true, cc: false };
+    const OPT = [['rem', 'Email reminders on day 3 and day 7 if not finished'], ['code', 'Ask for a 6-digit email code when the link is opened'], ['consent', 'Ask for scan consent inside the form (section 4)'], ['cc', 'Copy the account manager on every email']];
+    const opts = OPT.map(function (r) { const on = !!o[r[0]]; return { t: r[1], m: on ? '✓' : '', bg: on ? '#2952E3' : '#FFFFFF', bd: on ? '#2952E3' : '#94A3B8', flip: function () { const n = Object.assign({}, o); n[r[0]] = !on; self.setState({ o: n }); } }; });
+    const created = !!st.created;
+    const flow = [
+      { n: 1, t: 'Email from KnackHook LLC', d: 'with the link and what to expect (about 30 minutes).' },
+      { n: 2, t: 'Opens the link', d: 'enters the email code; no account or password needed.' },
+      { n: 3, t: 'Fills 15 sections', d: 'answers save as they go; Not sure is always allowed.' },
+      { n: 4, t: 'Reviews and submits', d: 'gets a reference number and a copy by email.' },
+      { n: 5, t: 'Lands in Assist', d: 'stage moves to Intake review; staff are notified on Home.' }
+    ];
+    const rev = st.rev || {};
+    const L = function (id, org, who, purpose, status, pct, act, exp, href, open) {
+      const r = !!rev[id]; const s = r ? 'Revoked' : status;
+      const sb = { 'Submitted': OK, 'In progress': INFO, 'Opened': INFO, 'Sent': NEU, 'Awaiting decision': WARN, 'Active': OK, 'Expired': BAD, 'Revoked': BAD }[s];
+      return { org: org, who: who, purpose: purpose, status: s, sb: sb, pct: r ? '0%' : pct, pc: s === 'Submitted' || s === 'Active' ? '#15803D' : '#2952E3', act: r ? 'Revoked just now' : act, exp: exp, href: href, open: open,
+        rl: r ? 'Revoked' : status === 'Expired' ? 'Resend' : 'Revoke', rc: r ? '#94A3B8' : status === 'Expired' ? '#2952E3' : '#B42318', revoke: function () { if (status === 'Expired') return; const n = Object.assign({}, rev); n[id] = true; self.setState({ rev: n }); } };
+    };
+    const links = [
+      L('a', 'Pine Hollow PDA (sample)', 'Dana R. · director', 'Intake form', 'Submitted', '100%', 'Submitted Nov 20 · 47 of 47', 'Used', 'ClientIntake.dc.html', 'Review'),
+      L('b', 'Pine Hollow PDA (sample)', 'Dana R. · director', 'Proposal approval', 'Awaiting decision', '50%', 'Opened Nov 25, 4:12 PM', 'Dec 25', 'ClientPortal.dc.html', 'Preview'),
+      L('c', 'Maple Library Friends (sample)', 'Office manager', 'Intake form', 'In progress', '60%', '9 of 15 sections · reminder sent', 'Dec 23', 'IntakeForm.dc.html', 'Preview'),
+      L('d', 'Eastside Port District (sample)', 'Finance director', 'Intake form', 'Sent', '0%', 'Sent Nov 24 · not opened', 'Dec 24', 'IntakeForm.dc.html', 'Preview'),
+      L('e', 'Cedar Creek Water District (sample)', 'All staff', 'Request form', 'Active', '100%', 'Permanent · 14 requests this month', 'No expiry', 'RequestForm.dc.html', 'Preview'),
+      L('f', 'Hilltop Cemetery District (sample)', 'Clerk', 'Intake form', 'Expired', '20%', 'Last opened Oct 2', 'Expired Oct 30', 'IntakeForm.dc.html', 'Preview')
+    ];
+    const slug = purpose === 'Intake form' ? 'intake' : purpose === 'Proposal approval' ? 'approve' : 'request';
+    return { fields, types, purposes, expiry, opts, created, notCreated: !created, flow, links, slug, orgName: 'Lakeside Water District (sample)',
+      create: function () { self.setState({ created: true, copied: false, emailed: false }); }, createLabel: created ? 'Create a new link' : 'Create secure link',
+      copy: function () { self.setState({ copied: true }); }, copyLabel: st.copied ? 'Copied ✓' : 'Copy',
+      email: function () { self.setState({ emailed: true }); }, emailLabel: st.emailed ? 'Sent to jordan@… ✓' : 'Email it to the contact',
+      linkNote: 'Expires in ' + exp + (o.code ? ' · email code required' : '') + (o.rem ? ' · reminders day 3 and 7' : '') + '. Shown now only; Resend makes a new link and revokes this one.' };
+  }
+}
+</script>
+</body>
+</html>

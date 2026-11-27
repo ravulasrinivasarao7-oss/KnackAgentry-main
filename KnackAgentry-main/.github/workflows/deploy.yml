@@ -1,0 +1,64 @@
+name: Deploy
+
+# dev deploys on every push to main after CI passes; staging and prod are manual and need approval
+# (GitHub environment protection rules). AWS access is via OIDC: no stored AWS keys.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Environment to deploy
+        type: choice
+        options: [dev, staging, prod]
+        default: dev
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    # Turned on once AWS is connected: repo variable DEPLOY_ENABLED=true (docs/DEPLOYMENT.md)
+    if: vars.DEPLOY_ENABLED == 'true' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: ${{ github.event.inputs.environment || 'dev' }}
+    concurrency:
+      group: deploy-${{ github.event.inputs.environment || 'dev' }}
+      cancel-in-progress: false
+    env:
+      ENV_NAME: ${{ github.event.inputs.environment || 'dev' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Build web
+        run: npm run build -w @kh/web
+      - name: AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: us-west-2
+      - name: CDK deploy
+        working-directory: infra
+        run: |
+          npx cdk deploy --all -c env=$ENV_NAME \
+            -c sesFrom="${{ vars.SES_FROM }}" -c alarmEmail="${{ vars.ALARM_EMAIL }}" -c aiLive="${{ vars.AI_LIVE || 'false' }}" \
+            --require-approval never --outputs-file cdk-outputs.json
+      - name: Smoke test
+        run: |
+          URL=$(node -e "const o=require('./infra/cdk-outputs.json');console.log(o['KnackAgentry-'+process.env.ENV_NAME].AppUrl)")
+          echo "App: $URL"
+          for i in $(seq 1 30); do
+            if curl -fsS "$URL/health" | grep -q '"ok":true'; then echo healthy; exit 0; fi
+            sleep 10
+          done
+          echo "health check failed"; exit 1

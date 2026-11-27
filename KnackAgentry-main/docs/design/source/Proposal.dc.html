@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Proposal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F4EF}
+a{color:#2952E3;text-decoration:none}a:hover{color:#1C3BB0}
+.nav a{color:#C9D2E0}.nav a:hover{color:#FFFFFF}
+.card{background:#FFFFFF;border:1px solid #E4E2DA;border-radius:20px}
+.h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:18px}
+span[style*="height:22px"]{justify-self:start;align-self:center}
+.mono{font-family:'JetBrains Mono',monospace}
+.muted{color:#5B6270}
+.btn{height:44px;padding:0 18px;border-radius:12px;background:#2952E3;color:#FFFFFF;font-weight:600;font-size:14px;display:inline-flex;align-items:center;border:0;cursor:pointer;font-family:inherit}
+.btn2{height:44px;padding:0 16px;border-radius:12px;background:#FFFFFF;color:#111827;font-weight:600;font-size:14px;display:inline-flex;align-items:center;border:1px solid #E4E2DA;cursor:pointer;font-family:inherit}
+.seg{display:inline-flex;background:#EDECE6;border-radius:12px;padding:4px;gap:2px}
+.seg span{height:34px;padding:0 14px;border-radius:9px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;color:#334155}
+.seg span[aria-pressed="true"]{background:#FFFFFF;color:#111827;box-shadow:0 1px 2px rgba(0,0,0,0.08)}
+.th{font-size:12px;font-weight:600;color:#5B6270;text-transform:uppercase;letter-spacing:0.5px}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;font-family:Inter,system-ui,sans-serif;color:#111827;background:#F5F4EF">
+
+<nav class="nav" aria-label="Main" style="flex:1 1 232px;max-width:256px;background:#0E1A2B;padding:24px 18px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box">
+  <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:#FFFFFF;font-size:17px;padding:0 4px">KnackHook Assist</div>
+  <div style="display:flex;flex-direction:column;gap:2px;font-size:14px;font-weight:500">
+    <div style="font-size:11px;letter-spacing:0.8px;text-transform:uppercase;color:#93A3BA;padding:0 12px 6px">Workspace</div>
+    <a href="Home.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Home</a>
+    <a href="Invite.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Invite and links</a>
+    <a href="ServiceDesk.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Service desk<span style="font-size:11px;background:#2952E3;color:#fff;border-radius:999px;padding:1px 7px">6</span></a>
+    <a href="Library.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Library</a>
+  </div>
+  <button aria-label="Switch client" style="text-align:left;background:#13223A;border:1px solid #1C2B44;border-radius:14px;padding:12px;color:#FFFFFF;font:inherit;cursor:pointer">
+    <div style="font-size:11px;letter-spacing:0.8px;text-transform:uppercase;color:#93A3BA">Client</div>
+    <div style="font-size:14px;font-weight:600;margin-top:4px;display:flex;justify-content:space-between;gap:6px">Pine Hollow PDA (sample)<span style="color:#93A3BA">▾</span></div>
+    <div style="font-size:12px;color:#C9D2E0;margin-top:2px">Public agency · 14 staff · WA</div>
+    <div style="margin-top:8px"><span style="font-size:11px;font-weight:600;background:#2952E3;color:#fff;border-radius:999px;padding:2px 8px">Stage: Proposal</span></div>
+  </button>
+  <div style="display:flex;flex-direction:column;gap:2px;font-size:14px;font-weight:500">
+    <a href="Overview.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Overview</a>
+    <a href="ClientIntake.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Intake</a>
+    <a href="GapAnalysis.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Gap analysis</a>
+    <a href="Proposal.dc.html" aria-current="page" style="padding:9px 12px;border-radius:10px;background:#1C2B44;color:#FFFFFF;display:flex;justify-content:space-between">Proposal</a>
+    <a href="Plan.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Plan</a>
+    <a href="Operations.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Operations</a>
+    <a href="Backup.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Backup</a>
+    <a href="Records.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Records requests</a>
+    <a href="Incidents.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Incidents</a>
+  </div>
+</nav>
+
+<main style="flex:999 1 560px;min-width:0;padding:28px 36px 44px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+  <section aria-label="Client stage" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#FFFFFF;border:1px solid #E4E2DA;border-radius:16px;padding:10px 14px"><a href="ClientIntake.dc.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#111827;font-size:13px;font-weight:500;"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#15803D;color:#fff">✓</span>Intake</a><span style="width:18px;height:2px;background:#15803D"></span><a href="GapAnalysis.dc.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#111827;font-size:13px;font-weight:500;"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#15803D;color:#fff">✓</span>Gap analysis</a><span style="width:18px;height:2px;background:#15803D"></span><a href="Proposal.dc.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#111827;font-size:13px;font-weight:700;background:#E8EDFD"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#2952E3;color:#fff">3</span>Proposal</a><span style="width:18px;height:2px;background:#E4E2DA"></span><a href="Proposal.dc.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#5B6270;font-size:13px;font-weight:500;"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#EEF1F6;color:#5B6270">4</span>Approved</a><span style="width:18px;height:2px;background:#E4E2DA"></span><a href="Plan.dc.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#5B6270;font-size:13px;font-weight:500;"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#EEF1F6;color:#5B6270">5</span>Plan</a><span style="width:18px;height:2px;background:#E4E2DA"></span><a href="Overview.dc.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#5B6270;font-size:13px;font-weight:500;"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#EEF1F6;color:#5B6270">6</span>Supported</a><span style="margin-left:auto;font-size:12px;color:#5B6270">Gate to client: all checks pass + reviewer signs</span></section>
+  <header style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between">
+    <div>
+      <div style="font-size:13px;color:#5B6270;font-weight:500">Pine Hollow PDA (sample) · proposal v2 · prices checked Nov 25, 2026</div>
+      <h1 style="margin:6px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:30px;letter-spacing:-0.4px">Proposal: three ways to close 9 gaps</h1>
+      <p style="margin:0;font-size:15px;color:#5B6270;max-width:780px;line-height:1.55">Options, packages and the client report are one object. The package is picked from staff size and the gaps each option closes; license math comes from the price table. The reviewer fixes the checks on the right, signs, and the client gets one link.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><a class="btn2" href="ClientPortal.dc.html">Preview what the client sees</a><button class="btn" style="background:#94A3B8;cursor:not-allowed" aria-disabled="true">Send to client · 2 fixes left</button></div>
+  </header>
+
+  <section aria-label="Size tier" class="card" style="padding:14px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+    <div style="font-size:14px"><b>14 staff</b> (12 office, 2 field) → size tier</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{tiers}}" as="t"><span style="{{t.st}}">{{t.n}}</span></sc-for></div>
+    <div class="muted" style="font-size:12px;margin-left:auto;max-width:360px;line-height:1.4">Rule: Business plans stop at 300 users; government cloud only if a contract or data type requires it.</div>
+  </section>
+  <section aria-label="Options" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+    <sc-for list="{{opts}}" as="o" hint-placeholder-count="3">
+      <button onClick="{{o.pick}}" style="{{o.card}};text-align:left;font-family:inherit;color:#111827;cursor:pointer">
+        <div style="display:flex;justify-content:space-between;align-items:center"><span class="mono" style="font-size:12px;color:#5B6270">OPTION {{o.k}} {{o.selTxt}}</span><sc-if value="{{o.rec}}"><span style="{{o.rb}}">Recommended</span></sc-if></div>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:21px;font-weight:700;margin-top:6px">{{o.name}}</div>
+        <div class="muted" style="font-size:13px;margin-top:4px;line-height:1.45;min-height:38px">{{o.what}}</div>
+        <div style="display:flex;gap:3px;margin-top:12px"><sc-for list="{{o.meter}}" as="m"><span style="flex:1;height:8px;border-radius:3px;background:{{m}}"></span></sc-for></div>
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:6px"><span>Closes <b>{{o.closed}} of 9</b> gaps</span><span>Coverage after: <b>{{o.after}}</b></span></div>
+        <div style="border-top:1px solid #EEECE5;margin-top:12px;padding-top:10px;display:flex;flex-direction:column;gap:7px;font-size:13px">
+          <sc-for list="{{o.lines}}" as="l"><div style="display:flex;justify-content:space-between;gap:8px"><span class="muted">{{l.k}}</span><b style="text-align:right">{{l.v}}</b></div></sc-for>
+        </div>
+      </button>
+    </sc-for>
+  </section>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:start">
+    <section aria-label="Package" class="card" style="overflow:hidden">
+      <div style="padding:14px 18px;border-bottom:1px solid #EEECE5;display:flex;justify-content:space-between;align-items:center"><h2 class="h2">Package for Option {{sel}} · click an option above</h2><span class="muted" style="font-size:12px">Every line closes a named gap</span></div>
+      <div class="th" style="display:grid;grid-template-columns:150px minmax(0,1fr) 90px 120px;gap:12px;padding:9px 18px;background:#FAFAF7"><span>Need</span><span>Tool</span><span>Closes</span><span>Cost / month</span></div>
+      <sc-for list="{{stack}}" as="s" hint-placeholder-count="10">
+        <div style="display:grid;grid-template-columns:150px minmax(0,1fr) 90px 120px;gap:12px;padding:10px 18px;border-top:1px solid #EEECE5;align-items:center">
+          <span style="font-size:13px;font-weight:600">{{s.need}}</span><div style="min-width:0"><div style="font-size:13px">{{s.tool}}</div><div class="muted" style="font-size:11px">{{s.note}}</div></div><span class="mono" style="font-size:11px;color:#1C3BB0">{{s.gap}}</span><div><span style="{{s.b}}">{{s.cost}}</span></div>
+        </div>
+      </sc-for>
+      <div style="padding:12px 18px;border-top:1px solid #EEECE5;background:#0E1A2B;color:#FFFFFF;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;font-size:13px"><span class="mono">{{math}}</span><span>Microsoft subtotal <b style="font-family:'Space Grotesk',sans-serif;font-size:22px;margin-left:8px">{{sub}}</b></span></div>
+    </section>
+    <aside style="display:flex;flex-direction:column;gap:14px">
+      <section style="background:#0E1A2B;border-radius:20px;padding:18px;color:#FFFFFF">
+        <h2 class="h2" style="font-size:16px">Checks before sending</h2>
+        <sc-for list="{{checks}}" as="c" hint-placeholder-count="6">
+          <div style="display:flex;gap:10px;align-items:flex-start;background:#13223A;border-radius:12px;padding:10px 12px;margin-top:8px"><span style="width:10px;height:10px;border-radius:999px;background:{{c.c}};margin-top:4px;flex:none"></span><div><div style="font-size:13px;font-weight:600">{{c.t}}</div><div style="font-size:11px;color:#93A3BA;margin-top:2px">{{c.n}}</div></div></div>
+        </sc-for>
+        <button onClick="{{sign}}" style="display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13px;background:none;border:0;padding:0;color:#FFFFFF;font-family:inherit;cursor:pointer"><span style="width:20px;height:20px;border-radius:6px;border:2px solid {{sigBd}};background:{{sigBg}};display:inline-flex;align-items:center;justify-content:center;font-size:12px">{{sigM}}</span>I reviewed this proposal (reviewer signature)</button>
+      </section>
+      <section class="card" style="padding:16px">
+        <h2 class="h2" style="font-size:15px">Edit log</h2>
+        <sc-for list="{{log}}" as="l"><div style="font-size:12px;border-top:1px solid #EEECE5;padding:8px 0;margin-top:4px"><b>{{l.w}}</b> <span class="muted">{{l.t}}</span></div></sc-for>
+      </section>
+    </aside>
+  </div>
+  <p style="margin:0;font-size:12px;color:#5B6270">Microsoft list prices per user per month, annual, after July 1, 2026; confirm with the reseller before sending. KnackHook fees come from the price sheet. Sample client.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const b = (bg, fg) => 'height:22px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;background:' + bg + ';color:' + fg + ';white-space:nowrap';
+    const OK = b('#E7F4EC', '#166534'), WARN = b('#FDF1E4', '#9A3412'), BAD = b('#FDECEA', '#B42318'), INFO = b('#E8EDFD', '#1C3BB0'), NEU = b('#EEF1F6', '#334155'), CRIT = b('#B42318', '#FFFFFF');
+
+    const on = 'height:30px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;background:#2952E3;color:#FFFFFF';
+    const off = 'height:30px;padding:0 12px;border-radius:999px;font-size:12px;display:inline-flex;align-items:center;background:#FFFFFF;border:1px solid #E4E2DA;color:#5B6270';
+    const tiers = ['1 to 9', '10 to 49 · Premium + F3', '50 to 300', '300+ · E3 / E5', 'Government cloud'].map(function (n, i) { return { n: n, st: i === 1 ? on : off }; });
+    const G = '#15803D', N = '#E4E2DA';
+    const meter = function (n) { const o = []; for (let i = 0; i < 9; i++) o.push(i < n ? G : N); return o; };
+    const self = this, st = this.state, sel = st.sel || 'B';
+    const O = function (k, name, what, closed, after, rec, lines) {
+      return { k: k, pick: function () { self.setState({ sel: k }); }, selTxt: k === sel ? '· selected' : '', name: name, what: what, closed: closed, after: after, rec: rec, lines: lines, meter: meter(closed),
+        rb: 'height:22px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;background:#2952E3;color:#FFFFFF',
+        card: 'border-radius:20px;padding:18px;background:' + (k === sel ? '#F3F6FE' : '#FFFFFF') + ';' + (k === sel ? 'border:2px solid #2952E3;box-shadow:0 6px 20px rgba(41,82,227,0.12)' : 'border:1px solid #E4E2DA') };
+    };
+    const opts = [
+      O('A', 'Foundation', 'One agency account each, MFA, domain and email in the agency’s name.', 4, '54%', false, [{ k: 'Closes', v: 'G1 G5 G6 G9' }, { k: 'Microsoft / month', v: '$284' }, { k: 'KnackHook setup', v: '$1,500 to $3,000' }, { k: 'KnackHook monthly', v: 'None' }, { k: 'Timeline', v: '30 days' }]),
+      O('B', 'Records and Recovery', 'Everything in A, plus backup, retention, records request steps and staff IT rules.', 9, '86%', true, [{ k: 'Closes', v: 'All 9 gaps' }, { k: 'Microsoft / month', v: '$344' }, { k: 'KnackHook setup', v: '$3,000 to $6,000' }, { k: 'KnackHook monthly', v: 'As used' }, { k: 'Timeline', v: '90 days' }]),
+      O('C', 'Managed', 'Everything in B, plus ongoing support, monthly checks and a quarterly re-check report.', 9, '92%', false, [{ k: 'Closes', v: 'All 9 + keeps them closed' }, { k: 'Microsoft / month', v: '$344' }, { k: 'KnackHook setup', v: '$3,000 to $6,000' }, { k: 'KnackHook monthly', v: '$900 to $1,800' }, { k: 'Timeline', v: '90 days, then ongoing' }])
+    ];
+    const S = function (need, tool, note, gap, cost, b, inn) { return { need: need, tool: tool, note: note, gap: gap, cost: cost, b: b, inn: inn || 'ABC' }; };
+    const stack = [
+      S('Identity and MFA', 'Entra ID P1 (in Business Premium)', 'MFA, conditional access', 'G1', 'Included', OK),
+      S('Agency accounts', 'Business Premium × 12, F3 × 2', 'Replaces personal subscriptions', 'G5 G6', '$284', INFO),
+      S('Devices', 'Intune', 'Inventory, encryption, updates', 'G1', 'Included', OK),
+      S('Endpoint protection', 'Defender for Business', 'Antivirus, detection', 'G1', 'Included', OK),
+      S('Backup', 'Microsoft 365 Backup', 'Mail, OneDrive, SharePoint', 'G2', '~$60', INFO, 'BC'),
+      S('Records', 'Purview retention + eDiscovery Standard', 'Labels, holds, search', 'G3 G4 G7', 'Included', OK, 'BC'),
+      S('Email trust', 'DMARC, DKIM in DNS', 'Set at registrar', 'G9', 'No cost', OK),
+      S('Password manager', 'Business password manager', 'Admin and vendor logins', 'G1', 'Quote needed', WARN),
+      S('Training', 'Training and phishing tests', 'Completion records', 'G8', 'Quote needed', WARN, 'BC'),
+      S('Outside checks', 'CISA Cyber Hygiene scan; SAO cyber checkup', 'Free public services', 'G8', 'Free', OK, 'BC'),
+      S('Managed care', 'Monthly checks, service desk, quarterly re-check', 'KnackHook service', 'keeps all closed', '$900 to $1,800', INFO, 'C')
+    ].filter(function (x) { return x.inn.indexOf(sel) >= 0; });
+    const C = function (t, n, c) { return { t: t, n: n, c: c }; };
+    const checks = [
+      C('Every claim cites evidence', '41 of 41 claims linked to evidence or rules', '#4ADE80'),
+      C('Prices dated within 30 days', 'Price table checked Nov 25, 2026', '#4ADE80'),
+      C('No banned wording', '1 found: "guarantee" in Option C text', '#F87171'),
+      C('Quotes needed are marked', '2 items show "Quote needed"', '#4ADE80'),
+      C('Client contact verified', 'Director email not yet verified', '#F87171'),
+      C('Reviewer signature', st.signed ? 'Signed just now' : 'Waiting', st.signed ? '#4ADE80' : '#FBBF77')
+    ];
+    const log = [{ w: 'Reviewer', t: 'changed Option B timeline 60 → 90 days · 9:58 AM' }, { w: 'Reviewer', t: 'edited G4 explanation · 9:55 AM' }, { w: 'System', t: 'prices filled from price table v2026-11 · 9:52 AM' }];
+    const signed = !!st.signed;
+    return { tiers, opts, stack, checks, log, sel, math: sel === 'A' ? '12 × Premium $22 + 2 × F3 $10' : '12 × Premium $22 + 2 × F3 $10 + ~400 GB × $0.15', sub: sel === 'A' ? '$284' : '$344',
+      sign: function () { self.setState({ signed: !signed }); }, sigBd: signed ? '#4ADE80' : '#93A3BA', sigBg: signed ? '#15803D' : 'transparent', sigM: signed ? '✓' : '' };
+  }
+}
+</script>
+</body>
+</html>

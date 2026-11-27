@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gap analysis</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F4EF}
+a{color:#2952E3;text-decoration:none}a:hover{color:#1C3BB0}
+.nav a{color:#C9D2E0}.nav a:hover{color:#FFFFFF}
+.card{background:#FFFFFF;border:1px solid #E4E2DA;border-radius:20px}
+.h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:18px}
+span[style*="height:22px"]{justify-self:start;align-self:center}
+.mono{font-family:'JetBrains Mono',monospace}
+.muted{color:#5B6270}
+.btn{height:44px;padding:0 18px;border-radius:12px;background:#2952E3;color:#FFFFFF;font-weight:600;font-size:14px;display:inline-flex;align-items:center;border:0;cursor:pointer;font-family:inherit}
+.btn2{height:44px;padding:0 16px;border-radius:12px;background:#FFFFFF;color:#111827;font-weight:600;font-size:14px;display:inline-flex;align-items:center;border:1px solid #E4E2DA;cursor:pointer;font-family:inherit}
+.seg{display:inline-flex;background:#EDECE6;border-radius:12px;padding:4px;gap:2px}
+.seg span{height:34px;padding:0 14px;border-radius:9px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;color:#334155}
+.seg span[aria-pressed="true"]{background:#FFFFFF;color:#111827;box-shadow:0 1px 2px rgba(0,0,0,0.08)}
+.th{font-size:12px;font-weight:600;color:#5B6270;text-transform:uppercase;letter-spacing:0.5px}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;font-family:Inter,system-ui,sans-serif;color:#111827;background:#F5F4EF">
+
+<nav class="nav" aria-label="Main" style="flex:1 1 232px;max-width:256px;background:#0E1A2B;padding:24px 18px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box">
+  <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:#FFFFFF;font-size:17px;padding:0 4px">KnackHook Assist</div>
+  <div style="display:flex;flex-direction:column;gap:2px;font-size:14px;font-weight:500">
+    <div style="font-size:11px;letter-spacing:0.8px;text-transform:uppercase;color:#93A3BA;padding:0 12px 6px">Workspace</div>
+    <a href="Home.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Home</a>
+    <a href="Invite.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Invite and links</a>
+    <a href="ServiceDesk.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Service desk<span style="font-size:11px;background:#2952E3;color:#fff;border-radius:999px;padding:1px 7px">6</span></a>
+    <a href="Library.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Library</a>
+  </div>
+  <button aria-label="Switch client" style="text-align:left;background:#13223A;border:1px solid #1C2B44;border-radius:14px;padding:12px;color:#FFFFFF;font:inherit;cursor:pointer">
+    <div style="font-size:11px;letter-spacing:0.8px;text-transform:uppercase;color:#93A3BA">Client</div>
+    <div style="font-size:14px;font-weight:600;margin-top:4px;display:flex;justify-content:space-between;gap:6px">Pine Hollow PDA (sample)<span style="color:#93A3BA">▾</span></div>
+    <div style="font-size:12px;color:#C9D2E0;margin-top:2px">Public agency · 14 staff · WA</div>
+    <div style="margin-top:8px"><span style="font-size:11px;font-weight:600;background:#2952E3;color:#fff;border-radius:999px;padding:2px 8px">Stage: Proposal</span></div>
+  </button>
+  <div style="display:flex;flex-direction:column;gap:2px;font-size:14px;font-weight:500">
+    <a href="Overview.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Overview</a>
+    <a href="ClientIntake.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Intake</a>
+    <a href="GapAnalysis.dc.html" aria-current="page" style="padding:9px 12px;border-radius:10px;background:#1C2B44;color:#FFFFFF;display:flex;justify-content:space-between">Gap analysis</a>
+    <a href="Proposal.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Proposal</a>
+    <a href="Plan.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Plan</a>
+    <a href="Operations.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Operations</a>
+    <a href="Backup.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Backup</a>
+    <a href="Records.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Records requests</a>
+    <a href="Incidents.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Incidents</a>
+  </div>
+</nav>
+
+<main style="flex:999 1 560px;min-width:0;padding:28px 36px 44px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+  <section aria-label="Client stage" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#FFFFFF;border:1px solid #E4E2DA;border-radius:16px;padding:10px 14px"><a href="ClientIntake.dc.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#111827;font-size:13px;font-weight:500;"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#15803D;color:#fff">✓</span>Intake</a><span style="width:18px;height:2px;background:#15803D"></span><a href="GapAnalysis.dc.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#111827;font-size:13px;font-weight:500;"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#15803D;color:#fff">✓</span>Gap analysis</a><span style="width:18px;height:2px;background:#15803D"></span><a href="Proposal.dc.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#111827;font-size:13px;font-weight:700;background:#E8EDFD"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#2952E3;color:#fff">3</span>Proposal</a><span style="width:18px;height:2px;background:#E4E2DA"></span><a href="Proposal.dc.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#5B6270;font-size:13px;font-weight:500;"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#EEF1F6;color:#5B6270">4</span>Approved</a><span style="width:18px;height:2px;background:#E4E2DA"></span><a href="Plan.dc.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#5B6270;font-size:13px;font-weight:500;"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#EEF1F6;color:#5B6270">5</span>Plan</a><span style="width:18px;height:2px;background:#E4E2DA"></span><a href="Overview.dc.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#5B6270;font-size:13px;font-weight:500;"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#EEF1F6;color:#5B6270">6</span>Supported</a><span style="margin-left:auto;font-size:12px;color:#5B6270">Gate to proposal: every AI item reviewed ✓</span></section>
+  <header style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between">
+    <div>
+      <div style="font-size:13px;color:#5B6270;font-weight:500">Pine Hollow PDA (sample) · run 14 · Nov 25, 9:52 AM · rules v2026.11.2 · Claude API</div>
+      <h1 style="margin:6px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:30px;letter-spacing:-0.4px">Gap analysis: 9 gaps across 9 standards</h1>
+      <p style="margin:0;font-size:15px;color:#5B6270;max-width:780px;line-height:1.55">One list of gaps, scored by the rules engine and explained by Claude. Switch the view to see gaps by priority, by standard or by area. Each gap shows the rule result and the AI explanation side by side, with the evidence both used.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn2">Re-run scans</button><a class="btn" href="Proposal.dc.html">Build proposal</a></div>
+  </header>
+
+  <section aria-label="Totals" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px">
+    <sc-for list="{{kpis}}" as="k" hint-placeholder-count="5">
+      <div class="card" style="padding:14px 16px;border-radius:16px"><div class="muted" style="font-size:12px;font-weight:500">{{k.l}}</div><div style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;margin-top:2px;color:{{k.c}}">{{k.v}}</div><div class="muted" style="font-size:11px">{{k.n}}</div></div>
+    </sc-for>
+  </section>
+  <section aria-label="View" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <span class="seg" role="group" aria-label="Group gaps"><sc-for list="{{groupBtns}}" as="g"><span role="button" tabindex="0" aria-pressed="{{g.on}}" onClick="{{g.pick}}" style="cursor:pointer">{{g.t}}</span></sc-for></span>
+      <span class="seg" role="group" aria-label="Show"><sc-for list="{{aiBtns}}" as="g"><span role="button" tabindex="0" aria-pressed="{{g.on}}" onClick="{{g.pick}}" style="cursor:pointer">{{g.t}}</span></sc-for></span>
+    </div>
+    <span class="muted" style="font-size:13px">Filter: <b style="color:#111827">{{filterName}}</b> · click a standard on the left<sc-if value="{{hasFilter}}" hint-placeholder-val="{{ false }}"> · <button onClick="{{clear}}" style="background:none;border:0;padding:0;color:#2952E3;font:inherit;font-weight:600;cursor:pointer">clear</button></sc-if></span>
+  </section>
+  <div style="display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start">
+    <aside style="display:flex;flex-direction:column;gap:14px">
+      <section class="card" style="padding:14px">
+        <h2 class="h2" style="font-size:15px">Standards in scope</h2>
+        <sc-for list="{{stds}}" as="s" hint-placeholder-count="9">
+          <button onClick="{{s.pick}}" style="display:block;width:100%;text-align:left;font-family:inherit;color:#111827;cursor:pointer;padding:8px 6px;border:0;border-top:1px solid #EEECE5;margin-top:6px;border-radius:8px;background:{{s.bg}}">
+            <div style="display:flex;justify-content:space-between;font-size:13px"><span style="font-weight:600">{{s.n}}</span><span style="font-weight:600">{{s.p}}</span></div>
+            <div style="height:6px;border-radius:999px;background:#EEECE5;margin-top:6px;overflow:hidden;display:flex"><span style="width:{{s.cw}};background:#15803D"></span><span style="width:{{s.pw}};background:#F59E0B"></span></div>
+            <div class="mono" style="font-size:10px;color:#5B6270;margin-top:4px">{{s.ref}}</div>
+          </button>
+        </sc-for>
+        <div class="muted" style="font-size:11px;margin-top:10px;line-height:1.5">Not in scope: CJIS, HIPAA, IRS 1075 (sector triggers answered No)</div>
+      </section>
+      <section class="card" style="padding:14px">
+        <h2 class="h2" style="font-size:15px">Scan evidence</h2>
+        <sc-for list="{{scans}}" as="s" hint-placeholder-count="8">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-top:1px solid #EEECE5;margin-top:4px"><div style="min-width:0"><div style="font-size:12px;font-weight:600">{{s.n}}</div><div class="mono" style="font-size:10px;color:#5B6270">{{s.e}}</div></div><span style="{{s.b}}">{{s.s}}</span></div>
+        </sc-for>
+      </section>
+    </aside>
+    <section aria-label="Gaps" style="display:flex;flex-direction:column;gap:10px">
+      <sc-if value="{{showG1}}" hint-placeholder-val="{{ true }}">
+      <article class="card" style="border:2px solid #2952E3;overflow:hidden">
+        <div style="padding:16px 20px;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap">
+          <div><div style="display:flex;gap:8px;align-items:center"><span style="{{crit}}">Critical</span><span class="mono" style="font-size:11px;color:#5B6270">G1 · area: Sign-in and identity</span></div><div style="font-size:19px;font-weight:700;margin-top:8px">No two-step sign-in (MFA) for anyone</div></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;max-width:420px;justify-content:flex-end"><sc-for list="{{g1.reqs}}" as="r"><span class="mono" style="height:24px;padding:0 8px;border-radius:7px;background:#F3F6FE;border:1px solid #C7D3FB;font-size:11px;display:inline-flex;align-items:center;color:#1C3BB0">{{r}}</span></sc-for></div>
+        </div>
+        <div style="display:grid;grid-template-columns:{{g1cols}};border-top:1px solid #EEECE5">
+          <div style="padding:16px 20px;background:#FAFAF7;border-right:1px solid #EEECE5">
+            <div class="th">Rule result</div>
+            <div style="font-size:14px;margin-top:8px;line-height:1.55">Missed in <b>6 requirements</b> across 5 standards. Severity is Critical because the rule <span class="mono" style="font-size:12px">KH-SEV-MFA</span> applies to any account with email access.</div>
+            <div class="th" style="margin-top:14px">Evidence</div>
+            <sc-for list="{{g1.ev}}" as="e"><div style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:13px"><span style="width:8px;height:8px;border-radius:2px;background:{{e.c}};flex:none"></span><b class="mono" style="font-size:11px;color:#1C3BB0">{{e.id}}</b><span>{{e.t}}</span></div></sc-for>
+          </div>
+          <sc-if value="{{aiOn}}" hint-placeholder-val="{{ true }}">
+          <div style="padding:16px 20px">
+            <div style="display:flex;justify-content:space-between;align-items:center"><div class="th">Claude explains</div><span class="mono" style="font-size:11px;color:#5B6270">claude-sonnet-5-5 · validated 3/3 citations</span></div>
+            <p style="font-size:14px;line-height:1.6;margin:8px 0 0;color:#334155">Every staff account signs in with a password alone. Because the agency’s sign-in runs through GoDaddy, a stolen password opens email, files and the board’s shared folder. Records requests and grant reports both depend on that email.</p>
+            <div style="background:#E8EDFD;border-radius:12px;padding:12px 14px;margin-top:12px">
+              <div style="font-size:13px;font-weight:700;color:#1C3BB0">Suggested fix · 1 day · technician</div>
+              <div style="font-size:13px;margin-top:4px;line-height:1.5">Turn on MFA with the Microsoft Authenticator app for all 14 staff, admins first. Block older sign-in methods that skip MFA. Proof: sign-in report showing 100% MFA.</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:10px;flex-wrap:wrap">
+              <span style="font-size:12px"><span class="muted">Confidence </span><b style="color:#166534">High</b><span class="muted"> · 2 of 3 evidence items verified by scan</span></span>
+              <div style="display:flex;gap:8px"><button class="btn2" style="height:36px" onClick="{{g1edit}}">Edit</button><button class="btn2" style="height:36px" onClick="{{g1rej}}">Reject</button><button class="btn" style="height:36px" onClick="{{g1acc}}">{{g1label}}</button></div>
+            </div>
+          </div>
+          </sc-if>
+        </div>
+      </article>
+      </sc-if>
+      <div class="card" style="overflow:hidden">
+        <div style="display:grid;grid-template-columns:86px minmax(0,1fr) 210px 120px 110px;gap:12px;padding:10px 18px;background:#FAFAF7" class="th"><span>Severity</span><span>Gap</span><span>Affects</span><span>{{aiCol}}</span><span>Fix effort</span></div>
+        <sc-for list="{{groups}}" as="grp" hint-placeholder-count="3">
+        <div style="padding:8px 18px;border-top:1px solid #EEECE5;background:#F3F6FE;font-size:12px;font-weight:700;color:#1C3BB0">{{grp.title}} · {{grp.n}}</div>
+        <sc-for list="{{grp.rows}}" as="r">
+          <div style="display:grid;grid-template-columns:86px minmax(0,1fr) 210px 120px 110px;gap:12px;padding:12px 18px;border-top:1px solid #EEECE5;align-items:center">
+            <span style="{{r.sb}}">{{r.sev}}</span>
+            <div style="min-width:0"><div style="font-size:14px;font-weight:600"><span class="mono" style="font-size:11px;color:#5B6270;margin-right:6px">{{r.id}}</span>{{r.t}}</div><div class="muted" style="font-size:12px;margin-top:2px">{{r.why}}</div></div>
+            <span class="mono" style="font-size:11px;color:#1C3BB0">{{r.std}}</span>
+            <span style="{{r.ab}}">{{r.ai}}</span>
+            <span style="font-size:12px">{{r.eff}}</span>
+          </div>
+        </sc-for>
+        </sc-for>
+      </div>
+      <div style="background:#E7F4EC;border-radius:16px;padding:14px 18px;font-size:13px;color:#166534"><b>Already in place (5):</b> antivirus on all laptops · automatic Windows updates · office router firewall · board minutes published · HTTPS on website</div>
+    </section>
+  </div>
+  <p style="margin:0;font-size:12px;color:#5B6270">Sample analysis. Severity, status and counts come from the rules engine; Claude writes the explanation and suggested fix only. State-law requirement counts are KnackHook checklist items, not official counts.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1520}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const b = (bg, fg) => 'height:22px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;background:' + bg + ';color:' + fg + ';white-space:nowrap';
+    const OK = b('#E7F4EC', '#166534'), WARN = b('#FDF1E4', '#9A3412'), BAD = b('#FDECEA', '#B42318'), INFO = b('#E8EDFD', '#1C3BB0'), NEU = b('#EEF1F6', '#334155'), CRIT = b('#B42318', '#FFFFFF');
+
+    const crit = CRIT;
+    const kpis = [
+      { l: 'Coverage today', v: '32%', n: '47 of 147 requirements · 33 partial', c: '#B42318' },
+      { l: 'Gaps', v: '9', n: '4 critical · 3 high · 2 medium', c: '#111827' },
+      { l: 'Standards in scope', v: '9', n: '3 ruled out by triggers', c: '#111827' },
+      { l: 'AI items reviewed', v: '9 / 9', n: '7 accepted · 2 edited', c: '#166534' },
+      { l: 'Evidence verified', v: '56%', n: 'scan or document', c: '#1C3BB0' }
+    ];
+    const self = this, st = this.state;
+    const group = st.group || 'priority', aiOn = st.ai !== false, filter = st.filter || null;
+    const S = function (n, ref, c, p, m, key) { const t = c + p + m; return { n: n, key: key, ref: ref, bg: filter === key ? '#E8EDFD' : 'transparent', pick: function () { self.setState({ filter: filter === key ? null : key }); }, cw: Math.round(c / t * 100) + '%', pw: Math.round(p / t * 100) + '%', p: Math.round((c + p / 2) / t * 100) + '%' }; };
+    const stds = [S('Public Records Act', 'RCW 42.56', 2, 2, 5, 'PRA'), S('Records retention', 'CORE v5.0 · RCW 40.14', 1, 1, 4, 'RET'), S('Breach notice', 'RCW 42.56.590', 1, 1, 2, 'BRE'), S('CIS Controls v8.1 IG1', '56 safeguards', 21, 9, 26, 'CIS'), S('CISA CPG 2.0', 'reference', 9, 6, 12, 'CPG'), S('NIST CSF 2.0', '6 functions', 4, 8, 6, 'CSF'), S('PCI DSS', 'confirm scope', 3, 2, 3, 'PCI'), S('2 CFR 200.303', 'federal grants', 2, 1, 2, 'CFR'), S('SAO IT policy guide', 'reference', 4, 3, 7, 'SAO')];
+    const NAMES = {}; stds.forEach(function (x) { NAMES[x.key] = x.n; });
+    const sc = function (n, e, s, b) { return { n: n, e: e, s: s, b: b }; };
+    const scans = [sc('Mail host (MX)', 'Microsoft 365', 'Found', OK), sc('Microsoft sign-in', 'federated · GoDaddy', 'Reseller', WARN), sc('Registrar', 'GoDaddy · owner hidden', 'Check', WARN), sc('SPF', 'includes Microsoft', 'Found', OK), sc('DMARC', 'no _dmarc record', 'Missing', BAD), sc('DKIM', 'no selectors', 'Not set', WARN), sc('Website TLS', 'valid · auto-renew', 'Valid', OK), sc('Domain expiry', 'Aug 14, 2027 (RDAP)', 'OK', OK)];
+    const g1 = { reqs: ['CIS 6.3', 'CIS 6.5', 'CPG 2.0 MFA', 'CSF PR.AA', 'PCI DSS 8.4', '2 CFR 200.303'],
+      ev: [{ id: 'ev_q5.1', t: 'Client: "No one uses two-step sign-in"', c: '#C2410C' }, { id: 'ev_scan2', t: 'Sign-in realm: federated to GoDaddy', c: '#15803D' }, { id: 'ev_scan9', t: 'No MFA prompt on test sign-in page flow', c: '#15803D' }] };
+    const SV = { Critical: CRIT, High: BAD, Medium: WARN };
+    const R = function (id, sev, t, why, std, ai, eff, area, keys) { return { id: id, sev: sev, sb: SV[sev], t: t, why: why, std: std, ai: aiOn ? ai : '', ab: aiOn ? (ai === 'Accepted' ? OK : INFO) : '', eff: eff, area: area, keys: keys }; };
+    const rows = [
+      R('G2', 'Critical', 'No backup outside Microsoft', 'Deleted or encrypted data may not come back', 'CIS 11.2 · CSF RC · CPG', 'Accepted', '2 days', 'Backup and recovery', ['CIS','CPG','CSF','SAO']),
+      R('G3', 'Critical', 'No public records officer named', 'Requests depend on one person’s memory', 'RCW 42.56.580', 'Accepted', 'Board vote', 'Records and retention', ['PRA','SAO']),
+      R('G4', 'Critical', 'No retention schedule applied', 'Records deleted too early or kept forever', 'CORE v5.0 · RCW 40.14', 'Edited', '3 days', 'Records and retention', ['RET','PRA','SAO']),
+      R('G5', 'High', 'Staff on personal Microsoft 365 subscriptions', 'Agency cannot search, hold or keep those files', 'KH-ACCT-001 · CIS 5.1', 'Accepted', '2 hrs / person', 'Accounts and licensing', ['CIS','RET','PRA']),
+      R('G6', 'High', 'Microsoft 365 held through GoDaddy', 'Admin control and billing sit with the reseller', 'KH-ACCT-002', 'Accepted', '1 to 2 weeks', 'Accounts and licensing', ['CIS','SAO']),
+      R('G7', 'High', 'No records request log or clock', 'Five-day response can be missed', 'RCW 42.56.520 · .100', 'Accepted', '1 day', 'Records and retention', ['PRA']),
+      R('G8', 'Medium', 'No written IT rules or training', 'Each person handles passwords and records differently', 'SAO guide · CIS 14.1', 'Edited', '1 week', 'Policies and training', ['SAO','CIS','CSF','CPG']),
+      R('G9', 'Medium', 'DMARC record missing', 'Others can send mail that looks like the agency', 'CIS 9.2', 'Accepted', '1 hour', 'Domain and email', ['CIS','CPG'])
+    ];
+    const G1KEYS = ['CIS', 'CPG', 'CSF', 'PCI', 'CFR'];
+    const fr = rows.filter(function (r) { return !filter || r.keys.indexOf(filter) >= 0; });
+    let groups = [];
+    if (group === 'priority') groups = ['Critical', 'High', 'Medium'].map(function (s) { return { title: s, rows: fr.filter(function (r) { return r.sev === s; }) }; });
+    if (group === 'area') { const areas = []; fr.forEach(function (r) { if (areas.indexOf(r.area) < 0) areas.push(r.area); }); groups = areas.map(function (a) { return { title: a, rows: fr.filter(function (r) { return r.area === a; }) }; }); }
+    if (group === 'standard') groups = stds.filter(function (x) { return !filter || x.key === filter; }).map(function (x) { return { title: x.n + ' (a gap shows under every standard it affects)', rows: fr.filter(function (r) { return r.keys.indexOf(x.key) >= 0; }) }; });
+    groups = groups.filter(function (g) { return g.rows.length; }).map(function (g) { return { title: g.title, n: g.rows.length + (g.rows.length > 1 ? ' gaps' : ' gap'), rows: g.rows }; });
+    const btn = function (t, on, fn) { return { t: t, on: on ? 'true' : 'false', pick: fn }; };
+    const g1s = st.g1 || 'Accepted';
+    return { crit, kpis, stds, scans, g1, groups, aiOn, aiCol: aiOn ? 'AI item' : '',
+      groupBtns: [btn('By priority', group === 'priority', function () { self.setState({ group: 'priority' }); }), btn('By standard', group === 'standard', function () { self.setState({ group: 'standard' }); }), btn('By area', group === 'area', function () { self.setState({ group: 'area' }); })],
+      aiBtns: [btn('Rules + AI', aiOn, function () { self.setState({ ai: true }); }), btn('Rules only', !aiOn, function () { self.setState({ ai: false }); })],
+      filterName: filter ? NAMES[filter] : 'All standards', hasFilter: !!filter, clear: function () { self.setState({ filter: null }); },
+      showG1: !filter || G1KEYS.indexOf(filter) >= 0, g1cols: aiOn ? 'minmax(0,1fr) minmax(0,1.25fr)' : 'minmax(0,1fr)',
+      g1label: g1s === 'Accepted' ? 'Accepted ✓' : 'Accept', g1acc: function () { self.setState({ g1: 'Accepted' }); }, g1rej: function () { self.setState({ g1: 'Rejected' }); }, g1edit: function () { self.setState({ g1: 'Editing' }); } };
+  }
+}
+</script>
+</body>
+</html>

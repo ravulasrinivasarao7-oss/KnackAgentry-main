@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: knackagentry
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/knackagentry
+      AUTH_MODE: dev
+      AI_MODE: stub
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Migrate and seed
+        run: npm run db:reset
+      - name: Test (engine, gates, isolation, API)
+        run: npm test
+      - name: Build
+        run: |
+          npm run build -w @kh/api
+          npm run build -w @kh/worker
+          npm run build -w @kh/web
+      - name: CDK synth (dev)
+        working-directory: infra
+        run: npx cdk synth --all -c env=dev -c account=111111111111 --quiet

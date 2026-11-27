@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Intake (staff review)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F4EF}
+a{color:#2952E3;text-decoration:none}a:hover{color:#1C3BB0}
+.nav a{color:#C9D2E0}.nav a:hover{color:#FFFFFF}
+.card{background:#FFFFFF;border:1px solid #E4E2DA;border-radius:20px}
+.h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:18px}
+span[style*="height:22px"]{justify-self:start;align-self:center}
+.mono{font-family:'JetBrains Mono',monospace}
+.muted{color:#5B6270}
+.btn{height:44px;padding:0 18px;border-radius:12px;background:#2952E3;color:#FFFFFF;font-weight:600;font-size:14px;display:inline-flex;align-items:center;border:0;cursor:pointer;font-family:inherit}
+.btn2{height:44px;padding:0 16px;border-radius:12px;background:#FFFFFF;color:#111827;font-weight:600;font-size:14px;display:inline-flex;align-items:center;border:1px solid #E4E2DA;cursor:pointer;font-family:inherit}
+.seg{display:inline-flex;background:#EDECE6;border-radius:12px;padding:4px;gap:2px}
+.seg span{height:34px;padding:0 14px;border-radius:9px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;color:#334155}
+.seg span[aria-pressed="true"]{background:#FFFFFF;color:#111827;box-shadow:0 1px 2px rgba(0,0,0,0.08)}
+.th{font-size:12px;font-weight:600;color:#5B6270;text-transform:uppercase;letter-spacing:0.5px}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;font-family:Inter,system-ui,sans-serif;color:#111827;background:#F5F4EF">
+
+<nav class="nav" aria-label="Main" style="flex:1 1 232px;max-width:256px;background:#0E1A2B;padding:24px 18px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box">
+  <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:#FFFFFF;font-size:17px;padding:0 4px">KnackHook Assist</div>
+  <div style="display:flex;flex-direction:column;gap:2px;font-size:14px;font-weight:500">
+    <div style="font-size:11px;letter-spacing:0.8px;text-transform:uppercase;color:#93A3BA;padding:0 12px 6px">Workspace</div>
+    <a href="Home.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Home</a>
+    <a href="Invite.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Invite and links</a>
+    <a href="ServiceDesk.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Service desk<span style="font-size:11px;background:#2952E3;color:#fff;border-radius:999px;padding:1px 7px">6</span></a>
+    <a href="Library.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Library</a>
+  </div>
+  <button aria-label="Switch client" style="text-align:left;background:#13223A;border:1px solid #1C2B44;border-radius:14px;padding:12px;color:#FFFFFF;font:inherit;cursor:pointer">
+    <div style="font-size:11px;letter-spacing:0.8px;text-transform:uppercase;color:#93A3BA">Client</div>
+    <div style="font-size:14px;font-weight:600;margin-top:4px;display:flex;justify-content:space-between;gap:6px">Pine Hollow PDA (sample)<span style="color:#93A3BA">▾</span></div>
+    <div style="font-size:12px;color:#C9D2E0;margin-top:2px">Public agency · 14 staff · WA</div>
+    <div style="margin-top:8px"><span style="font-size:11px;font-weight:600;background:#2952E3;color:#fff;border-radius:999px;padding:2px 8px">Stage: Proposal</span></div>
+  </button>
+  <div style="display:flex;flex-direction:column;gap:2px;font-size:14px;font-weight:500">
+    <a href="Overview.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Overview</a>
+    <a href="ClientIntake.dc.html" aria-current="page" style="padding:9px 12px;border-radius:10px;background:#1C2B44;color:#FFFFFF;display:flex;justify-content:space-between">Intake</a>
+    <a href="GapAnalysis.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Gap analysis</a>
+    <a href="Proposal.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Proposal</a>
+    <a href="Plan.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Plan</a>
+    <a href="Operations.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Operations</a>
+    <a href="Backup.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Backup</a>
+    <a href="Records.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Records requests</a>
+    <a href="Incidents.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Incidents</a>
+  </div>
+</nav>
+
+<main style="flex:999 1 560px;min-width:0;padding:28px 36px 44px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+  <section aria-label="Client stage" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#FFFFFF;border:1px solid #E4E2DA;border-radius:16px;padding:10px 14px"><a href="ClientIntake.dc.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#111827;font-size:13px;font-weight:500;"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#15803D;color:#fff">✓</span>Intake</a><span style="width:18px;height:2px;background:#15803D"></span><a href="GapAnalysis.dc.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#111827;font-size:13px;font-weight:500;"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#15803D;color:#fff">✓</span>Gap analysis</a><span style="width:18px;height:2px;background:#15803D"></span><a href="Proposal.dc.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#111827;font-size:13px;font-weight:700;background:#E8EDFD"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#2952E3;color:#fff">3</span>Proposal</a><span style="width:18px;height:2px;background:#E4E2DA"></span><a href="Proposal.dc.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#5B6270;font-size:13px;font-weight:500;"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#EEF1F6;color:#5B6270">4</span>Approved</a><span style="width:18px;height:2px;background:#E4E2DA"></span><a href="Plan.dc.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#5B6270;font-size:13px;font-weight:500;"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#EEF1F6;color:#5B6270">5</span>Plan</a><span style="width:18px;height:2px;background:#E4E2DA"></span><a href="Overview.dc.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#5B6270;font-size:13px;font-weight:500;"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#EEF1F6;color:#5B6270">6</span>Supported</a><span style="margin-left:auto;font-size:12px;color:#5B6270">Intake locked when the proposal is sent</span></section>
+  <header style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between">
+    <div>
+      <div style="font-size:13px;color:#5B6270;font-weight:500">Pine Hollow PDA (sample) · submitted by the client Nov 20 · 2 documents · 9 scans</div>
+      <h1 style="margin:6px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:30px;letter-spacing:-0.4px">Intake review: how IT works today</h1>
+      <p style="margin:0;font-size:15px;color:#5B6270;max-width:780px;line-height:1.55">The client fills the step-by-step form; staff review every answer here. Click a section to open it, change an answer to see gaps update, and switch to Client view to see exactly what the client saw.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><span class="seg" role="group" aria-label="View"><span role="button" tabindex="0" aria-pressed="{{staffOn}}" onClick="{{setStaff}}" style="cursor:pointer">Staff view</span><span role="button" tabindex="0" aria-pressed="{{clientOn}}" onClick="{{setClient}}" style="cursor:pointer">Client view</span></span><a class="btn2" href="IntakeForm.dc.html">Open client form</a><a class="btn" href="GapAnalysis.dc.html">Run gap analysis</a></div>
+  </header>
+
+  <section aria-label="Sector triggers" class="card" style="padding:16px 20px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h2 class="h2" style="font-size:16px">Sector triggers decide which standards apply</h2><span class="muted" style="font-size:12px">Click to change · {{onCount}} of 8 switched on · re-runs gap analysis</span></div>
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px">
+      <sc-for list="{{triggers}}" as="t" hint-placeholder-count="8">
+        <button onClick="{{t.flip}}" style="text-align:left;font-family:inherit;cursor:pointer;border:1px solid {{t.bd}};border-radius:12px;padding:10px 12px;background:{{t.bg}}">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span style="font-size:13px;font-weight:600;color:#111827">{{t.q}}</span><span style="{{t.badge}}">{{t.a}}</span></div>
+          <div class="mono" style="font-size:11px;color:{{t.ac}};margin-top:4px">{{t.adds}}</div>
+        </button>
+      </sc-for>
+    </div>
+  </section>
+  <sc-if value="{{clientOn}}" hint-placeholder-val="{{ false }}">
+    <div style="background:#E8EDFD;border-radius:14px;padding:12px 16px;font-size:13px;color:#1C3BB0">Client view: this is what the client saw at the secure link (no sources, rules or gap labels). <a href="IntakeForm.dc.html" style="font-weight:700">Open the full step-by-step client form →</a></div>
+  </sc-if>
+  <div style="display:grid;grid-template-columns:{{cols}};gap:18px;align-items:start">
+    <section aria-label="Sections" class="card" style="padding:8px">
+      <sc-for list="{{sections}}" as="s" hint-placeholder-count="15">
+        <button onClick="{{s.open}}" style="width:100%;display:flex;align-items:center;gap:8px;padding:8px;border-radius:10px;background:{{s.bg}};border:0;cursor:pointer;font-family:inherit;text-align:left">
+          <span style="width:24px;height:24px;flex:none;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:{{s.dotBg}};color:{{s.dotFg}}">{{s.n}}</span>
+          <span style="font-size:13px;font-weight:600;flex:1;min-width:0;color:#111827">{{s.name}}</span>
+          <sc-if value="{{staffOn}}" hint-placeholder-val="{{ true }}"><span style="{{s.badge}}">{{s.label}}</span></sc-if>
+        </button>
+      </sc-for>
+    </section>
+    <section aria-label="Section detail" class="card" style="overflow:hidden">
+      <div style="padding:16px 20px;border-bottom:1px solid #EEECE5;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <div><div class="muted" style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.6px">Section {{secNo}} of 15</div><h2 class="h2" style="font-size:21px;margin-top:2px">{{secName}}</h2><div class="muted" style="font-size:13px;margin-top:2px">{{secIntro}}</div></div>
+        <sc-if value="{{staffOn}}" hint-placeholder-val="{{ true }}"><div style="display:flex;gap:6px"><span style="{{bad}}">{{cGap}} gaps</span><span style="{{warn}}">{{cPart}} partial</span><span style="{{ok}}">{{cOk}} in place</span></div></sc-if>
+      </div>
+      <sc-for list="{{questions}}" as="q" hint-placeholder-count="3">
+        <div style="padding:14px 20px;border-top:1px solid #EEECE5;display:grid;grid-template-columns:{{qcols}};gap:14px">
+          <div style="min-width:0">
+            <div style="font-size:15px;font-weight:600">{{q.q}}<span class="muted" style="font-weight:400;font-size:12px">{{q.hint}}</span></div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"><sc-for list="{{q.opts}}" as="o"><button onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.st}}">{{o.t}}</button></sc-for></div>
+            <div style="font-size:12px;color:#5B6270;margin-top:8px;line-height:1.5">Why we ask: {{q.why}}</div>
+          </div>
+          <sc-if value="{{staffOn}}" hint-placeholder-val="{{ true }}">
+            <div style="font-size:12px;border-left:1px solid #EEECE5;padding-left:12px">
+              <span style="{{q.badge}}">{{q.state}}</span>
+              <div style="margin-top:8px;display:flex;align-items:center;gap:6px"><span style="width:8px;height:8px;border-radius:2px;background:{{q.sc}}"></span><span class="muted">{{q.src}}</span></div>
+              <div class="mono" style="color:#1C3BB0;margin-top:4px;font-size:11px">{{q.rule}}</div>
+            </div>
+          </sc-if>
+        </div>
+      </sc-for>
+      <div style="padding:12px 20px;border-top:1px solid #EEECE5;display:flex;justify-content:space-between;background:#FAFAF7">
+        <button class="btn2" style="height:38px" onClick="{{prev}}">← Previous section</button>
+        <button class="btn" style="height:38px" onClick="{{next}}">Next section →</button>
+      </div>
+    </section>
+    <sc-if value="{{staffOn}}" hint-placeholder-val="{{ true }}">
+    <aside style="display:flex;flex-direction:column;gap:14px">
+      <section class="card" style="padding:16px">
+        <h2 class="h2" style="font-size:15px">Intake status</h2>
+        <div style="font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;margin-top:6px">{{answered}} / {{total}}</div>
+        <div class="muted" style="font-size:12px;line-height:1.45">questions answered · {{gapsAll}} answers flagged as gaps, {{partAll}} partial. Gap analysis groups them into gaps by fix.</div>
+        <div style="display:flex;height:10px;border-radius:999px;overflow:hidden;margin-top:12px"><span style="width:34%;background:#15803D"></span><span style="width:22%;background:#2952E3"></span><span style="width:44%;background:#C2410C"></span></div>
+        <div style="display:flex;flex-direction:column;gap:5px;margin-top:10px;font-size:12px">
+          <div><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#15803D;margin-right:6px"></span>Verified by scan</div>
+          <div><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#2952E3;margin-right:6px"></span>Read from a document</div>
+          <div><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#C2410C;margin-right:6px"></span>Client said so (re-checked in Plan)</div>
+        </div>
+      </section>
+      <section class="card" style="padding:16px">
+        <h2 class="h2" style="font-size:15px">Documents</h2>
+        <div style="border-top:1px solid #EEECE5;padding:8px 0;margin-top:6px"><div style="font-size:13px;font-weight:600">Board minutes 2025-03.pdf</div><div class="muted" style="font-size:11px">6 answers proposed · 6 confirmed</div></div>
+        <div style="border-top:1px solid #EEECE5;padding:8px 0"><div style="font-size:13px;font-weight:600">Staff handbook 2019.docx</div><div class="muted" style="font-size:11px">25 answers proposed · 24 confirmed</div></div>
+        <button class="btn2" style="height:38px;margin-top:6px;width:100%;justify-content:center">Upload document</button>
+      </section>
+      <section style="background:#E7F4EC;border-radius:16px;padding:14px 16px;font-size:12px;line-height:1.5;color:#166534"><b>Scan consent</b><br>Given Nov 18 by the director (question 4.3). Passive public checks only.</section>
+    </aside>
+    </sc-if>
+  </div>
+  <p style="margin:0;font-size:12px;color:#5B6270">Sample organizations and data. Rule IDs starting KH- are KnackHook practice, not law.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1520}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const b = (bg, fg) => 'height:22px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;background:' + bg + ';color:' + fg + ';white-space:nowrap';
+    const OK = b('#E7F4EC', '#166534'), WARN = b('#FDF1E4', '#9A3412'), BAD = b('#FDECEA', '#B42318'), INFO = b('#E8EDFD', '#1C3BB0'), NEU = b('#EEF1F6', '#334155'), CRIT = b('#B42318', '#FFFFFF');
+
+    const QB = [{"name":"Organization profile","intro":"A few basics so we apply the right rules.","qs":[{"id":"1.1","q":"What kind of organization are you?","opts":[{"t":"Public agency","r":"info"},{"t":"Special district","r":"info"},{"t":"Nonprofit","r":"info"},{"t":"Business","r":"info"}],"ans":["Public agency"],"why":"Public agencies follow the Public Records Act and records retention schedules.","rule":"Sector trigger","src":"doc","multi":false},{"id":"1.2","q":"How many people work for you, including part-time?","opts":[{"t":"1 to 9","r":"info"},{"t":"10 to 49","r":"info"},{"t":"50 to 300","r":"info"},{"t":"More than 300","r":"info"}],"ans":["10 to 49"],"why":"Staff count decides which Microsoft plans fit.","rule":"Package tier","src":"said","multi":false},{"id":"1.3","q":"How many work locations do you have?","opts":[{"t":"1","r":"info"},{"t":"2 or 3","r":"info"},{"t":"4 or more","r":"info"}],"ans":["1"],"why":"Each site may need its own network setup.","rule":"CIS 12","src":"said","multi":false}]},{"name":"People and roles","intro":"Who decides and who helps with IT today.","qs":[{"id":"2.1","q":"Who approves IT changes?","opts":[{"t":"A named person","r":"ok"},{"t":"The board only","r":"partial"},{"t":"No one in particular","r":"gap"}],"ans":["A named person"],"why":"Changes to accounts and data need a clear approver.","rule":"KH-APR-001","src":"said","multi":false},{"id":"2.2","q":"Who looks after IT day to day?","opts":[{"t":"A staff member","r":"ok"},{"t":"An outside vendor","r":"ok"},{"t":"No one","r":"gap"}],"ans":["A staff member"],"why":"Someone must be the first contact for problems.","rule":"CSF GV.RR","src":"said","multi":false},{"id":"2.3","q":"Do you keep a staff list with start and end dates?","opts":[{"t":"Yes","r":"ok"},{"t":"Partly","r":"partial"},{"t":"No","r":"gap"}],"ans":["Partly"],"why":"Accounts of people who left are a common way in.","rule":"CIS 5.1","src":"said","multi":false}]},{"name":"Accounts and licensing","intro":"How your email and Office accounts are set up.","qs":[{"id":"3.1","q":"How are your Microsoft 365 accounts bought?","opts":[{"t":"One agency subscription","r":"ok"},{"t":"Through GoDaddy or another reseller","r":"partial"},{"t":"Each person pays for their own","r":"gap"}],"ans":["Through GoDaddy or another reseller","Each person pays for their own"],"why":"Accounts the agency does not own cannot be searched, held or kept.","rule":"KH-ACCT-001 · 002","src":"scan","multi":true},{"id":"3.2","q":"Do people share logins?","opts":[{"t":"No","r":"ok"},{"t":"Some","r":"partial"},{"t":"Yes, often","r":"gap"}],"ans":["Some"],"why":"Shared logins hide who did what.","rule":"CIS 5.2","src":"said","multi":false},{"id":"3.3","q":"Who knows the main admin password?","opts":[{"t":"Two named people","r":"ok"},{"t":"One person","r":"partial"},{"t":"A vendor","r":"partial"},{"t":"Not sure","r":"gap"}],"ans":["One person"],"why":"If only one person has it, you can be locked out.","rule":"CIS 5.4","src":"said","multi":false}]},{"name":"Domain and email","intro":"Your web address and email setup. We also check public records about your domain.","qs":[{"id":"4.1","q":"Who is the domain registered to?","opts":[{"t":"The agency","r":"ok"},{"t":"A staff member","r":"gap"},{"t":"Not sure","r":"partial"}],"ans":["A staff member"],"why":"If it is in a person’s name, it can leave with them.","rule":"KH-ACCT-001","src":"scan","multi":false},{"id":"4.2","q":"Is agency email kept separate from personal email?","opts":[{"t":"Yes","r":"ok"},{"t":"Mixed","r":"partial"},{"t":"No","r":"gap"}],"ans":["Mixed"],"why":"Agency email may be a public record.","rule":"RCW 42.56","src":"said","multi":false},{"id":"4.3","q":"May we run passive public checks on your domain?","opts":[{"t":"Yes, I agree","r":"ok"},{"t":"No","r":"gap"}],"ans":["Yes, I agree"],"why":"Public DNS, registration and certificate records only. No login attempts, no probing.","rule":"Scan consent","src":"said","multi":false}]},{"name":"Sign-in and identity","intro":"How people prove who they are.","qs":[{"id":"5.1","q":"Do staff use two-step sign-in (a code or app prompt)?","opts":[{"t":"Everyone","r":"ok"},{"t":"Some people","r":"partial"},{"t":"No one","r":"gap"}],"ans":["No one"],"why":"A stolen password alone should not open email and files.","rule":"CIS 6.3 · 6.5","src":"scan","multi":false},{"id":"5.2","q":"Do admins use a separate account for admin work?","opts":[{"t":"Yes","r":"ok"},{"t":"No","r":"gap"},{"t":"Not sure","r":"partial"}],"ans":["No"],"why":"Daily accounts are the ones attackers catch.","rule":"CIS 5.4","src":"said","multi":false},{"id":"5.3","q":"Do you use a password manager?","opts":[{"t":"Yes, for everyone","r":"ok"},{"t":"Some people","r":"partial"},{"t":"No","r":"gap"}],"ans":["No"],"why":"Shared and vendor passwords need a safe place.","rule":"CIS 5.2","src":"said","multi":false}]},{"name":"Devices","intro":"Laptops, phones, tablets and printers.","qs":[{"id":"6.1","q":"Do you have a list of devices and who has them?","opts":[{"t":"Yes","r":"ok"},{"t":"Partly","r":"partial"},{"t":"No","r":"gap"}],"ans":["No"],"why":"You cannot protect what you do not know you have.","rule":"CIS 1.1","src":"said","multi":false},{"id":"6.2","q":"Are laptops encrypted?","opts":[{"t":"All","r":"ok"},{"t":"Some","r":"partial"},{"t":"Not sure","r":"gap"}],"ans":["Not sure"],"why":"A lost laptop should not expose records.","rule":"CIS 3.6","src":"said","multi":false},{"id":"6.3","q":"Do updates install automatically?","opts":[{"t":"Yes","r":"ok"},{"t":"Some devices","r":"partial"},{"t":"No","r":"gap"}],"ans":["Yes"],"why":"Most attacks use known, already-fixed problems.","rule":"CIS 7.3","src":"doc","multi":false}]},{"name":"Network and remote access","intro":"Your office internet and how people connect from outside.","qs":[{"id":"7.1","q":"What protects your office internet?","opts":[{"t":"A business firewall","r":"ok"},{"t":"The internet provider’s router","r":"partial"},{"t":"Not sure","r":"gap"}],"ans":["The internet provider’s router"],"why":"Consumer routers have few protections and little logging.","rule":"CIS 12.1 · 4.4","src":"said","multi":false},{"id":"7.2","q":"Is guest Wi-Fi separate from staff Wi-Fi?","opts":[{"t":"Yes","r":"ok"},{"t":"No","r":"gap"},{"t":"No guest Wi-Fi","r":"ok"}],"ans":["Yes"],"why":"Visitors should not share the staff network.","rule":"CIS 12","src":"said","multi":false},{"id":"7.3","q":"How do people reach office files from home?","opts":[{"t":"Microsoft 365 only","r":"ok"},{"t":"VPN","r":"ok"},{"t":"Remote desktop open to the internet","r":"gap"}],"ans":["Microsoft 365 only"],"why":"Open remote desktop is a common ransomware entry.","rule":"CPG 2.0","src":"said","multi":false}]},{"name":"Files and data","intro":"Where files live and who can see them.","qs":[{"id":"8.1","q":"Do you share files with \"anyone with the link\"?","opts":[{"t":"Never","r":"ok"},{"t":"Sometimes","r":"partial"},{"t":"Often","r":"gap"}],"ans":["Often"],"why":"Those links work for anyone who gets them.","rule":"CIS 3.3","src":"said","multi":false},{"id":"8.2","q":"Which sensitive data do you hold?","opts":[{"t":"Social Security numbers","r":"info"},{"t":"Bank or card details","r":"info"},{"t":"Health information","r":"info"},{"t":"None of these","r":"info"}],"ans":["Bank or card details"],"why":"Sensitive data adds breach notice duties.","rule":"RCW 42.56.590","src":"said","multi":true},{"id":"8.3","q":"Is there one shared place for agency files?","opts":[{"t":"Yes, SharePoint or Teams","r":"ok"},{"t":"A shared drive","r":"partial"},{"t":"No, each person keeps their own","r":"gap"}],"ans":["No, each person keeps their own"],"why":"Scattered files cannot be searched for records requests.","rule":"WA-RET-001","src":"doc","multi":false}]},{"name":"Records and retention","intro":"Public records and how long you keep them.","qs":[{"id":"9.1","q":"Is a public records officer named?","opts":[{"t":"Yes, in writing","r":"ok"},{"t":"Informally","r":"partial"},{"t":"No","r":"gap"}],"ans":["No"],"why":"Agencies must name one and publish how to reach them.","rule":"RCW 42.56.580","src":"said","multi":false},{"id":"9.2","q":"Which retention schedule do you follow?","opts":[{"t":"CORE (local government)","r":"ok"},{"t":"Our own","r":"partial"},{"t":"None written","r":"gap"},{"t":"Not sure","r":"gap"}],"ans":["None written"],"why":"Without one, records may be deleted too early or kept forever.","rule":"CORE v5.0 · RCW 40.14","src":"said","multi":false},{"id":"9.3","q":"Where do agency records live today?","opts":[{"t":"Shared mailbox","r":"ok"},{"t":"Personal Microsoft 365","r":"gap"},{"t":"Laptop drives","r":"gap"},{"t":"Paper","r":"partial"},{"t":"SharePoint","r":"ok"}],"ans":["Personal Microsoft 365","Laptop drives","Paper"],"why":"Records in accounts the agency does not own cannot be searched or held.","rule":"KH-ACCT-001","src":"doc","multi":true},{"id":"9.4","q":"How are records requests logged?","opts":[{"t":"Tracking log","r":"ok"},{"t":"Email to the director","r":"partial"},{"t":"Not logged","r":"gap"}],"ans":["Email to the director"],"why":"The five-day response clock needs a log and a due date.","rule":"RCW 42.56.520","src":"doc","multi":false},{"id":"9.5","q":"Are board meeting records published?","opts":[{"t":"On the website","r":"ok"},{"t":"On request","r":"partial"},{"t":"No","r":"gap"}],"ans":["On the website"],"why":"Shows records are already handled for meetings.","rule":"KH-REC-004","src":"scan","multi":false}]},{"name":"Backup and recovery","intro":"Getting data back after a mistake or an attack.","qs":[{"id":"10.1","q":"Do you back up email and files outside Microsoft?","opts":[{"t":"Yes","r":"ok"},{"t":"No","r":"gap"},{"t":"Not sure","r":"gap"}],"ans":["No"],"why":"Deleted or encrypted data may not come back without it.","rule":"CIS 11.2","src":"said","multi":false},{"id":"10.2","q":"When did you last test getting a file back?","opts":[{"t":"In the last 3 months","r":"ok"},{"t":"Over a year ago","r":"partial"},{"t":"Never","r":"gap"}],"ans":["Never"],"why":"A backup that has never been restored is untested.","rule":"CIS 11.5","src":"said","multi":false},{"id":"10.3","q":"How long could you work without email?","opts":[{"t":"Less than a day","r":"info"},{"t":"A few days","r":"info"},{"t":"A week or more","r":"info"}],"ans":["Less than a day"],"why":"Sets how fast recovery must be.","rule":"Recovery target","src":"said","multi":false}]},{"name":"Security operations","intro":"Day-to-day protection.","qs":[{"id":"11.1","q":"Is antivirus on every computer?","opts":[{"t":"Yes","r":"ok"},{"t":"Some","r":"partial"},{"t":"No","r":"gap"}],"ans":["Yes"],"why":"Basic malware protection on every device.","rule":"CIS 10.1","src":"doc","multi":false},{"id":"11.2","q":"Who sees security alerts?","opts":[{"t":"A vendor","r":"ok"},{"t":"A staff member","r":"partial"},{"t":"No one","r":"gap"}],"ans":["No one"],"why":"Alerts that no one reads do not help.","rule":"CSF DE","src":"said","multi":false},{"id":"11.3","q":"Are you signed up for CISA’s free vulnerability scanning?","opts":[{"t":"Yes","r":"ok"},{"t":"No","r":"partial"},{"t":"Not sure","r":"partial"}],"ans":["No"],"why":"A free weekly outside check from the federal government.","rule":"CPG 2.0","src":"said","multi":false}]},{"name":"Incidents and insurance","intro":"What happens when something goes wrong.","qs":[{"id":"12.1","q":"Do you have a written incident plan?","opts":[{"t":"Written and practiced","r":"ok"},{"t":"Written only","r":"partial"},{"t":"No","r":"gap"}],"ans":["Written only"],"why":"Knowing who to call saves hours in an incident.","rule":"CIS 17","src":"doc","multi":false},{"id":"12.2","q":"Do you have cyber insurance?","opts":[{"t":"Yes","r":"ok"},{"t":"No","r":"partial"},{"t":"Not sure","r":"partial"}],"ans":["Not sure"],"why":"Policies often require MFA and backups.","rule":"KH-INS-001","src":"said","multi":false},{"id":"12.3","q":"Any security incident in the last two years?","opts":[{"t":"No","r":"info"},{"t":"Yes","r":"info"}],"ans":["No"],"why":"Helps us check what was fixed.","rule":"Context","src":"said","multi":false}]},{"name":"Vendors and apps","intro":"Other companies that hold your data.","qs":[{"id":"13.1","q":"Do you have a list of vendors who hold agency data?","opts":[{"t":"Yes","r":"ok"},{"t":"Partly","r":"partial"},{"t":"No","r":"gap"}],"ans":["Partly"],"why":"Their breach can become your breach.","rule":"CIS 15.1","src":"said","multi":false},{"id":"13.2","q":"Do contracts include security and records terms?","opts":[{"t":"Yes","r":"ok"},{"t":"Some","r":"partial"},{"t":"No","r":"gap"},{"t":"Not sure","r":"partial"}],"ans":["Not sure"],"why":"Vendors may hold public records too.","rule":"RCW 42.56","src":"said","multi":false},{"id":"13.3","q":"Which business apps do you use?","opts":[{"t":"Accounting","r":"info"},{"t":"Payroll","r":"info"},{"t":"Online payments","r":"info"},{"t":"Utility billing","r":"info"}],"ans":["Accounting","Online payments"],"why":"Each app is checked for sign-in and backup.","rule":"Inventory","src":"said","multi":true}]},{"name":"Policies and training","intro":"Written rules and staff training.","qs":[{"id":"14.1","q":"Do you have written IT rules for staff?","opts":[{"t":"Yes, signed by staff","r":"ok"},{"t":"Yes, not signed","r":"partial"},{"t":"No","r":"gap"}],"ans":["No"],"why":"Everyone handles passwords and records the same way.","rule":"SAO IT policy guide","src":"doc","multi":false},{"id":"14.2","q":"Do staff get security training each year?","opts":[{"t":"Yes","r":"ok"},{"t":"Some","r":"partial"},{"t":"No","r":"gap"}],"ans":["No"],"why":"Most attacks start with a fake email.","rule":"CIS 14.1","src":"said","multi":false},{"id":"14.3","q":"Do staff text about agency business on personal phones?","opts":[{"t":"Never","r":"ok"},{"t":"Sometimes","r":"partial"},{"t":"Often","r":"gap"}],"ans":["Sometimes"],"why":"Those texts can be public records.","rule":"RCW 42.56","src":"said","multi":false}]},{"name":"Budget and priorities","intro":"So our proposal fits what you can do.","qs":[{"id":"15.1","q":"Monthly IT budget today?","opts":[{"t":"Under $500","r":"info"},{"t":"$500 to $2,000","r":"info"},{"t":"Over $2,000","r":"info"},{"t":"Not set","r":"info"}],"ans":["$500 to $2,000"],"why":"We show options at different costs.","rule":"Proposal","src":"said","multi":false},{"id":"15.2","q":"Any deadlines coming up?","opts":[{"t":"Audit","r":"info"},{"t":"Grant report","r":"info"},{"t":"Board meeting","r":"info"},{"t":"None","r":"info"}],"ans":["Audit","Board meeting"],"why":"We order the work around them.","rule":"Plan","src":"said","multi":true},{"id":"15.3","q":"What worries you most?","opts":[{"t":"Losing data","r":"info"},{"t":"Being hacked","r":"info"},{"t":"Records requests","r":"info"},{"t":"Cost","r":"info"}],"ans":["Records requests"],"why":"We start where it matters to you.","rule":"Plan","src":"said","multi":false}]}];
+    const self = this, st = this.state;
+    const rank = { gap: 3, partial: 2, ok: 1, info: 0 };
+    const resOf = function (q, A) { const sel = A[q.id] || []; if (!sel.length) return 'none'; if (sel.indexOf('Not sure') >= 0) return 'partial'; let w = 'info'; q.opts.forEach(function (o) { if (sel.indexOf(o.t) >= 0 && rank[o.r] > rank[w]) w = o.r; }); return w; };
+    const withNS = function (q) { const l = q.opts.map(function (o) { return o.t; }); return l.indexOf('Not sure') >= 0 ? l : l.concat(['Not sure']); };
+    const pill = function (on) { return on
+      ? 'min-height:34px;padding:6px 14px;border-radius:999px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;background:#2952E3;color:#FFFFFF;border:1px solid #2952E3;cursor:pointer;font-family:inherit'
+      : 'min-height:34px;padding:6px 14px;border-radius:999px;font-size:13px;display:inline-flex;align-items:center;background:#FFFFFF;border:1px solid #D6D3C8;color:#334155;cursor:pointer;font-family:inherit'; };
+    const toggle = function (q, A, t, key) { return function () {
+      const cur = (A[q.id] || []).slice(); let next;
+      if (t === 'Not sure') next = ['Not sure'];
+      else if (q.multi) { const base = cur.filter(function (x) { return x !== 'Not sure'; }); next = base.indexOf(t) >= 0 ? base.filter(function (x) { return x !== t; }) : base.concat([t]); }
+      else next = [t];
+      const na = Object.assign({}, A); na[q.id] = next; const o = {}; o[key] = na; self.setState(o);
+    }; };
+    const bad = BAD, warn = WARN, ok = OK;
+    const sec = st.sec == null ? 8 : st.sec;
+    const view = st.view || 'staff';
+    const A = st.ans || (function () { const o = {}; QB.forEach(function (s) { s.qs.forEach(function (q) { o[q.id] = q.ans.slice(); }); }); return o; })();
+    const TR = [['wa', 'Washington public agency?', '+ RCW 42.56 · CORE · SAO', 'Public Records Act not in scope'], ['res', 'Personal data of WA residents?', '+ RCW 42.56.590 breach notice', 'Breach notice not in scope'], ['card', 'Takes card payments?', '+ PCI DSS (confirm scope)', 'PCI DSS not in scope'], ['grant', 'Receives federal grants?', '+ 2 CFR 200.303', '2 CFR 200.303 not in scope'], ['cji', 'Criminal justice information?', '+ CJIS Security Policy', 'CJIS not in scope'], ['phi', 'Health information?', '+ HIPAA Security Rule', 'HIPAA not in scope'], ['fti', 'Federal tax information?', '+ IRS Publication 1075', 'IRS Pub 1075 not in scope'], ['ins', 'Cyber insurance?', '+ insurer requirements', 'Request policy terms']];
+    const trig = st.trig || { wa: true, res: true, card: true, grant: true, cji: false, phi: false, fti: false, ins: false };
+    let onCount = 0;
+    const triggers = TR.map(function (r) { const on = !!trig[r[0]]; if (on) onCount++;
+      return { q: r[1], a: on ? 'Yes' : 'No', badge: on ? INFO : NEU, adds: on ? r[2] : r[3], ac: on ? '#1C3BB0' : '#5B6270', bg: on ? '#FFFFFF' : '#FAFAF7', bd: on ? '#C7D3FB' : '#E4E2DA',
+        flip: function () { const t = Object.assign({}, trig); t[r[0]] = !on; self.setState({ trig: t }); } }; });
+    let answered = 0, total = 0, gapsAll = 0, partAll = 0;
+    const sections = QB.map(function (s, i) {
+      let g = 0, p = 0;
+      s.qs.forEach(function (q) { total++; const r = resOf(q, A); if (r !== 'none') answered++; if (r === 'gap') g++; if (r === 'partial') p++; });
+      gapsAll += g; partAll += p;
+      const cur = i === sec;
+      return { n: i + 1, name: s.name, label: g ? g + ' gap' + (g > 1 ? 's' : '') : p ? p + ' partial' : 'OK', badge: g ? BAD : p ? WARN : OK,
+        bg: cur ? '#E8EDFD' : 'transparent', dotBg: cur ? '#2952E3' : '#E7F4EC', dotFg: cur ? '#FFFFFF' : '#166534', open: function () { self.setState({ sec: i }); } };
+    });
+    const S = QB[sec];
+    const SRC = { scan: ['Verified by scan', '#15803D'], doc: ['Read from a document', '#2952E3'], said: ['Client said so', '#C2410C'] };
+    let cGap = 0, cPart = 0, cOk = 0;
+    const LBL = { gap: ['Gap', BAD], partial: ['Partial', WARN], ok: ['In place', OK], info: ['Noted', INFO], none: ['Not answered', NEU] };
+    const questions = S.qs.map(function (q) {
+      const r = resOf(q, A); if (r === 'gap') cGap++; if (r === 'partial') cPart++; if (r === 'ok') cOk++;
+      const sel = A[q.id] || [];
+      const opts = withNS(q).map(function (t) { const on = sel.indexOf(t) >= 0; return { t: t, on: on ? 'true' : 'false', st: pill(on), pick: toggle(q, A, t, 'ans') }; });
+      return { q: q.q, hint: q.multi ? '  (choose all that apply)' : '', why: q.why, opts: opts, state: LBL[r][0], badge: LBL[r][1], src: SRC[q.src][0], sc: SRC[q.src][1], rule: q.rule };
+    });
+    const staffOn = view === 'staff', clientOn = view === 'client';
+    return { triggers, onCount, sections, questions, secNo: sec + 1, secName: S.name, secIntro: S.intro, cGap, cPart, cOk, answered, total, gapsAll, partAll, bad, warn, ok,
+      staffOn, clientOn, cols: staffOn ? '250px minmax(0,1fr) 290px' : '250px minmax(0,1fr)', qcols: staffOn ? 'minmax(0,1fr) 180px' : 'minmax(0,1fr)',
+      setStaff: function () { self.setState({ view: 'staff' }); }, setClient: function () { self.setState({ view: 'client' }); },
+      prev: function () { self.setState({ sec: Math.max(0, sec - 1) }); }, next: function () { self.setState({ sec: Math.min(14, sec + 1) }); } };
+  }
+}
+</script>
+</body>
+</html>

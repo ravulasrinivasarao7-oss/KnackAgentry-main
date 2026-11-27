@@ -1,0 +1,1460 @@
+{
+ "version": "qb-2026.11",
+ "questions": [
+  {
+   "id": "Q1.1",
+   "section": 1,
+   "section_title": "Organization profile",
+   "section_intro": "A few basics so we apply the right rules.",
+   "sort": 1,
+   "text": "What kind of organization are you?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Public agency",
+     "result": "info"
+    },
+    {
+     "label": "Special district",
+     "result": "info"
+    },
+    {
+     "label": "Nonprofit",
+     "result": "info"
+    },
+    {
+     "label": "Business",
+     "result": "info"
+    }
+   ],
+   "why": "Public agencies follow the Public Records Act and records retention schedules.",
+   "rule_label": "Sector trigger",
+   "is_consent": false,
+   "sample_answer": [
+    "Public agency"
+   ],
+   "sample_source": "document"
+  },
+  {
+   "id": "Q1.2",
+   "section": 1,
+   "section_title": "Organization profile",
+   "section_intro": "A few basics so we apply the right rules.",
+   "sort": 2,
+   "text": "How many people work for you, including part-time?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "1 to 9",
+     "result": "info"
+    },
+    {
+     "label": "10 to 49",
+     "result": "info"
+    },
+    {
+     "label": "50 to 300",
+     "result": "info"
+    },
+    {
+     "label": "More than 300",
+     "result": "info"
+    }
+   ],
+   "why": "Staff count decides which Microsoft plans fit.",
+   "rule_label": "Package tier",
+   "is_consent": false,
+   "sample_answer": [
+    "10 to 49"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q1.3",
+   "section": 1,
+   "section_title": "Organization profile",
+   "section_intro": "A few basics so we apply the right rules.",
+   "sort": 3,
+   "text": "How many work locations do you have?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "1",
+     "result": "info"
+    },
+    {
+     "label": "2 or 3",
+     "result": "info"
+    },
+    {
+     "label": "4 or more",
+     "result": "info"
+    }
+   ],
+   "why": "Each site may need its own network setup.",
+   "rule_label": "CIS 12",
+   "is_consent": false,
+   "sample_answer": [
+    "1"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q2.1",
+   "section": 2,
+   "section_title": "People and roles",
+   "section_intro": "Who decides and who helps with IT today.",
+   "sort": 1,
+   "text": "Who approves IT changes?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "A named person",
+     "result": "ok"
+    },
+    {
+     "label": "The board only",
+     "result": "partial"
+    },
+    {
+     "label": "No one in particular",
+     "result": "gap"
+    }
+   ],
+   "why": "Changes to accounts and data need a clear approver.",
+   "rule_label": "KH-APR-001",
+   "is_consent": false,
+   "sample_answer": [
+    "A named person"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q2.2",
+   "section": 2,
+   "section_title": "People and roles",
+   "section_intro": "Who decides and who helps with IT today.",
+   "sort": 2,
+   "text": "Who looks after IT day to day?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "A staff member",
+     "result": "ok"
+    },
+    {
+     "label": "An outside vendor",
+     "result": "ok"
+    },
+    {
+     "label": "No one",
+     "result": "gap"
+    }
+   ],
+   "why": "Someone must be the first contact for problems.",
+   "rule_label": "CSF GV.RR",
+   "is_consent": false,
+   "sample_answer": [
+    "A staff member"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q2.3",
+   "section": 2,
+   "section_title": "People and roles",
+   "section_intro": "Who decides and who helps with IT today.",
+   "sort": 3,
+   "text": "Do you keep a staff list with start and end dates?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Yes",
+     "result": "ok"
+    },
+    {
+     "label": "Partly",
+     "result": "partial"
+    },
+    {
+     "label": "No",
+     "result": "gap"
+    }
+   ],
+   "why": "Accounts of people who left are a common way in.",
+   "rule_label": "CIS 5.1",
+   "is_consent": false,
+   "sample_answer": [
+    "Partly"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q3.1",
+   "section": 3,
+   "section_title": "Accounts and licensing",
+   "section_intro": "How your email and Office accounts are set up.",
+   "sort": 1,
+   "text": "How are your Microsoft 365 accounts bought?",
+   "kind": "multi",
+   "options": [
+    {
+     "label": "One agency subscription",
+     "result": "ok"
+    },
+    {
+     "label": "Through GoDaddy or another reseller",
+     "result": "partial"
+    },
+    {
+     "label": "Each person pays for their own",
+     "result": "gap"
+    }
+   ],
+   "why": "Accounts the agency does not own cannot be searched, held or kept.",
+   "rule_label": "KH-ACCT-001 · 002",
+   "is_consent": false,
+   "sample_answer": [
+    "Through GoDaddy or another reseller",
+    "Each person pays for their own"
+   ],
+   "sample_source": "scan"
+  },
+  {
+   "id": "Q3.2",
+   "section": 3,
+   "section_title": "Accounts and licensing",
+   "section_intro": "How your email and Office accounts are set up.",
+   "sort": 2,
+   "text": "Do people share logins?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "No",
+     "result": "ok"
+    },
+    {
+     "label": "Some",
+     "result": "partial"
+    },
+    {
+     "label": "Yes, often",
+     "result": "gap"
+    }
+   ],
+   "why": "Shared logins hide who did what.",
+   "rule_label": "CIS 5.2",
+   "is_consent": false,
+   "sample_answer": [
+    "Some"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q3.3",
+   "section": 3,
+   "section_title": "Accounts and licensing",
+   "section_intro": "How your email and Office accounts are set up.",
+   "sort": 3,
+   "text": "Who knows the main admin password?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Two named people",
+     "result": "ok"
+    },
+    {
+     "label": "One person",
+     "result": "partial"
+    },
+    {
+     "label": "A vendor",
+     "result": "partial"
+    },
+    {
+     "label": "Not sure",
+     "result": "gap"
+    }
+   ],
+   "why": "If only one person has it, you can be locked out.",
+   "rule_label": "CIS 5.4",
+   "is_consent": false,
+   "sample_answer": [
+    "One person"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q4.1",
+   "section": 4,
+   "section_title": "Domain and email",
+   "section_intro": "Your web address and email setup. We also check public records about your domain.",
+   "sort": 1,
+   "text": "Who is the domain registered to?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "The agency",
+     "result": "ok"
+    },
+    {
+     "label": "A staff member",
+     "result": "gap"
+    },
+    {
+     "label": "Not sure",
+     "result": "partial"
+    }
+   ],
+   "why": "If it is in a person’s name, it can leave with them.",
+   "rule_label": "KH-ACCT-001",
+   "is_consent": false,
+   "sample_answer": [
+    "A staff member"
+   ],
+   "sample_source": "scan"
+  },
+  {
+   "id": "Q4.2",
+   "section": 4,
+   "section_title": "Domain and email",
+   "section_intro": "Your web address and email setup. We also check public records about your domain.",
+   "sort": 2,
+   "text": "Is agency email kept separate from personal email?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Yes",
+     "result": "ok"
+    },
+    {
+     "label": "Mixed",
+     "result": "partial"
+    },
+    {
+     "label": "No",
+     "result": "gap"
+    }
+   ],
+   "why": "Agency email may be a public record.",
+   "rule_label": "RCW 42.56",
+   "is_consent": false,
+   "sample_answer": [
+    "Mixed"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q4.3",
+   "section": 4,
+   "section_title": "Domain and email",
+   "section_intro": "Your web address and email setup. We also check public records about your domain.",
+   "sort": 3,
+   "text": "May we run passive public checks on your domain?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Yes, I agree",
+     "result": "ok"
+    },
+    {
+     "label": "No",
+     "result": "gap"
+    }
+   ],
+   "why": "Public DNS, registration and certificate records only. No login attempts, no probing.",
+   "rule_label": "Scan consent",
+   "is_consent": true,
+   "sample_answer": [
+    "Yes, I agree"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q5.1",
+   "section": 5,
+   "section_title": "Sign-in and identity",
+   "section_intro": "How people prove who they are.",
+   "sort": 1,
+   "text": "Do staff use two-step sign-in (a code or app prompt)?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Everyone",
+     "result": "ok"
+    },
+    {
+     "label": "Some people",
+     "result": "partial"
+    },
+    {
+     "label": "No one",
+     "result": "gap"
+    }
+   ],
+   "why": "A stolen password alone should not open email and files.",
+   "rule_label": "CIS 6.3 · 6.5",
+   "is_consent": false,
+   "sample_answer": [
+    "No one"
+   ],
+   "sample_source": "scan"
+  },
+  {
+   "id": "Q5.2",
+   "section": 5,
+   "section_title": "Sign-in and identity",
+   "section_intro": "How people prove who they are.",
+   "sort": 2,
+   "text": "Do admins use a separate account for admin work?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Yes",
+     "result": "ok"
+    },
+    {
+     "label": "No",
+     "result": "gap"
+    },
+    {
+     "label": "Not sure",
+     "result": "partial"
+    }
+   ],
+   "why": "Daily accounts are the ones attackers catch.",
+   "rule_label": "CIS 5.4",
+   "is_consent": false,
+   "sample_answer": [
+    "No"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q5.3",
+   "section": 5,
+   "section_title": "Sign-in and identity",
+   "section_intro": "How people prove who they are.",
+   "sort": 3,
+   "text": "Do you use a password manager?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Yes, for everyone",
+     "result": "ok"
+    },
+    {
+     "label": "Some people",
+     "result": "partial"
+    },
+    {
+     "label": "No",
+     "result": "gap"
+    }
+   ],
+   "why": "Shared and vendor passwords need a safe place.",
+   "rule_label": "CIS 5.2",
+   "is_consent": false,
+   "sample_answer": [
+    "No"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q6.1",
+   "section": 6,
+   "section_title": "Devices",
+   "section_intro": "Laptops, phones, tablets and printers.",
+   "sort": 1,
+   "text": "Do you have a list of devices and who has them?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Yes",
+     "result": "ok"
+    },
+    {
+     "label": "Partly",
+     "result": "partial"
+    },
+    {
+     "label": "No",
+     "result": "gap"
+    }
+   ],
+   "why": "You cannot protect what you do not know you have.",
+   "rule_label": "CIS 1.1",
+   "is_consent": false,
+   "sample_answer": [
+    "No"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q6.2",
+   "section": 6,
+   "section_title": "Devices",
+   "section_intro": "Laptops, phones, tablets and printers.",
+   "sort": 2,
+   "text": "Are laptops encrypted?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "All",
+     "result": "ok"
+    },
+    {
+     "label": "Some",
+     "result": "partial"
+    },
+    {
+     "label": "Not sure",
+     "result": "gap"
+    }
+   ],
+   "why": "A lost laptop should not expose records.",
+   "rule_label": "CIS 3.6",
+   "is_consent": false,
+   "sample_answer": [
+    "Not sure"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q6.3",
+   "section": 6,
+   "section_title": "Devices",
+   "section_intro": "Laptops, phones, tablets and printers.",
+   "sort": 3,
+   "text": "Do updates install automatically?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Yes",
+     "result": "ok"
+    },
+    {
+     "label": "Some devices",
+     "result": "partial"
+    },
+    {
+     "label": "No",
+     "result": "gap"
+    }
+   ],
+   "why": "Most attacks use known, already-fixed problems.",
+   "rule_label": "CIS 7.3",
+   "is_consent": false,
+   "sample_answer": [
+    "Yes"
+   ],
+   "sample_source": "document"
+  },
+  {
+   "id": "Q7.1",
+   "section": 7,
+   "section_title": "Network and remote access",
+   "section_intro": "Your office internet and how people connect from outside.",
+   "sort": 1,
+   "text": "What protects your office internet?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "A business firewall",
+     "result": "ok"
+    },
+    {
+     "label": "The internet provider’s router",
+     "result": "partial"
+    },
+    {
+     "label": "Not sure",
+     "result": "gap"
+    }
+   ],
+   "why": "Consumer routers have few protections and little logging.",
+   "rule_label": "CIS 12.1 · 4.4",
+   "is_consent": false,
+   "sample_answer": [
+    "The internet provider’s router"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q7.2",
+   "section": 7,
+   "section_title": "Network and remote access",
+   "section_intro": "Your office internet and how people connect from outside.",
+   "sort": 2,
+   "text": "Is guest Wi-Fi separate from staff Wi-Fi?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Yes",
+     "result": "ok"
+    },
+    {
+     "label": "No",
+     "result": "gap"
+    },
+    {
+     "label": "No guest Wi-Fi",
+     "result": "ok"
+    }
+   ],
+   "why": "Visitors should not share the staff network.",
+   "rule_label": "CIS 12",
+   "is_consent": false,
+   "sample_answer": [
+    "Yes"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q7.3",
+   "section": 7,
+   "section_title": "Network and remote access",
+   "section_intro": "Your office internet and how people connect from outside.",
+   "sort": 3,
+   "text": "How do people reach office files from home?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Microsoft 365 only",
+     "result": "ok"
+    },
+    {
+     "label": "VPN",
+     "result": "ok"
+    },
+    {
+     "label": "Remote desktop open to the internet",
+     "result": "gap"
+    }
+   ],
+   "why": "Open remote desktop is a common ransomware entry.",
+   "rule_label": "CPG 2.0",
+   "is_consent": false,
+   "sample_answer": [
+    "Microsoft 365 only"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q8.1",
+   "section": 8,
+   "section_title": "Files and data",
+   "section_intro": "Where files live and who can see them.",
+   "sort": 1,
+   "text": "Do you share files with \"anyone with the link\"?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Never",
+     "result": "ok"
+    },
+    {
+     "label": "Sometimes",
+     "result": "partial"
+    },
+    {
+     "label": "Often",
+     "result": "gap"
+    }
+   ],
+   "why": "Those links work for anyone who gets them.",
+   "rule_label": "CIS 3.3",
+   "is_consent": false,
+   "sample_answer": [
+    "Often"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q8.2",
+   "section": 8,
+   "section_title": "Files and data",
+   "section_intro": "Where files live and who can see them.",
+   "sort": 2,
+   "text": "Which sensitive data do you hold?",
+   "kind": "multi",
+   "options": [
+    {
+     "label": "Social Security numbers",
+     "result": "info"
+    },
+    {
+     "label": "Bank or card details",
+     "result": "info"
+    },
+    {
+     "label": "Health information",
+     "result": "info"
+    },
+    {
+     "label": "None of these",
+     "result": "info"
+    }
+   ],
+   "why": "Sensitive data adds breach notice duties.",
+   "rule_label": "RCW 42.56.590",
+   "is_consent": false,
+   "sample_answer": [
+    "Bank or card details"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q8.3",
+   "section": 8,
+   "section_title": "Files and data",
+   "section_intro": "Where files live and who can see them.",
+   "sort": 3,
+   "text": "Is there one shared place for agency files?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Yes, SharePoint or Teams",
+     "result": "ok"
+    },
+    {
+     "label": "A shared drive",
+     "result": "partial"
+    },
+    {
+     "label": "No, each person keeps their own",
+     "result": "gap"
+    }
+   ],
+   "why": "Scattered files cannot be searched for records requests.",
+   "rule_label": "WA-RET-001",
+   "is_consent": false,
+   "sample_answer": [
+    "No, each person keeps their own"
+   ],
+   "sample_source": "document"
+  },
+  {
+   "id": "Q9.1",
+   "section": 9,
+   "section_title": "Records and retention",
+   "section_intro": "Public records and how long you keep them.",
+   "sort": 1,
+   "text": "Is a public records officer named?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Yes, in writing",
+     "result": "ok"
+    },
+    {
+     "label": "Informally",
+     "result": "partial"
+    },
+    {
+     "label": "No",
+     "result": "gap"
+    }
+   ],
+   "why": "Agencies must name one and publish how to reach them.",
+   "rule_label": "RCW 42.56.580",
+   "is_consent": false,
+   "sample_answer": [
+    "No"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q9.2",
+   "section": 9,
+   "section_title": "Records and retention",
+   "section_intro": "Public records and how long you keep them.",
+   "sort": 2,
+   "text": "Which retention schedule do you follow?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "CORE (local government)",
+     "result": "ok"
+    },
+    {
+     "label": "Our own",
+     "result": "partial"
+    },
+    {
+     "label": "None written",
+     "result": "gap"
+    },
+    {
+     "label": "Not sure",
+     "result": "gap"
+    }
+   ],
+   "why": "Without one, records may be deleted too early or kept forever.",
+   "rule_label": "CORE v5.0 · RCW 40.14",
+   "is_consent": false,
+   "sample_answer": [
+    "None written"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q9.3",
+   "section": 9,
+   "section_title": "Records and retention",
+   "section_intro": "Public records and how long you keep them.",
+   "sort": 3,
+   "text": "Where do agency records live today?",
+   "kind": "multi",
+   "options": [
+    {
+     "label": "Shared mailbox",
+     "result": "ok"
+    },
+    {
+     "label": "Personal Microsoft 365",
+     "result": "gap"
+    },
+    {
+     "label": "Laptop drives",
+     "result": "gap"
+    },
+    {
+     "label": "Paper",
+     "result": "partial"
+    },
+    {
+     "label": "SharePoint",
+     "result": "ok"
+    }
+   ],
+   "why": "Records in accounts the agency does not own cannot be searched or held.",
+   "rule_label": "KH-ACCT-001",
+   "is_consent": false,
+   "sample_answer": [
+    "Personal Microsoft 365",
+    "Laptop drives",
+    "Paper"
+   ],
+   "sample_source": "document"
+  },
+  {
+   "id": "Q9.4",
+   "section": 9,
+   "section_title": "Records and retention",
+   "section_intro": "Public records and how long you keep them.",
+   "sort": 4,
+   "text": "How are records requests logged?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Tracking log",
+     "result": "ok"
+    },
+    {
+     "label": "Email to the director",
+     "result": "partial"
+    },
+    {
+     "label": "Not logged",
+     "result": "gap"
+    }
+   ],
+   "why": "The five-day response clock needs a log and a due date.",
+   "rule_label": "RCW 42.56.520",
+   "is_consent": false,
+   "sample_answer": [
+    "Email to the director"
+   ],
+   "sample_source": "document"
+  },
+  {
+   "id": "Q9.5",
+   "section": 9,
+   "section_title": "Records and retention",
+   "section_intro": "Public records and how long you keep them.",
+   "sort": 5,
+   "text": "Are board meeting records published?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "On the website",
+     "result": "ok"
+    },
+    {
+     "label": "On request",
+     "result": "partial"
+    },
+    {
+     "label": "No",
+     "result": "gap"
+    }
+   ],
+   "why": "Shows records are already handled for meetings.",
+   "rule_label": "KH-REC-004",
+   "is_consent": false,
+   "sample_answer": [
+    "On the website"
+   ],
+   "sample_source": "scan"
+  },
+  {
+   "id": "Q10.1",
+   "section": 10,
+   "section_title": "Backup and recovery",
+   "section_intro": "Getting data back after a mistake or an attack.",
+   "sort": 1,
+   "text": "Do you back up email and files outside Microsoft?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Yes",
+     "result": "ok"
+    },
+    {
+     "label": "No",
+     "result": "gap"
+    },
+    {
+     "label": "Not sure",
+     "result": "gap"
+    }
+   ],
+   "why": "Deleted or encrypted data may not come back without it.",
+   "rule_label": "CIS 11.2",
+   "is_consent": false,
+   "sample_answer": [
+    "No"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q10.2",
+   "section": 10,
+   "section_title": "Backup and recovery",
+   "section_intro": "Getting data back after a mistake or an attack.",
+   "sort": 2,
+   "text": "When did you last test getting a file back?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "In the last 3 months",
+     "result": "ok"
+    },
+    {
+     "label": "Over a year ago",
+     "result": "partial"
+    },
+    {
+     "label": "Never",
+     "result": "gap"
+    }
+   ],
+   "why": "A backup that has never been restored is untested.",
+   "rule_label": "CIS 11.5",
+   "is_consent": false,
+   "sample_answer": [
+    "Never"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q10.3",
+   "section": 10,
+   "section_title": "Backup and recovery",
+   "section_intro": "Getting data back after a mistake or an attack.",
+   "sort": 3,
+   "text": "How long could you work without email?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Less than a day",
+     "result": "info"
+    },
+    {
+     "label": "A few days",
+     "result": "info"
+    },
+    {
+     "label": "A week or more",
+     "result": "info"
+    }
+   ],
+   "why": "Sets how fast recovery must be.",
+   "rule_label": "Recovery target",
+   "is_consent": false,
+   "sample_answer": [
+    "Less than a day"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q11.1",
+   "section": 11,
+   "section_title": "Security operations",
+   "section_intro": "Day-to-day protection.",
+   "sort": 1,
+   "text": "Is antivirus on every computer?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Yes",
+     "result": "ok"
+    },
+    {
+     "label": "Some",
+     "result": "partial"
+    },
+    {
+     "label": "No",
+     "result": "gap"
+    }
+   ],
+   "why": "Basic malware protection on every device.",
+   "rule_label": "CIS 10.1",
+   "is_consent": false,
+   "sample_answer": [
+    "Yes"
+   ],
+   "sample_source": "document"
+  },
+  {
+   "id": "Q11.2",
+   "section": 11,
+   "section_title": "Security operations",
+   "section_intro": "Day-to-day protection.",
+   "sort": 2,
+   "text": "Who sees security alerts?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "A vendor",
+     "result": "ok"
+    },
+    {
+     "label": "A staff member",
+     "result": "partial"
+    },
+    {
+     "label": "No one",
+     "result": "gap"
+    }
+   ],
+   "why": "Alerts that no one reads do not help.",
+   "rule_label": "CSF DE",
+   "is_consent": false,
+   "sample_answer": [
+    "No one"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q11.3",
+   "section": 11,
+   "section_title": "Security operations",
+   "section_intro": "Day-to-day protection.",
+   "sort": 3,
+   "text": "Are you signed up for CISA’s free vulnerability scanning?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Yes",
+     "result": "ok"
+    },
+    {
+     "label": "No",
+     "result": "partial"
+    },
+    {
+     "label": "Not sure",
+     "result": "partial"
+    }
+   ],
+   "why": "A free weekly outside check from the federal government.",
+   "rule_label": "CPG 2.0",
+   "is_consent": false,
+   "sample_answer": [
+    "No"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q12.1",
+   "section": 12,
+   "section_title": "Incidents and insurance",
+   "section_intro": "What happens when something goes wrong.",
+   "sort": 1,
+   "text": "Do you have a written incident plan?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Written and practiced",
+     "result": "ok"
+    },
+    {
+     "label": "Written only",
+     "result": "partial"
+    },
+    {
+     "label": "No",
+     "result": "gap"
+    }
+   ],
+   "why": "Knowing who to call saves hours in an incident.",
+   "rule_label": "CIS 17",
+   "is_consent": false,
+   "sample_answer": [
+    "Written only"
+   ],
+   "sample_source": "document"
+  },
+  {
+   "id": "Q12.2",
+   "section": 12,
+   "section_title": "Incidents and insurance",
+   "section_intro": "What happens when something goes wrong.",
+   "sort": 2,
+   "text": "Do you have cyber insurance?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Yes",
+     "result": "ok"
+    },
+    {
+     "label": "No",
+     "result": "partial"
+    },
+    {
+     "label": "Not sure",
+     "result": "partial"
+    }
+   ],
+   "why": "Policies often require MFA and backups.",
+   "rule_label": "KH-INS-001",
+   "is_consent": false,
+   "sample_answer": [
+    "Not sure"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q12.3",
+   "section": 12,
+   "section_title": "Incidents and insurance",
+   "section_intro": "What happens when something goes wrong.",
+   "sort": 3,
+   "text": "Any security incident in the last two years?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "No",
+     "result": "info"
+    },
+    {
+     "label": "Yes",
+     "result": "info"
+    }
+   ],
+   "why": "Helps us check what was fixed.",
+   "rule_label": "Context",
+   "is_consent": false,
+   "sample_answer": [
+    "No"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q13.1",
+   "section": 13,
+   "section_title": "Vendors and apps",
+   "section_intro": "Other companies that hold your data.",
+   "sort": 1,
+   "text": "Do you have a list of vendors who hold agency data?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Yes",
+     "result": "ok"
+    },
+    {
+     "label": "Partly",
+     "result": "partial"
+    },
+    {
+     "label": "No",
+     "result": "gap"
+    }
+   ],
+   "why": "Their breach can become your breach.",
+   "rule_label": "CIS 15.1",
+   "is_consent": false,
+   "sample_answer": [
+    "Partly"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q13.2",
+   "section": 13,
+   "section_title": "Vendors and apps",
+   "section_intro": "Other companies that hold your data.",
+   "sort": 2,
+   "text": "Do contracts include security and records terms?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Yes",
+     "result": "ok"
+    },
+    {
+     "label": "Some",
+     "result": "partial"
+    },
+    {
+     "label": "No",
+     "result": "gap"
+    },
+    {
+     "label": "Not sure",
+     "result": "partial"
+    }
+   ],
+   "why": "Vendors may hold public records too.",
+   "rule_label": "RCW 42.56",
+   "is_consent": false,
+   "sample_answer": [
+    "Not sure"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q13.3",
+   "section": 13,
+   "section_title": "Vendors and apps",
+   "section_intro": "Other companies that hold your data.",
+   "sort": 3,
+   "text": "Which business apps do you use?",
+   "kind": "multi",
+   "options": [
+    {
+     "label": "Accounting",
+     "result": "info"
+    },
+    {
+     "label": "Payroll",
+     "result": "info"
+    },
+    {
+     "label": "Online payments",
+     "result": "info"
+    },
+    {
+     "label": "Utility billing",
+     "result": "info"
+    }
+   ],
+   "why": "Each app is checked for sign-in and backup.",
+   "rule_label": "Inventory",
+   "is_consent": false,
+   "sample_answer": [
+    "Accounting",
+    "Online payments"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q14.1",
+   "section": 14,
+   "section_title": "Policies and training",
+   "section_intro": "Written rules and staff training.",
+   "sort": 1,
+   "text": "Do you have written IT rules for staff?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Yes, signed by staff",
+     "result": "ok"
+    },
+    {
+     "label": "Yes, not signed",
+     "result": "partial"
+    },
+    {
+     "label": "No",
+     "result": "gap"
+    }
+   ],
+   "why": "Everyone handles passwords and records the same way.",
+   "rule_label": "SAO IT policy guide",
+   "is_consent": false,
+   "sample_answer": [
+    "No"
+   ],
+   "sample_source": "document"
+  },
+  {
+   "id": "Q14.2",
+   "section": 14,
+   "section_title": "Policies and training",
+   "section_intro": "Written rules and staff training.",
+   "sort": 2,
+   "text": "Do staff get security training each year?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Yes",
+     "result": "ok"
+    },
+    {
+     "label": "Some",
+     "result": "partial"
+    },
+    {
+     "label": "No",
+     "result": "gap"
+    }
+   ],
+   "why": "Most attacks start with a fake email.",
+   "rule_label": "CIS 14.1",
+   "is_consent": false,
+   "sample_answer": [
+    "No"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q14.3",
+   "section": 14,
+   "section_title": "Policies and training",
+   "section_intro": "Written rules and staff training.",
+   "sort": 3,
+   "text": "Do staff text about agency business on personal phones?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Never",
+     "result": "ok"
+    },
+    {
+     "label": "Sometimes",
+     "result": "partial"
+    },
+    {
+     "label": "Often",
+     "result": "gap"
+    }
+   ],
+   "why": "Those texts can be public records.",
+   "rule_label": "RCW 42.56",
+   "is_consent": false,
+   "sample_answer": [
+    "Sometimes"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q15.1",
+   "section": 15,
+   "section_title": "Budget and priorities",
+   "section_intro": "So our proposal fits what you can do.",
+   "sort": 1,
+   "text": "Monthly IT budget today?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Under $500",
+     "result": "info"
+    },
+    {
+     "label": "$500 to $2,000",
+     "result": "info"
+    },
+    {
+     "label": "Over $2,000",
+     "result": "info"
+    },
+    {
+     "label": "Not set",
+     "result": "info"
+    }
+   ],
+   "why": "We show options at different costs.",
+   "rule_label": "Proposal",
+   "is_consent": false,
+   "sample_answer": [
+    "$500 to $2,000"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q15.2",
+   "section": 15,
+   "section_title": "Budget and priorities",
+   "section_intro": "So our proposal fits what you can do.",
+   "sort": 2,
+   "text": "Any deadlines coming up?",
+   "kind": "multi",
+   "options": [
+    {
+     "label": "Audit",
+     "result": "info"
+    },
+    {
+     "label": "Grant report",
+     "result": "info"
+    },
+    {
+     "label": "Board meeting",
+     "result": "info"
+    },
+    {
+     "label": "None",
+     "result": "info"
+    }
+   ],
+   "why": "We order the work around them.",
+   "rule_label": "Plan",
+   "is_consent": false,
+   "sample_answer": [
+    "Audit",
+    "Board meeting"
+   ],
+   "sample_source": "said"
+  },
+  {
+   "id": "Q15.3",
+   "section": 15,
+   "section_title": "Budget and priorities",
+   "section_intro": "So our proposal fits what you can do.",
+   "sort": 3,
+   "text": "What worries you most?",
+   "kind": "single",
+   "options": [
+    {
+     "label": "Losing data",
+     "result": "info"
+    },
+    {
+     "label": "Being hacked",
+     "result": "info"
+    },
+    {
+     "label": "Records requests",
+     "result": "info"
+    },
+    {
+     "label": "Cost",
+     "result": "info"
+    }
+   ],
+   "why": "We start where it matters to you.",
+   "rule_label": "Plan",
+   "is_consent": false,
+   "sample_answer": [
+    "Records requests"
+   ],
+   "sample_source": "said"
+  }
+ ]
+}

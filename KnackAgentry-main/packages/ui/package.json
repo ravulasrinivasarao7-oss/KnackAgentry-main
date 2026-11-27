@@ -1,0 +1,9 @@
+{
+  "name": "@kh/ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/tokens.ts",
+  "types": "src/tokens.ts",
+  "scripts": { "typecheck": "tsc --noEmit" }
+}

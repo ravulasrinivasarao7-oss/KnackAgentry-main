@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F4EF}
+a{color:#2952E3;text-decoration:none}a:hover{color:#1C3BB0}
+.nav a{color:#C9D2E0}.nav a:hover{color:#FFFFFF}
+.card{background:#FFFFFF;border:1px solid #E4E2DA;border-radius:20px}
+.h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:18px}
+span[style*="height:22px"]{justify-self:start;align-self:center}
+.mono{font-family:'JetBrains Mono',monospace}
+.muted{color:#5B6270}
+.btn{height:44px;padding:0 18px;border-radius:12px;background:#2952E3;color:#FFFFFF;font-weight:600;font-size:14px;display:inline-flex;align-items:center;border:0;cursor:pointer;font-family:inherit}
+.btn2{height:44px;padding:0 16px;border-radius:12px;background:#FFFFFF;color:#111827;font-weight:600;font-size:14px;display:inline-flex;align-items:center;border:1px solid #E4E2DA;cursor:pointer;font-family:inherit}
+.seg{display:inline-flex;background:#EDECE6;border-radius:12px;padding:4px;gap:2px}
+.seg span{height:34px;padding:0 14px;border-radius:9px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;color:#334155}
+.seg span[aria-pressed="true"]{background:#FFFFFF;color:#111827;box-shadow:0 1px 2px rgba(0,0,0,0.08)}
+.th{font-size:12px;font-weight:600;color:#5B6270;text-transform:uppercase;letter-spacing:0.5px}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;font-family:Inter,system-ui,sans-serif;color:#111827;background:#F5F4EF">
+
+<nav class="nav" aria-label="Main" style="flex:1 1 232px;max-width:256px;background:#0E1A2B;padding:24px 18px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box">
+  <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:#FFFFFF;font-size:17px;padding:0 4px">KnackHook Assist</div>
+  <div style="display:flex;flex-direction:column;gap:2px;font-size:14px;font-weight:500">
+    <div style="font-size:11px;letter-spacing:0.8px;text-transform:uppercase;color:#93A3BA;padding:0 12px 6px">Workspace</div>
+    <a href="Home.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Home</a>
+    <a href="Invite.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Invite and links</a>
+    <a href="ServiceDesk.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Service desk<span style="font-size:11px;background:#2952E3;color:#fff;border-radius:999px;padding:1px 7px">6</span></a>
+    <a href="Library.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Library</a>
+  </div>
+  <button aria-label="Switch client" style="text-align:left;background:#13223A;border:1px solid #1C2B44;border-radius:14px;padding:12px;color:#FFFFFF;font:inherit;cursor:pointer">
+    <div style="font-size:11px;letter-spacing:0.8px;text-transform:uppercase;color:#93A3BA">Client</div>
+    <div style="font-size:14px;font-weight:600;margin-top:4px;display:flex;justify-content:space-between;gap:6px">Ridge Fire District (sample)<span style="color:#93A3BA">▾</span></div>
+    <div style="font-size:12px;color:#C9D2E0;margin-top:2px">Fire district · 11 staff · WA</div>
+    <div style="margin-top:8px"><span style="font-size:11px;font-weight:600;background:#2952E3;color:#fff;border-radius:999px;padding:2px 8px">Stage: Plan</span></div>
+  </button>
+  <div style="display:flex;flex-direction:column;gap:2px;font-size:14px;font-weight:500">
+    <a href="Overview.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Overview</a>
+    <a href="ClientIntake.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Intake</a>
+    <a href="GapAnalysis.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Gap analysis</a>
+    <a href="Proposal.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Proposal</a>
+    <a href="Plan.dc.html" aria-current="page" style="padding:9px 12px;border-radius:10px;background:#1C2B44;color:#FFFFFF;display:flex;justify-content:space-between">Plan</a>
+    <a href="Operations.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Operations</a>
+    <a href="Backup.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Backup</a>
+    <a href="Records.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Records requests</a>
+    <a href="Incidents.dc.html" style="padding:9px 12px;display:flex;justify-content:space-between">Incidents</a>
+  </div>
+</nav>
+
+<main style="flex:999 1 560px;min-width:0;padding:28px 36px 44px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+  <section aria-label="Client stage" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#FFFFFF;border:1px solid #E4E2DA;border-radius:16px;padding:10px 14px"><a href="ClientIntake.dc.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#111827;font-size:13px;font-weight:500;"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#15803D;color:#fff">✓</span>Intake</a><span style="width:18px;height:2px;background:#15803D"></span><a href="GapAnalysis.dc.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#111827;font-size:13px;font-weight:500;"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#15803D;color:#fff">✓</span>Gap analysis</a><span style="width:18px;height:2px;background:#15803D"></span><a href="Proposal.dc.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#111827;font-size:13px;font-weight:500;"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#15803D;color:#fff">✓</span>Proposal</a><span style="width:18px;height:2px;background:#15803D"></span><a href="Proposal.dc.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#111827;font-size:13px;font-weight:500;"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#15803D;color:#fff">✓</span>Approved</a><span style="width:18px;height:2px;background:#15803D"></span><a href="Plan.dc.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#111827;font-size:13px;font-weight:700;background:#E8EDFD"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#2952E3;color:#fff">5</span>Plan</a><span style="width:18px;height:2px;background:#E4E2DA"></span><a href="Overview.dc.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#5B6270;font-size:13px;font-weight:500;"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#EEF1F6;color:#5B6270">6</span>Supported</a><span style="margin-left:auto;font-size:12px;color:#5B6270">Gate to supported: 6 hand-off checks</span></section>
+  <header style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between">
+    <div>
+      <div style="font-size:13px;color:#5B6270;font-weight:500">Ridge Fire District (sample) · Option B approved Oct 22 (APR-031) · day 34 of 90</div>
+      <h1 style="margin:6px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:30px;letter-spacing:-0.4px">Plan: 8 of 21 steps done</h1>
+      <p style="margin:0;font-size:15px;color:#5B6270;max-width:780px;line-height:1.55">The approved option becomes a 90-day plan. Each step closes a named gap, needs evidence to finish, and changes to client systems wait for the client’s written OK. When the hand-off checks pass, the client moves to Supported.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn2">Request client OK</button><button class="btn" style="background:#94A3B8;cursor:not-allowed" aria-disabled="true">Move to supported · 3 checks left</button></div>
+  </header>
+
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px">
+    <section style="background:#0E1A2B;border-radius:20px;padding:20px 22px;color:#FFFFFF">
+      <h2 class="h2" style="font-size:16px">Coverage across standards in scope</h2>
+      <svg viewBox="0 0 700 160" style="width:100%;height:auto;margin-top:8px" role="img" aria-label="Coverage 29 percent at approval, 61 percent now, 86 percent planned at day 90">
+        <g stroke="#1C2B44"><line x1="40" y1="20" x2="690" y2="20"/><line x1="40" y1="70" x2="690" y2="70"/><line x1="40" y1="120" x2="690" y2="120"/></g>
+        <g font-size="11" fill="#93A3BA" font-family="Inter"><text x="0" y="24">100%</text><text x="6" y="74">50%</text></g>
+        <polyline points="60,105 300,59" fill="none" stroke="#4ADE80" stroke-width="3"/>
+        <polyline points="300,59 680,34" fill="none" stroke="#7EA0FF" stroke-width="3" stroke-dasharray="6 6"/>
+        <g fill="#FFFFFF"><circle cx="60" cy="105" r="5"/><circle cx="300" cy="59" r="6" fill="#4ADE80"/><circle cx="680" cy="34" r="5"/></g>
+        <g font-size="13" font-weight="600" fill="#FFFFFF" font-family="Inter"><text x="50" y="93">29%</text><text x="288" y="47">61% now</text><text x="650" y="22">86%</text></g>
+        <g font-size="12" fill="#C9D2E0" font-family="Inter"><text x="40" y="150">Approved Oct 22</text><text x="270" y="150">Today · day 34</text><text x="630" y="150">Day 90</text></g>
+      </svg>
+    </section>
+    <section class="card" style="padding:18px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2 class="h2" style="font-size:16px">Hand-off checks</h2><span style="{{warn}}">3 of 6</span></div>
+      <sc-for list="{{gate}}" as="g"><div style="display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #EEECE5;margin-top:4px;font-size:13px"><span style="width:20px;height:20px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:{{g.bg}};color:#fff;flex:none">{{g.i}}</span>{{g.t}}</div></sc-for>
+    </section>
+  </div>
+  <section aria-label="Plan lanes" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start">
+    <sc-for list="{{lanes}}" as="l" hint-placeholder-count="3">
+      <div style="background:#EDECE6;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:9px">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:4px 6px"><div><div style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px">{{l.name}}</div><div class="muted" style="font-size:12px">{{l.sub}}</div></div><span style="{{l.badge}}">{{l.count}}</span></div>
+        <sc-for list="{{l.steps}}" as="s">
+          <div class="card" style="border-radius:14px;padding:11px 13px;border-left:4px solid {{s.c}}">
+            <div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:14px;font-weight:600">{{s.t}}</span><span style="{{s.sb}}">{{s.state}}</span></div>
+            <div class="muted" style="font-size:12px;margin-top:3px">Closes {{s.gap}} · <span class="mono" style="color:#1C3BB0;font-size:11px">{{s.std}}</span></div>
+            <div style="display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:11px"><span style="{{s.ab}}">{{s.apr}}</span><span class="muted">{{s.who}}</span></div>
+            <div style="font-size:11px;margin-top:5px;color:#334155">Proof: {{s.ev}}</div>
+          </div>
+        </sc-for>
+      </div>
+    </sc-for>
+  </section>
+  <p style="margin:0;font-size:12px;color:#5B6270">Sample plan. Coverage is a KnackHook checklist score, not certification. Steps marked "Client OK" cannot start without an approval reference.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1340}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const b = (bg, fg) => 'height:22px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;background:' + bg + ';color:' + fg + ';white-space:nowrap';
+    const OK = b('#E7F4EC', '#166534'), WARN = b('#FDF1E4', '#9A3412'), BAD = b('#FDECEA', '#B42318'), INFO = b('#E8EDFD', '#1C3BB0'), NEU = b('#EEF1F6', '#334155'), CRIT = b('#B42318', '#FFFFFF');
+
+    const warn = WARN;
+    const Y = { i: '✓', bg: '#15803D' }, Nn = { i: '', bg: '#C9CDD5' };
+    const gate = [
+      { t: 'MFA for every account', ...Y }, { t: 'Accounts owned by the district', ...Y }, { t: 'Backup in place and one restore tested', ...Y },
+      { t: 'Records steps adopted and officer named', ...Nn }, { t: 'Staff IT rules signed by all staff', ...Nn }, { t: 'Client profile and contacts verified', ...Nn }
+    ];
+    const col = { crit: '#B42318', high: '#C2410C', med: '#2952E3' };
+    const S = function (t, gap, std, who, ev, lvl, state, apr) { return { t: t, gap: gap, std: std, who: who, ev: ev, c: col[lvl], state: state,
+      sb: state === 'Done' ? OK : state === 'In progress' ? INFO : state === 'Waiting on client' ? WARN : NEU,
+      apr: apr, ab: apr.indexOf('APR') === 0 ? OK : apr === 'No client OK needed' ? NEU : WARN }; };
+    const lanes = [
+      { name: 'Days 1 to 30', sub: 'Stop the biggest risks', count: '6 of 6 done · 3 shown', badge: OK, steps: [
+        S('Turn on MFA for every account', 'G1', 'CIS 6.3', 'Technician', 'Sign-in report 100%', 'crit', 'Done', 'APR-032'),
+        S('Add Microsoft 365 backup', 'G2', 'CIS 11.2', 'Technician', 'Restore test Oct 30', 'crit', 'Done', 'APR-033'),
+        S('Move staff to district accounts', 'G5', 'KH-ACCT-001', 'Technician', 'License report', 'high', 'Done', 'APR-034')
+      ]},
+      { name: 'Days 31 to 60', sub: 'Put records in order', count: '2 of 8 done · 3 shown', badge: INFO, steps: [
+        S('Move tenant off reseller', 'G6', 'KH-ACCT-002', 'Technician + chief', 'Tenant admin list', 'high', 'In progress', 'APR-036'),
+        S('Adopt CORE retention schedule', 'G4', 'CORE v5.0', 'Board', 'Signed resolution', 'crit', 'Waiting on client', 'Client OK requested Nov 20'),
+        S('Name records officer, start request log', 'G3 G7', 'RCW 42.56.580', 'Board', 'Board minutes', 'crit', 'To do', 'No client OK needed')
+      ]},
+      { name: 'Days 61 to 90', sub: 'Make it stick', count: '0 of 7 done · 3 shown', badge: NEU, steps: [
+        S('Adopt staff IT rules; all staff sign', 'G8', 'SAO guide', 'All staff', 'Signatures in Assist', 'med', 'To do', 'No client OK needed'),
+        S('Security training for all staff', 'G8', 'CIS 14.1', 'All staff', 'Completion report', 'med', 'To do', 'No client OK needed'),
+        S('Incident tabletop drill', 'G8', 'CIS 17', 'Technician + chief', 'Drill notes', 'med', 'To do', 'No client OK needed')
+      ]}
+    ];
+    return { warn, gate, lanes };
+  }
+}
+</script>
+</body>
+</html>

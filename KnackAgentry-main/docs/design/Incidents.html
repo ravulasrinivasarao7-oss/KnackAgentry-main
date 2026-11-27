@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Incidents</title>
+
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F4EF}
+a{color:#2952E3;text-decoration:none}a:hover{color:#1C3BB0}
+.nav a{color:#C9D2E0}.nav a:hover{color:#FFFFFF}
+.card{background:#FFFFFF;border:1px solid #E4E2DA;border-radius:20px}
+.h2{margin:0;font-family:'Space Grotesk',sans-serif;font-size:18px}
+span[style*="height:22px"]{justify-self:start;align-self:center}
+.mono{font-family:'JetBrains Mono',monospace}
+.muted{color:#5B6270}
+.btn{height:44px;padding:0 18px;border-radius:12px;background:#2952E3;color:#FFFFFF;font-weight:600;font-size:14px;display:inline-flex;align-items:center;border:0;cursor:pointer;font-family:inherit}
+.btn2{height:44px;padding:0 16px;border-radius:12px;background:#FFFFFF;color:#111827;font-weight:600;font-size:14px;display:inline-flex;align-items:center;border:1px solid #E4E2DA;cursor:pointer;font-family:inherit}
+.seg{display:inline-flex;background:#EDECE6;border-radius:12px;padding:4px;gap:2px}
+.seg span{height:34px;padding:0 14px;border-radius:9px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;color:#334155}
+.seg span[aria-pressed="true"]{background:#FFFFFF;color:#111827;box-shadow:0 1px 2px rgba(0,0,0,0.08)}
+.th{font-size:12px;font-weight:600;color:#5B6270;text-transform:uppercase;letter-spacing:0.5px}
+</style>
+</helmet>
+<div style="display:flex;flex-wrap:wrap;min-height:100vh;font-family:Inter,system-ui,sans-serif;color:#111827;background:#F5F4EF">
+
+<nav class="nav" aria-label="Main" style="flex:1 1 232px;max-width:256px;background:#0E1A2B;padding:24px 18px;display:flex;flex-direction:column;gap:18px;box-sizing:border-box">
+  <div style="font-family:'Space Grotesk',sans-serif;font-weight:700;color:#FFFFFF;font-size:17px;padding:0 4px">KnackHook Assist</div>
+  <div style="display:flex;flex-direction:column;gap:2px;font-size:14px;font-weight:500">
+    <div style="font-size:11px;letter-spacing:0.8px;text-transform:uppercase;color:#93A3BA;padding:0 12px 6px">Workspace</div>
+    <a href="Home.html" style="padding:9px 12px;display:flex;justify-content:space-between">Home</a>
+    <a href="Invite.html" style="padding:9px 12px;display:flex;justify-content:space-between">Invite and links</a>
+    <a href="ServiceDesk.html" style="padding:9px 12px;display:flex;justify-content:space-between">Service desk<span style="font-size:11px;background:#2952E3;color:#fff;border-radius:999px;padding:1px 7px">6</span></a>
+    <a href="Library.html" style="padding:9px 12px;display:flex;justify-content:space-between">Library</a>
+  </div>
+  <button aria-label="Switch client" style="text-align:left;background:#13223A;border:1px solid #1C2B44;border-radius:14px;padding:12px;color:#FFFFFF;font:inherit;cursor:pointer">
+    <div style="font-size:11px;letter-spacing:0.8px;text-transform:uppercase;color:#93A3BA">Client</div>
+    <div style="font-size:14px;font-weight:600;margin-top:4px;display:flex;justify-content:space-between;gap:6px">Cedar Creek Water District (sample)<span style="color:#93A3BA">▾</span></div>
+    <div style="font-size:12px;color:#C9D2E0;margin-top:2px">Special district · 22 staff · WA</div>
+    <div style="margin-top:8px"><span style="font-size:11px;font-weight:600;background:#15803D;color:#fff;border-radius:999px;padding:2px 8px">Stage: Supported</span></div>
+  </button>
+  <div style="display:flex;flex-direction:column;gap:2px;font-size:14px;font-weight:500">
+    <a href="Overview.html" style="padding:9px 12px;display:flex;justify-content:space-between">Overview</a>
+    <a href="ClientIntake.html" style="padding:9px 12px;display:flex;justify-content:space-between">Intake</a>
+    <a href="GapAnalysis.html" style="padding:9px 12px;display:flex;justify-content:space-between">Gap analysis</a>
+    <a href="Proposal.html" style="padding:9px 12px;display:flex;justify-content:space-between">Proposal</a>
+    <a href="Plan.html" style="padding:9px 12px;display:flex;justify-content:space-between">Plan</a>
+    <a href="Operations.html" style="padding:9px 12px;display:flex;justify-content:space-between">Operations</a>
+    <a href="Backup.html" style="padding:9px 12px;display:flex;justify-content:space-between">Backup</a>
+    <a href="Records.html" style="padding:9px 12px;display:flex;justify-content:space-between">Records requests</a>
+    <a href="Incidents.html" aria-current="page" style="padding:9px 12px;border-radius:10px;background:#1C2B44;color:#FFFFFF;display:flex;justify-content:space-between">Incidents</a>
+  </div>
+</nav>
+
+<main style="flex:999 1 560px;min-width:0;padding:28px 36px 44px;box-sizing:border-box;display:flex;flex-direction:column;gap:20px">
+  <section aria-label="Client stage" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#FFFFFF;border:1px solid #E4E2DA;border-radius:16px;padding:10px 14px"><a href="ClientIntake.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#111827;font-size:13px;font-weight:500;"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#15803D;color:#fff">✓</span>Intake</a><span style="width:18px;height:2px;background:#15803D"></span><a href="GapAnalysis.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#111827;font-size:13px;font-weight:500;"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#15803D;color:#fff">✓</span>Gap analysis</a><span style="width:18px;height:2px;background:#15803D"></span><a href="Proposal.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#111827;font-size:13px;font-weight:500;"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#15803D;color:#fff">✓</span>Proposal</a><span style="width:18px;height:2px;background:#15803D"></span><a href="Proposal.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#111827;font-size:13px;font-weight:500;"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#15803D;color:#fff">✓</span>Approved</a><span style="width:18px;height:2px;background:#15803D"></span><a href="Plan.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#111827;font-size:13px;font-weight:500;"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#15803D;color:#fff">✓</span>Plan</a><span style="width:18px;height:2px;background:#15803D"></span><a href="Overview.html" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;color:#111827;font-size:13px;font-weight:700;background:#E8EDFD"><span style="width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:#2952E3;color:#fff">6</span>Supported</a><span style="margin-left:auto;font-size:12px;color:#5B6270">Supported · Option C (Managed)</span></section>
+  <header style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between">
+    <div>
+      <div style="font-size:13px;color:#5B6270;font-weight:500">INC-003 · opened from SD-1044 · Nov 25, 10:14 AM · severity medium</div>
+      <h1 style="margin:6px 0 4px;font-family:'Space Grotesk',sans-serif;font-size:30px;letter-spacing:-0.4px">Possible phishing: billing clerk entered a password</h1>
+      <p style="margin:0;font-size:15px;color:#5B6270;max-width:780px;line-height:1.55">A playbook with a time-stamped log. Assist checks whether a breach notice may be needed and lists who to tell. Nothing goes to outside parties without the general manager’s approval.</p>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button class="btn2">Call KnackHook on-call</button><button class="btn">Complete step 4</button></div>
+  </header>
+
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:18px;align-items:start">
+    <section class="card" style="padding:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center"><h2 class="h2">Playbook: stolen password</h2><span style="{{info}}">Step 4 of 8</span></div>
+      <sc-for list="{{steps}}" as="s" hint-placeholder-count="8">
+        <div style="display:grid;grid-template-columns:76px 28px minmax(0,1fr);gap:12px;align-items:start;margin-top:12px">
+          <span class="mono" style="font-size:12px;color:#5B6270;padding-top:5px">{{s.time}}</span>
+          <span style="width:28px;height:28px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;background:{{s.bg}};color:{{s.fg}}">{{s.n}}</span>
+          <div style="border:1px solid #E4E2DA;border-radius:12px;padding:10px 12px;background:{{s.card}}"><div style="font-size:14px;font-weight:600">{{s.t}}</div><div class="muted" style="font-size:12px;margin-top:2px;line-height:1.45">{{s.d}}</div></div>
+        </div>
+      </sc-for>
+    </section>
+    <aside style="display:flex;flex-direction:column;gap:14px">
+      <section style="background:#0E1A2B;border-radius:20px;padding:18px;color:#FFFFFF">
+        <h2 class="h2" style="font-size:16px">Breach notice check</h2>
+        <div style="font-size:12px;color:#C9D2E0;margin-top:2px">RCW 42.56.590 · counsel decides</div>
+        <sc-for list="{{breach}}" as="b"><div style="background:#13223A;border-radius:12px;padding:10px 12px;margin-top:8px"><div style="display:flex;justify-content:space-between;gap:8px"><span style="font-size:13px;font-weight:600">{{b.q}}</span><span style="font-size:12px;font-weight:600;color:{{b.c}}">{{b.a}}</span></div><div style="font-size:11px;color:#93A3BA;margin-top:2px">{{b.n}}</div></div></sc-for>
+        <div style="margin-top:12px;font-size:12px;line-height:1.5;color:#FBBF77">If notice is needed: residents within 30 days of discovery; the Attorney General too if more than 500 Washington residents.</div>
+      </section>
+      <section class="card" style="padding:16px">
+        <h2 class="h2" style="font-size:15px">Who to tell</h2>
+        <sc-for list="{{contacts}}" as="c"><div style="display:flex;justify-content:space-between;gap:10px;border-top:1px solid #EEECE5;padding:8px 0;margin-top:3px"><div><div style="font-size:13px;font-weight:600">{{c.w}}</div><div class="muted" style="font-size:11px">{{c.when}}</div></div><span style="{{c.b}}">{{c.s}}</span></div></sc-for>
+      </section>
+    </aside>
+  </div>
+  <p style="margin:0;font-size:12px;color:#5B6270">Sample incident. Breach rules summarized from RCW 42.56.590; counsel decides whether notice is required.</p>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const b = (bg, fg) => 'height:22px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;background:' + bg + ';color:' + fg + ';white-space:nowrap';
+    const OK = b('#E7F4EC', '#166534'), WARN = b('#FDF1E4', '#9A3412'), BAD = b('#FDECEA', '#B42318'), INFO = b('#E8EDFD', '#1C3BB0'), NEU = b('#EEF1F6', '#334155'), CRIT = b('#B42318', '#FFFFFF');
+
+    const info = INFO;
+    const D = { bg: '#15803D', fg: '#FFFFFF', card: '#FFFFFF' }, A = { bg: '#2952E3', fg: '#FFFFFF', card: '#E8EDFD' }, T = { bg: '#EEF1F6', fg: '#334155', card: '#FAFAF7' };
+    const s = function (n, time, t, d, k) { return { n: n, time: time, t: t, d: d, bg: k.bg, fg: k.fg, card: k.card }; };
+    const steps = [
+      s(1, '10:14 AM', 'Reported through the request form', 'Service desk saw security words and skipped the AI draft.', D),
+      s(2, '10:16 AM', 'Password reset; sessions ended', 'MFA method re-registered with the clerk present.', D),
+      s(3, '10:31 AM', 'Sign-in log reviewed', 'One sign-in from outside the US at 10:09 AM, blocked by conditional access.', D),
+      s(4, 'Now', 'Check mailbox rules and sent mail', 'Live check found a forwarding rule to an outside address. Remove and record.', A),
+      s(5, '', 'Block the sender for everyone', 'Add sender and link to block lists; search other mailboxes.', T),
+      s(6, '', 'Decide on breach notice', 'Use the check on the right with counsel.', T),
+      s(7, '', 'Tell staff', 'Short note with a picture of the fake page.', T),
+      s(8, '', 'Close and learn', 'Cause, fix, training follow-up. Feeds posture score and quarterly report.', T)
+    ];
+    const breach = [
+      { q: 'Personal information reached?', a: 'Not yet known', n: 'Depends on forwarded mail review', c: '#FBBF77' },
+      { q: 'Mail forwarded outside?', a: 'Yes, 3 messages', n: 'Being reviewed for personal data', c: '#F87171' },
+      { q: 'WA residents affected', a: '0 confirmed', n: 'Update after review', c: '#4ADE80' }
+    ];
+    const contacts = [
+      { w: 'General manager', when: 'Within 1 hour', s: 'Told 10:20 AM', b: OK }, { w: 'KnackHook on-call', when: 'Immediately', s: 'Working', b: OK },
+      { w: 'Cyber insurer', when: 'Per policy terms', s: 'Call by 2 PM', b: WARN }, { w: 'Legal counsel', when: 'If personal data involved', s: 'On standby', b: NEU },
+      { w: 'State Auditor loss report', when: 'If public funds or assets lost', s: 'Not needed yet', b: NEU }, { w: 'CISA report', when: 'Voluntary', s: 'Optional', b: NEU }
+    ];
+    return { info, steps, breach, contacts };
+  }
+}
+</script>
+<script>
+(function(){
+  const xdc=document.querySelector('x-dc');
+  const helmet=xdc.querySelector('helmet');
+  if(helmet){[...helmet.children].forEach(n=>document.head.appendChild(n)); helmet.remove();}
+  xdc.style.display='block';
+  const TEMPLATE=xdc.innerHTML;
+  const src=document.querySelector('script[type="text/x-dc"]');
+  const props={}; const dp=JSON.parse(src.getAttribute('data-props')||'{}');
+  for(const k in dp) if(k[0]!=='$' && dp[k] && typeof dp[k]==='object' && 'default' in dp[k]) props[k]=dp[k].default;
+  Object.assign(props, window.__props||{});
+  let comp;
+  class DCLogic{constructor(p){this.props=p||{};this.state={};} setState(s){Object.assign(this.state,typeof s==='function'?s(this.state):s); paint();} forceUpdate(){paint();}}
+  const Component=new Function('DCLogic', src.textContent+'\nreturn Component;')(DCLogic);
+  comp=new Component(props);
+  const look=(p,scope)=>{p=p.trim(); if(p==='true')return true; if(p==='false')return false; if(p==='null')return null; if(/^-?\d+(\.\d+)?$/.test(p))return Number(p); let v=scope; for(const s of p.split('.')){ if(v==null)return undefined; v=v[s];} return v;};
+  const HAS=/\{\{[^}]+\}\}/; const ALL=/\{\{([^}]+)\}\}/g;
+  const interp=(s,scope)=>{const m=s.match(/^\s*\{\{([^}]+)\}\}\s*$/); if(m) return look(m[1],scope); return s.replace(ALL,(_,p)=>{const v=look(p,scope);return v==null?'':String(v);});};
+  function render(node,scope){
+    for(const child of [...node.childNodes]){
+      if(child.nodeType===3){ if(HAS.test(child.nodeValue)){ const v=interp(child.nodeValue,scope); child.nodeValue=(v==null||v===false)?'':String(v);} continue; }
+      if(child.nodeType!==1) continue;
+      const tag=child.tagName.toLowerCase();
+      if(tag==='sc-for'){ const list=interp(child.getAttribute('list'),scope)||[]; const as=child.getAttribute('as')||'item'; const frag=document.createDocumentFragment();
+        list.forEach((it,i)=>{ const w=document.createElement('div'); w.innerHTML=child.innerHTML; render(w,{...scope,[as]:it,$index:i}); while(w.firstChild) frag.appendChild(w.firstChild); });
+        child.replaceWith(frag); continue; }
+      if(tag==='sc-if'){ const v=interp(child.getAttribute('value'),scope); if(v){ render(child,scope); const frag=document.createDocumentFragment(); while(child.firstChild) frag.appendChild(child.firstChild); child.replaceWith(frag);} else child.remove(); continue; }
+      for(const a of [...child.attributes]){
+        if(/^on/i.test(a.name)){ const fn=a.value.includes('{{')?interp(a.value,scope):null; child.removeAttribute(a.name); if(typeof fn==='function') child.addEventListener(a.name.slice(2).toLowerCase(),fn); continue; }
+        if(a.value.includes('{{')){ const v=interp(a.value,scope); if(v==null||v===false) child.removeAttribute(a.name); else child.setAttribute(a.name,String(v)); } }
+      render(child,scope);
+    }
+  }
+  function paint(){ xdc.innerHTML=TEMPLATE; render(xdc,comp.renderVals()); window.__done=true; }
+  paint();
+})();
+
+</script>
+</body>
+</html>

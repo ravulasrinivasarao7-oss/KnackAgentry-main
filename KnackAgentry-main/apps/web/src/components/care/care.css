@@ -1,0 +1,25 @@
+/* Layout helpers for the care screens (Backup, Records, Incidents, Library). Colours only from the tokens in styles.css. */
+.care-split { display: grid; gap: 18px; align-items: start; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.care-split.left-380 { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); }
+.care-split.right-370 { grid-template-columns: minmax(0, 1fr) minmax(0, 370px); }
+.care-split.right-440 { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); }
+@media (max-width: 1100px) {
+  .care-split, .care-split.left-380, .care-split.right-370, .care-split.right-440 { grid-template-columns: minmax(0, 1fr); }
+}
+.care-tiles { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+.care-strip { display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); margin-top: 12px; }
+.care-day { border-radius: 10px; padding: 8px 4px; text-align: center; min-height: 64px; }
+.care-day.received { background: var(--neutral-soft); color: var(--neutral-text); }
+.care-day.business { background: var(--surface); border: 1px solid var(--line); }
+.care-day.off { background: repeating-linear-gradient(45deg, var(--ground), var(--ground) 4px, var(--seg-track) 4px, var(--seg-track) 8px); color: var(--muted); }
+.care-day.today { box-shadow: inset 0 0 0 2px var(--accent); }
+.care-day.due { background: var(--warn-soft); border: 2px solid var(--warn); color: var(--warn-text); }
+.care-row { display: grid; gap: 10px; padding: 10px 18px; border-top: 1px solid var(--line2); align-items: center; }
+.care-pill { min-height: 32px; padding: 0 10px; border-radius: 8px; background: var(--neutral-soft); border: 1px solid var(--line); font-size: 12px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.care-pill input { width: 16px; height: 16px; margin: 0; }
+.care-btn-sm { height: 36px; padding: 0 12px; border-radius: 10px; font-size: 13px; }
+.care-linkbtn { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; cursor: pointer; text-align: left; }
+.care-linkbtn:hover { color: var(--accent-text); }
+.care-panel-note { background: var(--accent-soft); color: var(--accent-text); border-radius: 12px; padding: 12px; font-size: 12px; line-height: 1.5; }
+.dark .input { background: var(--surface); }
+.dark label.field { color: var(--nav-text); font-weight: 500; font-size: 12px; }
